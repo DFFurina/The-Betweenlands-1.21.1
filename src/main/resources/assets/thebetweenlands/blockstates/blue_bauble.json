@@ -1,0 +1,11 @@
+{
+  "variants": {
+    "diagonal=false": {
+      "model": "thebetweenlands:block/bauble"
+    },
+    "diagonal=true": {
+      "model": "thebetweenlands:block/bauble",
+      "y": 45
+    }
+  }
+}

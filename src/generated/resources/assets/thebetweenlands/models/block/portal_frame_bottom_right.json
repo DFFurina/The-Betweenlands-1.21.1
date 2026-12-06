@@ -1,0 +1,7 @@
+{
+  "parent": "thebetweenlands:block/portal_frame",
+  "textures": {
+    "frame": "thebetweenlands:block/portal_frame_bottom_right",
+    "frame2": "thebetweenlands:block/portal_frame_bottom_left"
+  }
+}

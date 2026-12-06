@@ -1,0 +1,560 @@
+package thebetweenlands.common.block.entity;
+
+import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
+import net.minecraft.core.particles.BlockParticleOption;
+import net.minecraft.core.particles.ParticleTypes;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.server.level.ServerLevel;
+import net.minecraft.sounds.SoundEvents;
+import net.minecraft.sounds.SoundSource;
+import net.minecraft.util.Mth;
+import net.minecraft.world.entity.Entity;
+import net.minecraft.world.entity.LivingEntity;
+import net.minecraft.world.entity.MobSpawnType;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.levelgen.RandomSupport;
+import net.minecraft.world.phys.AABB;
+import thebetweenlands.api.entity.ScreenShaker;
+import thebetweenlands.common.block.structure.DungeonDoorRunesBlock;
+import thebetweenlands.common.entity.boss.Barrishee;
+import thebetweenlands.common.entity.monster.ChiefCryptCrawler;
+import thebetweenlands.common.registries.BlockEntityRegistry;
+import thebetweenlands.common.registries.BlockRegistry;
+import thebetweenlands.common.registries.EntityRegistry;
+import thebetweenlands.common.registries.SoundRegistry;
+
+import java.util.List;
+import java.util.Random;
+
+public class DungeonDoorRunesBlockEntity extends SyncedBlockEntity implements ScreenShaker {
+
+	//private LightTowerBuildParts lightTowerBuild = new LightTowerBuildParts(null);
+	private DoorType doorType;
+	public int top_code, mid_code, bottom_code = -1; // set back to -1
+	public int top_state, mid_state, bottom_state = 0;
+	public int top_state_prev, mid_state_prev, bottom_state_prev = 0;
+	public int top_rotate, mid_rotate, bottom_rotate = 0;
+	public int lastTickTopRotate, lastTickMidRotate, lastTickBottomRotate = 0;
+	public int renderTicks = 0; // Only used for the rune glow animation
+	public boolean animate_open = false;
+	public boolean animate_open_recess = false;
+	public boolean animate_tile_recess = false;
+	public boolean break_blocks = false;
+	public int slate_1_rotate, slate_2_rotate, slate_3_rotate = 0;
+	public int last_tick_slate_1_rotate, last_tick_slate_2_rotate, last_tick_slate_3_rotate = 0;
+	public int recess_pos = 0;
+	public int last_tick_recess_pos = 0;
+
+	public int tile_1_recess_pos = 0;
+	public int last_tick_recess_pos_tile_1 = 0;
+	public int tile_2_recess_pos = 0;
+	public int last_tick_recess_pos_tile_2 = 0;
+	public int tile_3_recess_pos = 0;
+	public int last_tick_recess_pos_tile_3 = 0;
+
+	private int prev_shake_timer;
+	private int shake_timer;
+	private boolean shaking = false;
+	private boolean falling_shake = false;
+
+	public boolean hide_slate_1 = false;
+	public boolean hide_slate_2 = false;
+	public boolean hide_slate_3 = false;
+	public boolean hide_lock = false;
+	public boolean hide_back_wall = false;
+	public boolean is_in_dungeon = false;
+
+	public boolean is_gate_entrance = false;
+
+	private final ItemStack renderStack = new ItemStack(BlockRegistry.BEAM_RELAY);
+
+	private int shakingTimerMax = 240;
+
+	public DungeonDoorRunesBlockEntity(BlockPos pos, BlockState state) {
+		this(pos, state, DoorType.NORMAL);
+	}
+
+	public DungeonDoorRunesBlockEntity(BlockPos pos, BlockState state, DoorType type) {
+		super(BlockEntityRegistry.DUNGEON_DOOR_RUNES.get(), pos, state);
+		this.doorType = type;
+	}
+
+	public void sinkingParticles(Level level, BlockPos pos, BlockState state, float ySpikeVel) {
+		Direction facing = state.getValue(DungeonDoorRunesBlock.FACING);
+		if (facing == Direction.WEST || facing == Direction.EAST) {
+			for (int z = -1; z <= 1; z++)
+				if (level.isClientSide())
+					this.spawnSinkingParticles(level, pos.offset(0, -1, z), 0F + ySpikeVel);
+		}
+
+		if (facing == Direction.NORTH || facing == Direction.SOUTH) {
+			for (int x = -1; x <= 1; x++)
+				if (level.isClientSide())
+					this.spawnSinkingParticles(level, pos.offset(x, -1, 0), 0F + ySpikeVel);
+		}
+	}
+
+	public void crashingParticles(Level level, BlockPos pos, BlockState state, float ySpikeVel) { // used for damaging entities too atm
+		Direction facing = state.getValue(DungeonDoorRunesBlock.FACING);
+		AABB hitBox = new AABB(pos.relative(facing, 2)).inflate(1.0D);
+		if (facing == Direction.EAST) {
+			for (int x = 1; x <= 3; x++)
+				for (int z = -1; z <= 1; z++)
+					if (level.isClientSide())
+						this.spawnCrashingParticles(level, pos.offset(x, -1, z), 0F + ySpikeVel);
+		}
+
+		if (facing == Direction.WEST) {
+			for (int x = -1; x >= -3; x--)
+				for (int z = -1; z <= 1; z++)
+					if (level.isClientSide())
+						this.spawnCrashingParticles(level, pos.offset(x, -1, z), 0F + ySpikeVel);
+		}
+
+		if (facing == Direction.SOUTH) {
+			for (int x = -1; x <= 1; x++)
+				for (int z = 1; z <= 3; z++)
+					if (level.isClientSide())
+						this.spawnCrashingParticles(level, pos.offset(x, -1, z), 0F + ySpikeVel);
+		}
+
+		if (facing == Direction.NORTH) {
+			for (int x = -1; x <= 1; x++)
+				for (int z = -1; z >= -3; z--)
+					if (level.isClientSide())
+						this.spawnCrashingParticles(level, pos.offset(x, -1, z), 0F + ySpikeVel);
+		}
+
+		List<LivingEntity> list = level.getEntitiesOfClass(LivingEntity.class, hitBox);
+		for (LivingEntity entity : list) {
+			if (entity != null && !(entity instanceof Barrishee))
+				if (!level.isClientSide())
+					entity.hurt(level.damageSources().fallingBlock(null), 10F); // dunno what damage to do yet...
+		}
+	}
+
+	//TODO shrink all this in to 1 method and eventually in to BL particles
+	private void spawnSinkingParticles(Level level, BlockPos pos, float ySpikeVel) {
+		if (level.isClientSide()) {
+			double px = pos.getX() + 0.5D;
+			double py = pos.getY() + 0.0625D;
+			double pz = pos.getZ() + 0.5D;
+			for (int i = 0, amount = 2 + level.getRandom().nextInt(2); i < amount; i++) {
+				double ox = level.getRandom().nextDouble() * 0.1F - 0.05F;
+				double oz = level.getRandom().nextDouble() * 0.1F - 0.05F;
+				double motionX = level.getRandom().nextDouble() * 0.2F - 0.1F;
+				double motionY = level.getRandom().nextDouble() * 0.1F + 0.075F + ySpikeVel;
+				double motionZ = level.getRandom().nextDouble() * 0.2F - 0.1F;
+				level.addParticle(new BlockParticleOption(ParticleTypes.BLOCK, BlockRegistry.MUD_TILES.get().defaultBlockState()), px + ox, py, pz + oz, motionX, motionY, motionZ);
+			}
+		}
+	}
+
+	private void spawnCrashingParticles(Level level, BlockPos pos, float ySpikeVel) {
+		if (level.isClientSide()) {
+			double px = pos.getX() + 0.5D;
+			double py = pos.getY() + 0.0625D;
+			double pz = pos.getZ() + 0.5D;
+			for (int i = 0, amount = 2 + level.getRandom().nextInt(2); i < amount; i++) {
+				double ox = level.getRandom().nextDouble() * 0.1F - 0.05F;
+				double oz = level.getRandom().nextDouble() * 0.1F - 0.05F;
+				double motionX = level.getRandom().nextDouble() * 0.2F - 0.1F;
+				double motionY = level.getRandom().nextDouble() * 0.025F + 0.075F;
+				double motionZ = level.getRandom().nextDouble() * 0.2F - 0.1F;
+				level.addParticle(new BlockParticleOption(ParticleTypes.BLOCK, BlockRegistry.MUD_BRICKS.get().defaultBlockState()), px + ox, py, pz + oz, motionX, motionY + ySpikeVel, motionZ);
+				level.addParticle(ParticleTypes.SMOKE, px + ox, py, pz + oz, motionX, 0D, motionZ);
+			}
+		}
+	}
+
+	public static void tick(Level level, BlockPos pos, BlockState state, DungeonDoorRunesBlockEntity entity) {
+		entity.renderTicks++;
+
+		entity.lastTickTopRotate = entity.top_rotate;
+		entity.lastTickMidRotate = entity.mid_rotate;
+		entity.lastTickBottomRotate = entity.bottom_rotate;
+
+		entity.last_tick_slate_1_rotate = entity.slate_1_rotate;
+		entity.last_tick_slate_2_rotate = entity.slate_2_rotate;
+		entity.last_tick_slate_3_rotate = entity.slate_3_rotate;
+
+		entity.last_tick_recess_pos = entity.recess_pos;
+
+		entity.last_tick_recess_pos_tile_1 = entity.tile_1_recess_pos;
+		entity.last_tick_recess_pos_tile_2 = entity.tile_2_recess_pos;
+		entity.last_tick_recess_pos_tile_3 = entity.tile_3_recess_pos;
+
+		if (entity.top_state_prev != entity.top_state) {
+			entity.top_rotate += 4;
+			if (entity.top_rotate > 90) {
+				entity.lastTickTopRotate = entity.top_rotate = 0;
+				entity.top_state_prev = entity.top_state;
+			}
+		}
+
+		if (entity.mid_state_prev != entity.mid_state) {
+			entity.mid_rotate += 4;
+			if (entity.mid_rotate > 90) {
+				entity.lastTickMidRotate = entity.mid_rotate = 0;
+				entity.mid_state_prev = entity.mid_state;
+			}
+		}
+
+		if (entity.bottom_state_prev != entity.bottom_state) {
+			entity.bottom_rotate += 4;
+			if (entity.bottom_rotate > 90) {
+				entity.lastTickBottomRotate = entity.bottom_rotate = 0;
+				entity.bottom_state_prev = entity.bottom_state;
+			}
+		}
+
+		if (entity.animate_open_recess) {
+			if (entity.recess_pos <= 0)
+				if (!level.isClientSide())
+					entity.playOpenRecessSound(level, pos, true);
+			entity.shake(240);
+			entity.recess_pos += 1;
+			int limit = 30;
+			if (entity.recess_pos > limit) {
+				entity.last_tick_recess_pos = entity.recess_pos = limit;
+				if (!level.isClientSide()) {
+					entity.animate_open_recess = false;
+					if (!entity.animate_open) {
+						entity.animate_open = true;
+						entity.setChanged();
+					}
+				}
+			}
+		}
+
+		if (entity.animate_tile_recess) {
+			if (entity.doorType == DoorType.NORMAL) {
+				if (entity.tile_1_recess_pos <= 0)
+					if (!level.isClientSide())
+						entity.playOpenRecessSound(level, pos, false);
+				if (entity.tile_2_recess_pos == 2)
+					if (!level.isClientSide())
+						entity.playOpenRecessSound(level, pos, false);
+				if (entity.tile_3_recess_pos == 2)
+					if (!level.isClientSide())
+						entity.playOpenRecessSound(level, pos, false);
+				entity.tile_1_recess_pos += 2;
+				if (entity.tile_1_recess_pos >= 20)
+					entity.tile_2_recess_pos += 2;
+				if (entity.tile_2_recess_pos >= 20)
+					entity.tile_3_recess_pos += 2;
+			}
+			int limit = 60;
+			if (entity.tile_1_recess_pos >= limit)
+				entity.last_tick_recess_pos_tile_1 = entity.tile_1_recess_pos = limit;
+
+			if (entity.tile_2_recess_pos >= limit)
+				entity.last_tick_recess_pos_tile_2 = entity.tile_2_recess_pos = limit;
+
+			if (entity.tile_3_recess_pos >= limit) {
+				entity.last_tick_recess_pos_tile_3 = entity.tile_3_recess_pos = limit;
+				if (!level.isClientSide()) {
+					entity.break_blocks = true;
+					entity.setChanged();
+				}
+			}
+		}
+
+		if (entity.animate_open) {
+			if (entity.doorType != DoorType.NORMAL) {
+				if (entity.slate_1_rotate <= 0)
+					if (!level.isClientSide()) {
+						entity.playTrapFallingSound(level, pos);
+
+						Direction facing = state.getValue(DungeonDoorRunesBlock.FACING);
+
+						BlockPos offsetPos = pos.relative(facing.getOpposite());
+						if (entity.doorType == DoorType.BARRISHEE) {
+							Barrishee barishee = new Barrishee(EntityRegistry.BARRISHEE.get(), level);
+							barishee.moveTo(offsetPos.getX() + 0.5D, offsetPos.below().getY(), offsetPos.getZ() + 0.5D, 0F, 0.0F);
+							barishee.yHeadRot = barishee.getYRot();
+							barishee.yBodyRot = barishee.getYRot();
+							barishee.setIsAmbushSpawn(true);
+							barishee.setIsScreaming(true);
+							barishee.setScreamTimer(0);
+							level.addFreshEntity(barishee);
+						} else {
+							ChiefCryptCrawler crawler = new ChiefCryptCrawler(EntityRegistry.CHIEF_CRYPT_CRAWLER.get(), level);
+							crawler.moveTo(offsetPos.getX() + 0.5D, offsetPos.below().getY(), offsetPos.getZ() + 0.5D, 0F, 0.0F);
+							crawler.yHeadRot = crawler.getYRot();
+							crawler.yBodyRot = crawler.getYRot();
+							crawler.finalizeSpawn((ServerLevel) level, level.getCurrentDifficultyAt(pos), MobSpawnType.TRIGGERED, null);
+							level.addFreshEntity(crawler);
+						}
+					}
+				entity.slate_1_rotate += 4 + (entity.last_tick_slate_1_rotate < 8 ? 0 : entity.last_tick_slate_1_rotate / 8);
+				entity.slate_2_rotate += 2 + (entity.last_tick_slate_2_rotate < 6 ? 0 : entity.last_tick_slate_2_rotate / 6);
+				entity.slate_3_rotate += 2 + (entity.last_tick_slate_3_rotate < 8 ? 0 : entity.last_tick_slate_3_rotate / 8);
+				entity.hide_lock = true;
+				entity.hide_back_wall = true;
+			} else {
+				if (entity.slate_1_rotate == 0)
+					if (!level.isClientSide()) {
+						entity.playOpenSinkingSound(level, pos);
+						if (entity.is_gate_entrance) {
+//							entity.lightTowerBuild.destroyGateBeamLenses(level, pos);
+//							entity.lightTowerBuild.destroyTowerBeamLenses(level, pos.offset(-15, -2, -14)); // centre stone of tower  bottom floor
+						}
+					}
+				entity.slate_1_rotate += 4;
+				entity.slate_2_rotate += 3;
+				entity.slate_3_rotate += 3;
+			}
+			int limit = entity.doorType != DoorType.NORMAL ? 90 : 360;
+			if (entity.doorType == DoorType.NORMAL)
+				if (entity.slate_3_rotate < limit - 6)
+					entity.sinkingParticles(level, pos, state, 0F);
+				else
+					entity.sinkingParticles(level, pos, state, 0.25F);
+			if (entity.slate_1_rotate >= limit) {
+				if (entity.doorType != DoorType.NORMAL) {
+					entity.falling_shake = true;
+					entity.crashingParticles(level, pos, state, 0.125F);
+					entity.hide_slate_1 = true;
+				}
+				entity.last_tick_slate_1_rotate = entity.slate_1_rotate = limit;
+			}
+			if (entity.slate_2_rotate >= limit) {
+				if (entity.doorType != DoorType.NORMAL) {
+					entity.crashingParticles(level, pos, state, 0.125F);
+					entity.hide_slate_2 = true;
+				}
+				entity.last_tick_slate_2_rotate = entity.slate_2_rotate = limit;
+			}
+			if (entity.slate_3_rotate >= limit) {
+				if (entity.doorType != DoorType.NORMAL) {
+					entity.crashingParticles(level, pos, state, 0.125F);
+					entity.hide_slate_3 = true;
+				} else {
+					entity.hide_slate_1 = true;
+					entity.hide_slate_2 = true;
+					entity.hide_slate_3 = true;
+					entity.hide_lock = true;
+					entity.hide_back_wall = true;
+				}
+				entity.last_tick_slate_3_rotate = entity.slate_3_rotate = limit;
+				if (!level.isClientSide()) {
+					if (entity.doorType != DoorType.NORMAL) {
+						entity.break_blocks = true;
+					} else {
+						if (entity.is_in_dungeon) {
+							entity.animate_tile_recess = true;
+						} else {
+							entity.break_blocks = true;
+						}
+					}
+					entity.animate_open = false;
+					entity.setChanged();
+				}
+			}
+			if (entity.falling_shake) {
+				entity.shake(10);
+				entity.falling_shake = entity.shaking;
+			}
+		}
+
+		if (!level.isClientSide()) {
+			Direction facing = state.getValue(DungeonDoorRunesBlock.FACING);
+			if (entity.top_state_prev == entity.top_code && entity.mid_state_prev == entity.mid_code && entity.bottom_state_prev == entity.bottom_code) {
+				if (entity.doorType == DoorType.NORMAL) {
+					if (!entity.animate_open_recess) {
+						entity.animate_open_recess = true;
+						entity.setChanged();
+					}
+				} else {
+					if (!entity.animate_open) {
+						entity.animate_open = true;
+						entity.setChanged();
+					}
+				}
+			}
+			if (entity.break_blocks) {
+				DungeonDoorRunesBlock.breakAllDoorBlocks(level, pos, facing, entity.is_in_dungeon && entity.doorType == DoorType.NORMAL, false);
+			}
+		}
+	}
+
+	@Override
+	public void onLoad() {
+		super.onLoad();
+
+		// Random render offset for the rune glow
+		this.renderTicks = new Random(this.getBlockPos().asLong()).nextInt(12000);
+	}
+
+	public void shake(int shakeTimerMax) {
+		this.shakingTimerMax = shakeTimerMax;
+		this.prev_shake_timer = this.shake_timer;
+		if (this.shake_timer == 0) {
+			this.shake_timer = 1;
+		}
+		if (this.shake_timer > 0)
+			this.shake_timer++;
+
+		this.shaking = this.shake_timer < this.shakingTimerMax;
+	}
+
+	public void cycleTopState(Level level, BlockPos pos) {
+		if (this.top_rotate == 0) {
+			this.top_state_prev = this.top_state;
+			this.top_state++;
+			if (this.top_state > 7)
+				this.top_state = 0;
+			this.setChanged();
+			this.playLockSound(level, pos);
+		}
+	}
+
+	public void cycleMidState(Level level, BlockPos pos) {
+		if (this.mid_rotate == 0) {
+			this.mid_state_prev = this.mid_state;
+			this.mid_state++;
+			if (this.mid_state > 7)
+				this.mid_state = 0;
+			this.setChanged();
+			this.playLockSound(level, pos);
+		}
+	}
+
+	public void cycleBottomState(Level level, BlockPos pos) {
+		if (this.bottom_rotate == 0) {
+			this.bottom_state_prev = this.bottom_state;
+			this.bottom_state++;
+			if (this.bottom_state > 7)
+				this.bottom_state = 0;
+			this.setChanged();
+			this.playLockSound(level, pos);
+		}
+	}
+
+	public void enterLockCode(Level level, BlockPos pos) {
+		this.top_code = this.top_state;
+		this.mid_code = this.mid_state;
+		this.bottom_code = this.bottom_state;
+		this.top_state_prev = this.top_state = 0;
+		this.mid_state_prev = this.mid_state = 0;
+		this.bottom_state_prev = this.bottom_state = 0;
+		level.playSound(null, pos, SoundEvents.UI_BUTTON_CLICK.value(), SoundSource.BLOCKS, 1.0F, 1.0F);
+		this.setChanged();
+	}
+
+	private void playLockSound(Level level, BlockPos pos) {
+		level.playSound(null, pos, SoundRegistry.MUD_DOOR_LOCK.get(), SoundSource.BLOCKS, 1.0F, 1.0F);
+	}
+
+	private void playOpenRecessSound(Level level, BlockPos pos, boolean isBigDoor) {
+		level.playSound(null, pos, SoundRegistry.MUD_DOOR_1.get(), SoundSource.BLOCKS, isBigDoor ? 1.0F : 0.5F, 1.0F);
+	}
+
+	private void playOpenSinkingSound(Level level, BlockPos pos) {
+		level.playSound(null, pos, SoundRegistry.MUD_DOOR_2.get(), SoundSource.BLOCKS, 1.0F, 0.9F);
+	}
+
+	private void playTrapFallingSound(Level level, BlockPos pos) {
+		level.playSound(null, pos, SoundRegistry.MUD_DOOR_TRAP.get(), SoundSource.BLOCKS, 1.0F, 1.25F);
+	}
+
+	@Override
+	protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.saveAdditional(tag, registries);
+		tag.putInt("top_code", this.top_code);
+		tag.putInt("mid_code", this.mid_code);
+		tag.putInt("bottom_code", this.bottom_code);
+		tag.putInt("top_state", this.top_state);
+		tag.putInt("mid_state", this.mid_state);
+		tag.putInt("bottom_state", this.bottom_state);
+		tag.putInt("top_state_prev", this.top_state_prev);
+		tag.putInt("mid_state_prev", this.mid_state_prev);
+		tag.putInt("bottom_state_prev", this.bottom_state_prev);
+		tag.putInt("door_type", this.doorType.ordinal());
+		tag.putBoolean("animate_open", this.animate_open);
+		tag.putBoolean("animate_open_recess", this.animate_open_recess);
+		tag.putBoolean("animate_tile_recess", this.animate_tile_recess);
+		tag.putBoolean("break_blocks", this.break_blocks);
+		tag.putBoolean("hide_slate_1", this.hide_slate_1);
+		tag.putBoolean("hide_slate_2", this.hide_slate_2);
+		tag.putBoolean("hide_slate_3", this.hide_slate_3);
+		tag.putBoolean("hide_lock", this.hide_lock);
+		tag.putBoolean("hide_back_wall", this.hide_back_wall);
+		tag.putBoolean("is_in_dungeon", this.is_in_dungeon);
+		tag.putBoolean("is_gate_entrance", this.is_gate_entrance);
+	}
+
+	@Override
+	protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+		super.loadAdditional(tag, registries);
+		this.top_code = tag.getInt("top_code");
+		this.mid_code = tag.getInt("mid_code");
+		this.bottom_code = tag.getInt("bottom_code");
+		this.top_state = tag.getInt("top_state");
+		this.mid_state = tag.getInt("mid_state");
+		this.bottom_state = tag.getInt("bottom_state");
+		this.top_state_prev = tag.getInt("top_state_prev");
+		this.mid_state_prev = tag.getInt("mid_state_prev");
+		this.bottom_state_prev = tag.getInt("bottom_state_prev");
+		this.doorType = DoorType.values()[tag.getInt("door_type")];
+		this.animate_open = tag.getBoolean("animate_open");
+		this.animate_open_recess = tag.getBoolean("animate_open_recess");
+		this.animate_tile_recess = tag.getBoolean("animate_tile_recess");
+		this.break_blocks = tag.getBoolean("break_blocks");
+		this.hide_slate_1 = tag.getBoolean("hide_slate_1");
+		this.hide_slate_2 = tag.getBoolean("hide_slate_2");
+		this.hide_slate_3 = tag.getBoolean("hide_slate_3");
+		this.hide_lock = tag.getBoolean("hide_lock");
+		this.hide_back_wall = tag.getBoolean("hide_back_wall");
+		this.is_in_dungeon = tag.getBoolean("is_in_dungeon");
+		this.is_gate_entrance = tag.getBoolean("is_gate_entrance");
+	}
+
+	@Override
+	public float getShakeIntensity(Entity viewer) {
+		if (this.isShaking()) {
+			double dist = this.getDistance(viewer);
+			float shakeMult = (float) (1.0F - dist / 10.0F);
+			if (dist >= 10.0F) {
+				return 0.0F;
+			}
+			return (float) ((Math.sin(this.getShakingProgress() * Math.PI) + 0.1F) * 0.075F * shakeMult);
+		} else {
+			return 0.0F;
+		}
+	}
+
+	public float getDistance(Entity entity) {
+		float distX = (float) (this.getBlockPos().getX() - entity.blockPosition().getX());
+		float distY = (float) (this.getBlockPos().getY() - entity.blockPosition().getY());
+		float distZ = (float) (this.getBlockPos().getZ() - entity.blockPosition().getZ());
+		return Mth.sqrt(distX * distX + distY * distY + distZ * distZ);
+	}
+
+	public boolean isShaking() {
+		return this.shaking;
+	}
+
+	public float getShakingProgress() {
+		return 1.0F / this.shakingTimerMax * (this.prev_shake_timer + (this.shake_timer - this.prev_shake_timer));
+	}
+
+	public boolean isMimic() {
+		return this.doorType != DoorType.NORMAL;
+	}
+
+	public ItemStack cachedStack() {
+		return renderStack;
+	}
+
+	public enum DoorType {
+		NORMAL,
+		BARRISHEE,
+		CHIEF
+	}
+}

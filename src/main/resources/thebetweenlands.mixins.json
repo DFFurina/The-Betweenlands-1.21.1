@@ -1,0 +1,24 @@
+{
+  "required": true,
+  "minVersion": "0.8.5",
+  "package": "thebetweenlands.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": [
+    "ClientLevelMixin",
+    "GameRendererMixin",
+    "HumanoidArmorLayerMixin",
+    "LevelRendererMixin",
+    "ModelBlockRendererMixin",
+    "ParticleEngineMixin",
+    "ScreenEffectRendererMixin",
+    "ScreenMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "mixins": [
+    "LevelMixin",
+    "RandomStateMixin",
+    "StateHolderMixin"
+  ]
+}

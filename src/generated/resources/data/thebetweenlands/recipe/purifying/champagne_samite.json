@@ -1,0 +1,18 @@
+{
+  "type": "thebetweenlands:purifier",
+  "input": {
+    "type": "neoforge:difference",
+    "base": {
+      "tag": "thebetweenlands:samite"
+    },
+    "subtracted": {
+      "item": "thebetweenlands:champagne_samite"
+    }
+  },
+  "purifying_time": 432,
+  "result": {
+    "count": 1,
+    "id": "thebetweenlands:champagne_samite"
+  },
+  "water_needed": 250
+}

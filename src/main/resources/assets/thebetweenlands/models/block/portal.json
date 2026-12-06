@@ -1,0 +1,48 @@
+{
+  "parent": "minecraft:block/block",
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "portal": "thebetweenlands:block/portal",
+    "particle": "thebetweenlands:block/portal"
+  },
+  "elements": [
+    {
+      "from": [
+        0,
+        0,
+        0
+      ],
+      "to": [
+        16,
+        16,
+        16
+      ],
+      "faces": {
+        "down": {
+          "texture": "#portal",
+          "cullface": "down"
+        },
+        "up": {
+          "texture": "#portal",
+          "cullface": "up"
+        },
+        "north": {
+          "texture": "#portal",
+          "cullface": "north"
+        },
+        "south": {
+          "texture": "#portal",
+          "cullface": "south"
+        },
+        "west": {
+          "texture": "#portal",
+          "cullface": "west"
+        },
+        "east": {
+          "texture": "#portal",
+          "cullface": "east"
+        }
+      }
+    }
+  ]
+}

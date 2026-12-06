@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cross",
+  "textures": {
+    "cross": "thebetweenlands:block/rope_bottom"
+  }
+}

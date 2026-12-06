@@ -1,0 +1,19 @@
+{
+  "values": [
+    "thebetweenlands:betweenlands_bedrock",
+    "thebetweenlands:mob_spawner",
+    "thebetweenlands:item_cage",
+    "thebetweenlands:dungeon_door_runes",
+    "thebetweenlands:crawler_dungeon_door_runes",
+    "thebetweenlands:mimic_dungeon_door_runes",
+    "thebetweenlands:spike_trap",
+    "thebetweenlands:mud_brick_spike_trap",
+    "thebetweenlands:mud_tile_spike_trap",
+    "thebetweenlands:druid_altar",
+    "thebetweenlands:beam_origin",
+    "thebetweenlands:beam_relay",
+    "thebetweenlands:decay_pit_control",
+    "thebetweenlands:decay_pit_ground_chain",
+    "thebetweenlands:decay_pit_hanging_chain"
+  ]
+}

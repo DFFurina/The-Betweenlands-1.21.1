@@ -1,0 +1,2406 @@
+{
+  "ambient.blood_sky": {
+    "sounds": [
+      "thebetweenlands:ambient/blood_sky"
+    ]
+  },
+  "ambient.blood_sky_roar": {
+    "sounds": [
+      "thebetweenlands:ambient/blood_sky_roar"
+    ],
+    "subtitle": "subtitles.thebetweenlands.ambient.blood_sky_roar"
+  },
+  "ambient.cave": {
+    "sounds": [
+      "thebetweenlands:ambient/cave"
+    ]
+  },
+  "ambient.cave_spook": {
+    "sounds": [
+      "thebetweenlands:ambient/cave_spook1",
+      "thebetweenlands:ambient/cave_spook2",
+      "thebetweenlands:ambient/cave_spook3"
+    ],
+    "subtitle": "subtitles.thebetweenlands.ambient.cave_spook"
+  },
+  "ambient.deep_waters": {
+    "sounds": [
+      "thebetweenlands:ambient/deep_waters"
+    ]
+  },
+  "ambient.floating_island": {
+    "sounds": [
+      "thebetweenlands:ambient/floating_island"
+    ]
+  },
+  "ambient.frosty": {
+    "sounds": [
+      "thebetweenlands:ambient/frosty"
+    ]
+  },
+  "ambient.lightning": {
+    "sounds": [
+      "thebetweenlands:ambient/lightning1",
+      "thebetweenlands:ambient/lightning2",
+      "thebetweenlands:ambient/lightning3"
+    ],
+    "subtitle": "subtitles.thebetweenlands.ambient.lightning"
+  },
+  "ambient.rain_dripping": {
+    "sounds": [
+      "thebetweenlands:ambient/rain_dripping"
+    ]
+  },
+  "ambient.rain_medium": {
+    "sounds": [
+      "thebetweenlands:ambient/rain_medium"
+    ],
+    "subtitle": "subtitles.thebetweenlands.ambient.rain_medium"
+  },
+  "ambient.rain_mount": {
+    "sounds": [
+      "thebetweenlands:ambient/rain_mount"
+    ]
+  },
+  "ambient.rain_strong": {
+    "sounds": [
+      "thebetweenlands:ambient/rain_strong"
+    ]
+  },
+  "ambient.rain_weak": {
+    "sounds": [
+      "thebetweenlands:ambient/rain_weak"
+    ]
+  },
+  "ambient.rift_creak": {
+    "sounds": [
+      "thebetweenlands:ambient/rift_creak1",
+      "thebetweenlands:ambient/rift_creak2",
+      "thebetweenlands:ambient/rift_creak3"
+    ],
+    "subtitle": "subtitles.thebetweenlands.ambient.rift_creak"
+  },
+  "ambient.rift_open": {
+    "sounds": [
+      "thebetweenlands:ambient/rift_open"
+    ],
+    "subtitle": "subtitles.thebetweenlands.ambient.rift_open"
+  },
+  "ambient.sludge_worm_dungeon": {
+    "sounds": [
+      "thebetweenlands:ambient/sludge_worm_dungeon"
+    ]
+  },
+  "ambient.snowfall": {
+    "sounds": [
+      "thebetweenlands:ambient/snowfall"
+    ]
+  },
+  "ambient.spoopy": {
+    "sounds": [
+      "thebetweenlands:ambient/spoopy"
+    ]
+  },
+  "ambient.swamp": {
+    "sounds": [
+      "thebetweenlands:ambient/swamp"
+    ]
+  },
+  "ambient.swamp_dense_fog": {
+    "sounds": [
+      "thebetweenlands:ambient/swamp_dense_fog"
+    ]
+  },
+  "ambient.thunder": {
+    "sounds": [
+      "thebetweenlands:ambient/thunder1",
+      "thebetweenlands:ambient/thunder2",
+      "thebetweenlands:ambient/thunder3",
+      "thebetweenlands:ambient/thunder4",
+      "thebetweenlands:ambient/thunder5"
+    ],
+    "subtitle": "subtitles.thebetweenlands.ambient.thunder"
+  },
+  "ambient.water": {
+    "sounds": [
+      "thebetweenlands:ambient/water"
+    ]
+  },
+  "ambient.wight_fortress": {
+    "sounds": [
+      "thebetweenlands:ambient/wight_fortress"
+    ]
+  },
+  "block.animator": {
+    "sounds": [
+      "thebetweenlands:block/animator"
+    ],
+    "subtitle": "subtitles.thebetweenlands.block.animator"
+  },
+  "block.beam_activate": {
+    "sounds": [
+      "thebetweenlands:block/beam_activate"
+    ],
+    "subtitle": "subtitles.thebetweenlands.block.beam_activate"
+  },
+  "block.beam_switch": {
+    "sounds": [
+      "thebetweenlands:block/beam_switch"
+    ],
+    "subtitle": "subtitles.thebetweenlands.block.beam_switch"
+  },
+  "block.brazier_light": {
+    "sounds": [
+      "thebetweenlands:block/brazier_light"
+    ],
+    "subtitle": "subtitles.thebetweenlands.block.brazier_light"
+  },
+  "block.chimes_auroras": {
+    "sounds": [
+      "thebetweenlands:block/chimes_auroras"
+    ]
+  },
+  "block.chimes_blood_sky": {
+    "sounds": [
+      "thebetweenlands:block/chimes_blood_sky"
+    ]
+  },
+  "block.chimes_dense_fog": {
+    "sounds": [
+      "thebetweenlands:block/chimes_dense_fog"
+    ]
+  },
+  "block.chimes_heavy_rain": {
+    "sounds": [
+      "thebetweenlands:block/chimes_heavy_rain"
+    ]
+  },
+  "block.chimes_rift": {
+    "sounds": [
+      "thebetweenlands:block/chimes_rift"
+    ]
+  },
+  "block.chimes_snowfall": {
+    "sounds": [
+      "thebetweenlands:block/chimes_snowfall"
+    ]
+  },
+  "block.chimes_thunderstorm": {
+    "sounds": [
+      "thebetweenlands:block/chimes_thunderstorm"
+    ]
+  },
+  "block.chimes_wind": {
+    "sounds": [
+      "thebetweenlands:block/chimes_wind1",
+      "thebetweenlands:block/chimes_wind2",
+      "thebetweenlands:block/chimes_wind3"
+    ],
+    "subtitle": "subtitles.thebetweenlands.block.chimes_wind"
+  },
+  "block.crumble": {
+    "sounds": [
+      "thebetweenlands:block/crumble"
+    ],
+    "subtitle": "subtitles.thebetweenlands.block.crumble"
+  },
+  "block.fish_chop": {
+    "sounds": [
+      "thebetweenlands:block/fish_chop"
+    ],
+    "subtitle": "subtitles.thebetweenlands.block.fish_chop"
+  },
+  "block.fishing_tackle_box_close": {
+    "sounds": [
+      "thebetweenlands:block/fishing_tackle_box_close"
+    ],
+    "subtitle": "subtitles.thebetweenlands.block.fishing_tackle_box_close"
+  },
+  "block.fishing_tackle_box_open": {
+    "sounds": [
+      "thebetweenlands:block/fishing_tackle_box_open"
+    ],
+    "subtitle": "subtitles.thebetweenlands.block.fishing_tackle_box_open"
+  },
+  "block.grub_hub_mist": {
+    "sounds": [
+      "thebetweenlands:block/grub_hub_mist"
+    ],
+    "subtitle": "subtitles.thebetweenlands.block.grub_hub_mist"
+  },
+  "block.grub_hub_suck": {
+    "sounds": [
+      "thebetweenlands:block/grub_hub_suck"
+    ],
+    "subtitle": "subtitles.thebetweenlands.block.grub_hub_suck"
+  },
+  "block.infuser_finished": {
+    "sounds": [
+      "thebetweenlands:block/infuser_finished"
+    ],
+    "subtitle": "subtitles.thebetweenlands.block.infuser_finished"
+  },
+  "block.item_cage_break": {
+    "sounds": [
+      "thebetweenlands:block/item_cage_break"
+    ],
+    "subtitle": "subtitles.thebetweenlands.block.item_cage_break"
+  },
+  "block.lyestone_fizz": {
+    "sounds": [
+      "thebetweenlands:block/lyestone_fizz"
+    ],
+    "subtitle": "subtitles.thebetweenlands.block.lyestone_fizz"
+  },
+  "block.mortar_grind": {
+    "sounds": [
+      "thebetweenlands:block/mortar_grind"
+    ],
+    "subtitle": "subtitles.thebetweenlands.block.mortar_grind"
+  },
+  "block.mud_door_1": {
+    "sounds": [
+      "thebetweenlands:block/mud_door_1"
+    ],
+    "subtitle": "subtitles.thebetweenlands.block.mud_door_1"
+  },
+  "block.mud_door_2": {
+    "sounds": [
+      "thebetweenlands:block/mud_door_2"
+    ]
+  },
+  "block.mud_door_lock": {
+    "sounds": [
+      "thebetweenlands:block/mud_door_lock"
+    ],
+    "subtitle": "subtitles.thebetweenlands.block.mud_door_lock"
+  },
+  "block.mud_door_trap": {
+    "sounds": [
+      "thebetweenlands:block/mud_door_trap"
+    ],
+    "subtitle": "subtitles.thebetweenlands.block.mud_door_trap"
+  },
+  "block.pit_fall": {
+    "sounds": [
+      "thebetweenlands:block/pit_fall"
+    ]
+  },
+  "block.plug_hit": {
+    "sounds": [
+      "thebetweenlands:block/plug_hit"
+    ],
+    "subtitle": "subtitles.thebetweenlands.block.plug_hit"
+  },
+  "block.plug_lock": {
+    "sounds": [
+      "thebetweenlands:block/plug_lock"
+    ],
+    "subtitle": "subtitles.thebetweenlands.block.plug_lock"
+  },
+  "block.poop_jet": {
+    "sounds": [
+      "thebetweenlands:block/poop_jet"
+    ],
+    "subtitle": "subtitles.thebetweenlands.block.poop_jet"
+  },
+  "block.portal": {
+    "sounds": [
+      "thebetweenlands:block/portal"
+    ],
+    "subtitle": "subtitles.thebetweenlands.block.portal"
+  },
+  "block.portal_activate": {
+    "sounds": [
+      "thebetweenlands:block/portal_activate"
+    ],
+    "subtitle": "subtitles.thebetweenlands.block.portal_activate"
+  },
+  "block.portal_travel": {
+    "sounds": [
+      "thebetweenlands:block/portal_travel"
+    ],
+    "subtitle": "subtitles.thebetweenlands.block.portal_travel"
+  },
+  "block.portal_trigger": {
+    "sounds": [
+      "thebetweenlands:block/portal_trigger"
+    ],
+    "subtitle": "subtitles.thebetweenlands.block.portal_trigger"
+  },
+  "block.possessed_scream": {
+    "sounds": [
+      "thebetweenlands:block/possessed_scream"
+    ],
+    "subtitle": "subtitles.thebetweenlands.block.possessed_scream"
+  },
+  "block.puffshroom": {
+    "sounds": [
+      "thebetweenlands:block/puffshroom"
+    ],
+    "subtitle": "subtitles.thebetweenlands.block.puffshroom"
+  },
+  "block.purifier": {
+    "sounds": [
+      "thebetweenlands:block/purifier"
+    ],
+    "subtitle": "subtitles.thebetweenlands.block.purifier"
+  },
+  "block.simulacrum_break": {
+    "sounds": [
+      "thebetweenlands:block/simulacrum_break"
+    ]
+  },
+  "block.spike": {
+    "sounds": [
+      "thebetweenlands:block/spike"
+    ],
+    "subtitle": "subtitles.thebetweenlands.block.spike"
+  },
+  "boss.barrishee_theme": {
+    "sounds": [
+      {
+        "name": "thebetweenlands:boss/barrishee_theme",
+        "stream": true,
+        "volume": 2.0
+      }
+    ]
+  },
+  "boss.dreadful_peat_mummy_loop": {
+    "sounds": [
+      {
+        "name": "thebetweenlands:boss/dreadful_peat_mummy_loop",
+        "stream": true,
+        "volume": 2.0
+      }
+    ]
+  },
+  "boss.fortress_boss_loop": {
+    "sounds": [
+      {
+        "name": "thebetweenlands:boss/fortress_boss_loop",
+        "stream": true,
+        "volume": 2.0
+      }
+    ]
+  },
+  "boss.pit_of_decay_loop": {
+    "sounds": [
+      {
+        "name": "thebetweenlands:boss/pit_of_decay_loop",
+        "stream": true,
+        "volume": 2.0
+      }
+    ]
+  },
+  "entity.angler.attack": {
+    "sounds": [
+      "thebetweenlands:entity/angler/attack1",
+      "thebetweenlands:entity/angler/attack2"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.angler.attack"
+  },
+  "entity.ash_sprite.death": {
+    "sounds": [
+      "thebetweenlands:entity/ash_sprite/death"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.ash_sprite.death"
+  },
+  "entity.ash_sprite.hurt": {
+    "sounds": [
+      "thebetweenlands:entity/ash_sprite/hurt1",
+      "thebetweenlands:entity/ash_sprite/hurt2"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.ash_sprite.hurt"
+  },
+  "entity.ash_sprite.idle": {
+    "sounds": [
+      "thebetweenlands:entity/ash_sprite/idle1",
+      "thebetweenlands:entity/ash_sprite/idle2",
+      "thebetweenlands:entity/ash_sprite/idle3"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.ash_sprite.idle"
+  },
+  "entity.barrishee.death": {
+    "sounds": [
+      "thebetweenlands:entity/barrishee/death"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.barrishee.death"
+  },
+  "entity.barrishee.hurt": {
+    "sounds": [
+      "thebetweenlands:entity/barrishee/hurt1",
+      "thebetweenlands:entity/barrishee/hurt2"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.barrishee.hurt"
+  },
+  "entity.barrishee.idle": {
+    "sounds": [
+      "thebetweenlands:entity/barrishee/idle"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.barrishee.idle"
+  },
+  "entity.barrishee.scream": {
+    "sounds": [
+      "thebetweenlands:entity/barrishee/scream"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.barrishee.scream"
+  },
+  "entity.barrishee.step": {
+    "sounds": [
+      "thebetweenlands:entity/barrishee/step1",
+      "thebetweenlands:entity/barrishee/step2",
+      "thebetweenlands:entity/barrishee/step3",
+      "thebetweenlands:entity/barrishee/step4"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "entity.boulder_sprite.death": {
+    "sounds": [
+      "thebetweenlands:entity/boulder_sprite/death"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.boulder_sprite.death"
+  },
+  "entity.boulder_sprite.hurt": {
+    "sounds": [
+      "thebetweenlands:entity/boulder_sprite/hurt1",
+      "thebetweenlands:entity/boulder_sprite/hurt2"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.boulder_sprite.hurt"
+  },
+  "entity.boulder_sprite.idle": {
+    "sounds": [
+      "thebetweenlands:entity/boulder_sprite/idle1",
+      "thebetweenlands:entity/boulder_sprite/idle2",
+      "thebetweenlands:entity/boulder_sprite/idle3"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.boulder_sprite.idle"
+  },
+  "entity.boulder_sprite.roll": {
+    "sounds": [
+      "thebetweenlands:entity/boulder_sprite/roll"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.boulder_sprite.roll"
+  },
+  "entity.bubble.land": {
+    "sounds": [
+      "thebetweenlands:entity/bubble/land1",
+      "thebetweenlands:entity/bubble/land2",
+      "thebetweenlands:entity/bubble/land3"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.bubble.land"
+  },
+  "entity.bubble.pop": {
+    "sounds": [
+      "thebetweenlands:entity/bubble/pop1",
+      "thebetweenlands:entity/bubble/pop2",
+      "thebetweenlands:entity/bubble/pop3"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.bubble.pop"
+  },
+  "entity.bubble.spit": {
+    "sounds": [
+      "thebetweenlands:entity/bubble/spit1",
+      "thebetweenlands:entity/bubble/spit2",
+      "thebetweenlands:entity/bubble/spit3"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.bubble.spit"
+  },
+  "entity.chiromaw.death": {
+    "sounds": [
+      "thebetweenlands:entity/chiromaw/death"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.chiromaw.death"
+  },
+  "entity.chiromaw.hurt": {
+    "sounds": [
+      "thebetweenlands:entity/chiromaw/hurt1",
+      "thebetweenlands:entity/chiromaw/hurt2"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.chiromaw.hurt"
+  },
+  "entity.chiromaw.idle": {
+    "sounds": [
+      "thebetweenlands:entity/chiromaw/idle1",
+      "thebetweenlands:entity/chiromaw/idle2",
+      "thebetweenlands:entity/chiromaw/idle3",
+      "thebetweenlands:entity/chiromaw/idle4"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.chiromaw.idle"
+  },
+  "entity.chiromaw_hatchling.eat": {
+    "sounds": [
+      "thebetweenlands:entity/chiromaw_hatchling/eat1",
+      "thebetweenlands:entity/chiromaw_hatchling/eat2",
+      "thebetweenlands:entity/chiromaw_hatchling/eat3"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.chiromaw_hatchling.eat"
+  },
+  "entity.chiromaw_hatchling.egg": {
+    "sounds": [
+      "thebetweenlands:entity/chiromaw_hatchling/egg1",
+      "thebetweenlands:entity/chiromaw_hatchling/egg2",
+      "thebetweenlands:entity/chiromaw_hatchling/egg3",
+      "thebetweenlands:entity/chiromaw_hatchling/egg4",
+      "thebetweenlands:entity/chiromaw_hatchling/egg5"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.chiromaw_hatchling.egg"
+  },
+  "entity.chiromaw_hatchling.evolve": {
+    "sounds": [
+      "thebetweenlands:entity/chiromaw_hatchling/evolve"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.chiromaw_hatchling.evolve"
+  },
+  "entity.chiromaw_hatchling.hatch": {
+    "sounds": [
+      "thebetweenlands:entity/chiromaw_hatchling/hatch1",
+      "thebetweenlands:entity/chiromaw_hatchling/hatch2",
+      "thebetweenlands:entity/chiromaw_hatchling/hatch3"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.chiromaw_hatchling.hatch"
+  },
+  "entity.chiromaw_hatchling.hungry_long": {
+    "sounds": [
+      "thebetweenlands:entity/chiromaw_hatchling/hungry_long1",
+      "thebetweenlands:entity/chiromaw_hatchling/hungry_long2",
+      "thebetweenlands:entity/chiromaw_hatchling/hungry_long3",
+      "thebetweenlands:entity/chiromaw_hatchling/hungry_long4",
+      "thebetweenlands:entity/chiromaw_hatchling/hungry_long5"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.chiromaw_hatchling.hungry_long"
+  },
+  "entity.chiromaw_hatchling.hungry_short": {
+    "sounds": [
+      "thebetweenlands:entity/chiromaw_hatchling/hungry_short1",
+      "thebetweenlands:entity/chiromaw_hatchling/hungry_short2",
+      "thebetweenlands:entity/chiromaw_hatchling/hungry_short3",
+      "thebetweenlands:entity/chiromaw_hatchling/hungry_short4",
+      "thebetweenlands:entity/chiromaw_hatchling/hungry_short5"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.chiromaw_hatchling.hungry_short"
+  },
+  "entity.chiromaw_hatchling.idle": {
+    "sounds": [
+      "thebetweenlands:entity/chiromaw_hatchling/idle1",
+      "thebetweenlands:entity/chiromaw_hatchling/idle2",
+      "thebetweenlands:entity/chiromaw_hatchling/idle3",
+      "thebetweenlands:entity/chiromaw_hatchling/idle4"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.chiromaw_hatchling.idle"
+  },
+  "entity.chiromaw_hatchling.no": {
+    "sounds": [
+      "thebetweenlands:entity/chiromaw_hatchling/no"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.chiromaw_hatchling.no"
+  },
+  "entity.chiromaw_matriarch.barb_fire": {
+    "sounds": [
+      "thebetweenlands:entity/chiromaw_matriarch/barb_fire1",
+      "thebetweenlands:entity/chiromaw_matriarch/barb_fire2",
+      "thebetweenlands:entity/chiromaw_matriarch/barb_fire3"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.chiromaw_matriarch.barb_fire"
+  },
+  "entity.chiromaw_matriarch.barb_hit": {
+    "sounds": [
+      "thebetweenlands:entity/chiromaw_matriarch/barb_hit1",
+      "thebetweenlands:entity/chiromaw_matriarch/barb_hit2",
+      "thebetweenlands:entity/chiromaw_matriarch/barb_hit3"
+    ]
+  },
+  "entity.chiromaw_matriarch.death": {
+    "sounds": [
+      "thebetweenlands:entity/chiromaw_matriarch/death"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.chiromaw_matriarch.death"
+  },
+  "entity.chiromaw_matriarch.flap": {
+    "sounds": [
+      "thebetweenlands:entity/chiromaw_matriarch/flap1",
+      "thebetweenlands:entity/chiromaw_matriarch/flap2",
+      "thebetweenlands:entity/chiromaw_matriarch/flap3"
+    ]
+  },
+  "entity.chiromaw_matriarch.grab": {
+    "sounds": [
+      "thebetweenlands:entity/chiromaw_matriarch/grab"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.chiromaw_matriarch.grab"
+  },
+  "entity.chiromaw_matriarch.hurt": {
+    "sounds": [
+      "thebetweenlands:entity/chiromaw_matriarch/hurt1",
+      "thebetweenlands:entity/chiromaw_matriarch/hurt2"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.chiromaw_matriarch.hurt"
+  },
+  "entity.chiromaw_matriarch.idle": {
+    "sounds": [
+      "thebetweenlands:entity/chiromaw_matriarch/idle1",
+      "thebetweenlands:entity/chiromaw_matriarch/idle2",
+      "thebetweenlands:entity/chiromaw_matriarch/idle3",
+      "thebetweenlands:entity/chiromaw_matriarch/idle4"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.chiromaw_matriarch.idle"
+  },
+  "entity.chiromaw_matriarch.land": {
+    "sounds": [
+      "thebetweenlands:entity/chiromaw_matriarch/land"
+    ]
+  },
+  "entity.chiromaw_matriarch.poop": {
+    "sounds": [
+      "thebetweenlands:entity/chiromaw_matriarch/poop1",
+      "thebetweenlands:entity/chiromaw_matriarch/poop2",
+      "thebetweenlands:entity/chiromaw_matriarch/poop3"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.chiromaw_matriarch.poop"
+  },
+  "entity.chiromaw_matriarch.release": {
+    "sounds": [
+      "thebetweenlands:entity/chiromaw_matriarch/release"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.chiromaw_matriarch.release"
+  },
+  "entity.chiromaw_matriarch.roar": {
+    "sounds": [
+      "thebetweenlands:entity/chiromaw_matriarch/roar"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.chiromaw_matriarch.roar"
+  },
+  "entity.chiromaw_matriarch.splat": {
+    "sounds": [
+      "thebetweenlands:entity/chiromaw_matriarch/splat1",
+      "thebetweenlands:entity/chiromaw_matriarch/splat2",
+      "thebetweenlands:entity/chiromaw_matriarch/splat3"
+    ]
+  },
+  "entity.crab.snip": {
+    "sounds": [
+      "thebetweenlands:entity/crab/snip"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.crab.snip"
+  },
+  "entity.crypt_crawler.death": {
+    "sounds": [
+      "thebetweenlands:entity/crypt_crawler/death"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.crypt_crawler.death"
+  },
+  "entity.crypt_crawler.dig": {
+    "sounds": [
+      "thebetweenlands:entity/crypt_crawler/dig"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.crypt_crawler.dig"
+  },
+  "entity.crypt_crawler.hurt": {
+    "sounds": [
+      "thebetweenlands:entity/crypt_crawler/hurt1",
+      "thebetweenlands:entity/crypt_crawler/hurt2"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.crypt_crawler.hurt"
+  },
+  "entity.crypt_crawler.idle": {
+    "sounds": [
+      "thebetweenlands:entity/crypt_crawler/idle1",
+      "thebetweenlands:entity/crypt_crawler/idle2",
+      "thebetweenlands:entity/crypt_crawler/idle3"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.crypt_crawler.idle"
+  },
+  "entity.dark_druid.chant": {
+    "sounds": [
+      "thebetweenlands:entity/dark_druid/chant"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.dark_druid.chant"
+  },
+  "entity.dark_druid.death": {
+    "sounds": [
+      "thebetweenlands:entity/dark_druid/death"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.dark_druid.death"
+  },
+  "entity.dark_druid.hurt": {
+    "sounds": [
+      "thebetweenlands:entity/dark_druid/hurt"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.dark_druid.hurt"
+  },
+  "entity.dark_druid.idle": {
+    "sounds": [
+      "thebetweenlands:entity/dark_druid/idle1",
+      "thebetweenlands:entity/dark_druid/idle2"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.dark_druid.idle"
+  },
+  "entity.dark_druid.teleport": {
+    "sounds": [
+      "thebetweenlands:entity/dark_druid/teleport"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.dark_druid.teleport"
+  },
+  "entity.draeton.anchor": {
+    "sounds": [
+      "thebetweenlands:entity/draeton/anchor"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.draeton.anchor"
+  },
+  "entity.draeton.burner": {
+    "sounds": [
+      "thebetweenlands:entity/draeton/burner"
+    ]
+  },
+  "entity.draeton.damage": {
+    "sounds": [
+      "thebetweenlands:entity/draeton/damage1",
+      "thebetweenlands:entity/draeton/damage2",
+      "thebetweenlands:entity/draeton/damage3",
+      "thebetweenlands:entity/draeton/damage4"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.draeton.damage"
+  },
+  "entity.draeton.leak_loop": {
+    "sounds": [
+      "thebetweenlands:entity/draeton/leak_loop"
+    ]
+  },
+  "entity.draeton.leak_start": {
+    "sounds": [
+      "thebetweenlands:entity/draeton/leak_start"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.draeton.leak_start"
+  },
+  "entity.draeton.plug": {
+    "sounds": [
+      "thebetweenlands:entity/draeton/plug"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.draeton.plug"
+  },
+  "entity.draeton.pop": {
+    "sounds": [
+      "thebetweenlands:entity/draeton/pop"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.draeton.pop"
+  },
+  "entity.draeton.pulley": {
+    "sounds": [
+      "thebetweenlands:entity/draeton/pulley"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.draeton.pulley"
+  },
+  "entity.draeton.turn": {
+    "sounds": [
+      "thebetweenlands:entity/draeton/turn1",
+      "thebetweenlands:entity/draeton/turn2",
+      "thebetweenlands:entity/draeton/turn3",
+      "thebetweenlands:entity/draeton/turn4",
+      "thebetweenlands:entity/draeton/turn5"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.draeton.turn"
+  },
+  "entity.dragonfly": {
+    "sounds": [
+      "thebetweenlands:entity/dragonfly"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.dragonfly"
+  },
+  "entity.dreadful_peat_mummy.bite": {
+    "sounds": [
+      "thebetweenlands:entity/dreadful_peat_mummy/bite"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.dreadful_peat_mummy.bite"
+  },
+  "entity.dreadful_peat_mummy.death": {
+    "sounds": [
+      "thebetweenlands:entity/dreadful_peat_mummy/death"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.dreadful_peat_mummy.death"
+  },
+  "entity.dreadful_peat_mummy.emerge": {
+    "sounds": [
+      "thebetweenlands:entity/dreadful_peat_mummy/emerge"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.dreadful_peat_mummy.emerge"
+  },
+  "entity.dreadful_peat_mummy.hurt": {
+    "sounds": [
+      "thebetweenlands:entity/dreadful_peat_mummy/hurt1",
+      "thebetweenlands:entity/dreadful_peat_mummy/hurt2",
+      "thebetweenlands:entity/dreadful_peat_mummy/hurt3",
+      "thebetweenlands:entity/dreadful_peat_mummy/hurt4",
+      "thebetweenlands:entity/dreadful_peat_mummy/hurt5"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.dreadful_peat_mummy.hurt"
+  },
+  "entity.dreadful_peat_mummy.idle": {
+    "sounds": [
+      "thebetweenlands:entity/dreadful_peat_mummy/idle1",
+      "thebetweenlands:entity/dreadful_peat_mummy/idle2",
+      "thebetweenlands:entity/dreadful_peat_mummy/idle3",
+      "thebetweenlands:entity/dreadful_peat_mummy/idle4",
+      "thebetweenlands:entity/dreadful_peat_mummy/idle5"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.dreadful_peat_mummy.idle"
+  },
+  "entity.dreadful_peat_mummy.lick": {
+    "sounds": [
+      "thebetweenlands:entity/dreadful_peat_mummy/lick"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.dreadful_peat_mummy.lick"
+  },
+  "entity.dreadful_peat_mummy.retch": {
+    "sounds": [
+      "thebetweenlands:entity/dreadful_peat_mummy/retch"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.dreadful_peat_mummy.retch"
+  },
+  "entity.dreadful_peat_mummy.scream": {
+    "sounds": [
+      "thebetweenlands:entity/dreadful_peat_mummy/scream"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.dreadful_peat_mummy.scream"
+  },
+  "entity.dreadful_peat_mummy.swipe": {
+    "sounds": [
+      "thebetweenlands:entity/dreadful_peat_mummy/swipe"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.dreadful_peat_mummy.swipe"
+  },
+  "entity.emberling.death": {
+    "sounds": [
+      "thebetweenlands:entity/emberling/death"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.emberling.death"
+  },
+  "entity.emberling.flames": {
+    "sounds": [
+      "thebetweenlands:entity/emberling/flames"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.emberling.flames"
+  },
+  "entity.emberling.hurt": {
+    "sounds": [
+      "thebetweenlands:entity/emberling/hurt1",
+      "thebetweenlands:entity/emberling/hurt2"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.emberling.hurt"
+  },
+  "entity.emberling.idle": {
+    "sounds": [
+      "thebetweenlands:entity/emberling/idle1",
+      "thebetweenlands:entity/emberling/idle2",
+      "thebetweenlands:entity/emberling/idle3",
+      "thebetweenlands:entity/emberling/idle4",
+      "thebetweenlands:entity/emberling/idle5"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.emberling.idle"
+  },
+  "entity.emberling.jump": {
+    "sounds": [
+      "thebetweenlands:entity/emberling/jump"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.emberling.jump"
+  },
+  "entity.energy_sword.orb": {
+    "sounds": [
+      "thebetweenlands:entity/energy_sword/orb"
+    ]
+  },
+  "entity.energy_sword.sword": {
+    "sounds": [
+      "thebetweenlands:entity/energy_sword/sword"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.energy_sword.sword"
+  },
+  "entity.fish.death": {
+    "sounds": [
+      "thebetweenlands:entity/fish/death"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.fish.death"
+  },
+  "entity.fish.flop": {
+    "sounds": [
+      "mob/guardian/flop1",
+      "mob/guardian/flop2",
+      "mob/guardian/flop3",
+      "mob/guardian/flop4"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.fish.flop"
+  },
+  "entity.fish.hurt": {
+    "sounds": [
+      "thebetweenlands:entity/fish/hurt1",
+      "thebetweenlands:entity/fish/hurt2",
+      "thebetweenlands:entity/fish/hurt3"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.fish.hurt"
+  },
+  "entity.frog.death": {
+    "sounds": [
+      "thebetweenlands:entity/frog/death"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.frog.death"
+  },
+  "entity.frog.hurt": {
+    "sounds": [
+      "thebetweenlands:entity/frog/hurt1",
+      "thebetweenlands:entity/frog/hurt2",
+      "thebetweenlands:entity/frog/hurt3"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.frog.hurt"
+  },
+  "entity.frog.idle": {
+    "sounds": [
+      "thebetweenlands:entity/frog/idle1",
+      "thebetweenlands:entity/frog/idle2",
+      "thebetweenlands:entity/frog/idle3",
+      "thebetweenlands:entity/frog/idle4"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.frog.idle"
+  },
+  "entity.gecko.death": {
+    "sounds": [
+      "thebetweenlands:entity/gecko/death"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.gecko.death"
+  },
+  "entity.gecko.hide": {
+    "sounds": [
+      "thebetweenlands:entity/gecko/hide"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.gecko.hide"
+  },
+  "entity.gecko.hurt": {
+    "sounds": [
+      "thebetweenlands:entity/gecko/hurt"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.gecko.hurt"
+  },
+  "entity.gecko.idle": {
+    "sounds": [
+      "thebetweenlands:entity/gecko/idle1",
+      "thebetweenlands:entity/gecko/idle2",
+      "thebetweenlands:entity/gecko/idle3",
+      "thebetweenlands:entity/gecko/idle4"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.gecko.idle"
+  },
+  "entity.giant_toad.death": {
+    "sounds": [
+      "thebetweenlands:entity/giant_toad/death"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.giant_toad.death"
+  },
+  "entity.giant_toad.hurt": {
+    "sounds": [
+      "thebetweenlands:entity/giant_toad/hurt1",
+      "thebetweenlands:entity/giant_toad/hurt2",
+      "thebetweenlands:entity/giant_toad/hurt3"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.giant_toad.hurt"
+  },
+  "entity.giant_toad.idle": {
+    "sounds": [
+      "thebetweenlands:entity/giant_toad/idle1",
+      "thebetweenlands:entity/giant_toad/idle2",
+      "thebetweenlands:entity/giant_toad/idle3",
+      "thebetweenlands:entity/giant_toad/idle4"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.giant_toad.idle"
+  },
+  "entity.greebling.coracle_sink": {
+    "sounds": [
+      "thebetweenlands:entity/greebling/coracle_sink"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.greebling.coracle_sink"
+  },
+  "entity.greebling.fall": {
+    "sounds": [
+      "thebetweenlands:entity/greebling/fall"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.greebling.fall"
+  },
+  "entity.greebling.giggle": {
+    "sounds": [
+      "thebetweenlands:entity/greebling/giggle"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.greebling.giggle"
+  },
+  "entity.greebling.hey": {
+    "sounds": [
+      "thebetweenlands:entity/greebling/hey"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.greebling.hey"
+  },
+  "entity.greebling.hum": {
+    "sounds": [
+      "thebetweenlands:entity/greebling/hum"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.greebling.hum"
+  },
+  "entity.greebling.vanish": {
+    "sounds": [
+      "thebetweenlands:entity/greebling/vanish"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.greebling.vanish"
+  },
+  "entity.jellyfish.death": {
+    "sounds": [
+      "thebetweenlands:entity/jellyfish/hurt1",
+      "thebetweenlands:entity/jellyfish/hurt2",
+      "thebetweenlands:entity/jellyfish/hurt3",
+      "thebetweenlands:entity/jellyfish/hurt4"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.jellyfish.death"
+  },
+  "entity.jellyfish.hurt": {
+    "sounds": [
+      "thebetweenlands:entity/jellyfish/hurt1",
+      "thebetweenlands:entity/jellyfish/hurt2",
+      "thebetweenlands:entity/jellyfish/hurt3",
+      "thebetweenlands:entity/jellyfish/hurt4"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.jellyfish.hurt"
+  },
+  "entity.jellyfish.swim": {
+    "sounds": [
+      "thebetweenlands:entity/jellyfish/swim1",
+      "thebetweenlands:entity/jellyfish/swim2",
+      "thebetweenlands:entity/jellyfish/swim3",
+      "thebetweenlands:entity/jellyfish/swim4",
+      "thebetweenlands:entity/jellyfish/swim5"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.jellyfish.swim"
+  },
+  "entity.jellyfish.zap": {
+    "sounds": [
+      "thebetweenlands:entity/jellyfish/zap1",
+      "thebetweenlands:entity/jellyfish/zap2",
+      "thebetweenlands:entity/jellyfish/zap3"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.jellyfish.zap"
+  },
+  "entity.leech.death": {
+    "sounds": [
+      "thebetweenlands:entity/snail/death"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.leech.death"
+  },
+  "entity.leech.hurt": {
+    "sounds": [
+      "thebetweenlands:entity/snail/hurt"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.leech.hurt"
+  },
+  "entity.leech.idle": {
+    "sounds": [
+      "thebetweenlands:entity/snail/idle1",
+      "thebetweenlands:entity/snail/idle2"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.leech.idle"
+  },
+  "entity.living_root.death": {
+    "sounds": [
+      "dig/wood1",
+      "dig/wood2",
+      "dig/wood3",
+      "dig/wood4"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.living_root.death"
+  },
+  "entity.living_root.emerge": {
+    "sounds": [
+      "thebetweenlands:entity/living_root/emerge"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.living_root.emerge"
+  },
+  "entity.living_root.hurt": {
+    "sounds": [
+      "step/wood1",
+      "step/wood2",
+      "step/wood3",
+      "step/wood4",
+      "step/wood5",
+      "step/wood6"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.living_root.hurt"
+  },
+  "entity.lurker.death": {
+    "sounds": [
+      "thebetweenlands:entity/lurker/death"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.lurker.death"
+  },
+  "entity.lurker.hurt": {
+    "sounds": [
+      "thebetweenlands:entity/lurker/hurt1",
+      "thebetweenlands:entity/lurker/hurt2",
+      "thebetweenlands:entity/lurker/hurt3",
+      "thebetweenlands:entity/lurker/hurt4"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.lurker.hurt"
+  },
+  "entity.lurker.idle": {
+    "sounds": [
+      "thebetweenlands:entity/lurker/idle1",
+      "thebetweenlands:entity/lurker/idle2",
+      "thebetweenlands:entity/lurker/idle3",
+      "thebetweenlands:entity/lurker/idle4",
+      "thebetweenlands:entity/lurker/idle5"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.lurker.idle"
+  },
+  "entity.moving_wall.slam": {
+    "sounds": [
+      "thebetweenlands:entity/moving_wall/slam"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.moving_wall.slam"
+  },
+  "entity.moving_wall.slide": {
+    "sounds": [
+      "thebetweenlands:entity/moving_wall/slide"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.moving_wall.slide"
+  },
+  "entity.olm.death": {
+    "sounds": [
+      "thebetweenlands:entity/olm/death"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.olm.death"
+  },
+  "entity.olm.hurt": {
+    "sounds": [
+      "thebetweenlands:entity/olm/hurt1",
+      "thebetweenlands:entity/olm/hurt2",
+      "thebetweenlands:entity/olm/hurt3"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.olm.hurt"
+  },
+  "entity.peat_mummy.charge": {
+    "sounds": [
+      "thebetweenlands:entity/peat_mummy/charge"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.peat_mummy.charge"
+  },
+  "entity.peat_mummy.death": {
+    "sounds": [
+      "thebetweenlands:entity/peat_mummy/death"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.peat_mummy.death"
+  },
+  "entity.peat_mummy.emerge": {
+    "sounds": [
+      "thebetweenlands:entity/peat_mummy/emerge"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.peat_mummy.emerge"
+  },
+  "entity.peat_mummy.hurt": {
+    "sounds": [
+      "thebetweenlands:entity/peat_mummy/hurt1",
+      "thebetweenlands:entity/peat_mummy/hurt2",
+      "thebetweenlands:entity/peat_mummy/hurt3",
+      "thebetweenlands:entity/peat_mummy/hurt4",
+      "thebetweenlands:entity/peat_mummy/hurt5"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.peat_mummy.hurt"
+  },
+  "entity.peat_mummy.idle": {
+    "sounds": [
+      "thebetweenlands:entity/peat_mummy/idle1",
+      "thebetweenlands:entity/peat_mummy/idle2",
+      "thebetweenlands:entity/peat_mummy/idle3",
+      "thebetweenlands:entity/peat_mummy/idle4",
+      "thebetweenlands:entity/peat_mummy/idle5"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.peat_mummy.idle"
+  },
+  "entity.primordial_malevolence.death": {
+    "sounds": [
+      "thebetweenlands:entity/primordial_malevolence/death"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.primordial_malevolence.death"
+  },
+  "entity.primordial_malevolence.hurt": {
+    "sounds": [
+      "thebetweenlands:entity/primordial_malevolence/hurt1",
+      "thebetweenlands:entity/primordial_malevolence/hurt2",
+      "thebetweenlands:entity/primordial_malevolence/hurt3",
+      "thebetweenlands:entity/primordial_malevolence/hurt4"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.primordial_malevolence.hurt"
+  },
+  "entity.primordial_malevolence.idle": {
+    "sounds": [
+      "thebetweenlands:entity/primordial_malevolence/idle1",
+      "thebetweenlands:entity/primordial_malevolence/idle2",
+      "thebetweenlands:entity/primordial_malevolence/idle3"
+    ]
+  },
+  "entity.primordial_malevolence.nope": {
+    "sounds": [
+      "thebetweenlands:entity/primordial_malevolence/nope"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.primordial_malevolence.nope"
+  },
+  "entity.primordial_malevolence.shield_down": {
+    "sounds": [
+      "thebetweenlands:entity/primordial_malevolence/shield_down"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.primordial_malevolence.shield_down"
+  },
+  "entity.primordial_malevolence.summon_projectiles": {
+    "sounds": [
+      "thebetweenlands:entity/primordial_malevolence/summon_projectiles"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.primordial_malevolence.summon_projectiles"
+  },
+  "entity.primordial_malevolence.teleport": {
+    "sounds": [
+      "thebetweenlands:entity/primordial_malevolence/teleport"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.primordial_malevolence.teleport"
+  },
+  "entity.pyrad.death": {
+    "sounds": [
+      "thebetweenlands:entity/pyrad/death"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.pyrad.death"
+  },
+  "entity.pyrad.hurt": {
+    "sounds": [
+      "thebetweenlands:entity/pyrad/hurt1",
+      "thebetweenlands:entity/pyrad/hurt2",
+      "thebetweenlands:entity/pyrad/hurt3"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.pyrad.hurt"
+  },
+  "entity.pyrad.idle": {
+    "sounds": [
+      "thebetweenlands:entity/pyrad/idle1",
+      "thebetweenlands:entity/pyrad/idle2",
+      "thebetweenlands:entity/pyrad/idle3"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.pyrad.idle"
+  },
+  "entity.pyrad.shoot": {
+    "sounds": [
+      "mob/ghast/fireball4"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.pyrad.shoot"
+  },
+  "entity.rock_snot.attach": {
+    "sounds": [
+      "thebetweenlands:entity/rock_snot/attach"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.rock_snot.attach"
+  },
+  "entity.rock_snot.attack": {
+    "sounds": [
+      "thebetweenlands:entity/rock_snot/attack"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.rock_snot.attack"
+  },
+  "entity.rock_snot.digest": {
+    "sounds": [
+      "thebetweenlands:entity/rock_snot/digest"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.rock_snot.digest"
+  },
+  "entity.rock_snot.eat": {
+    "sounds": [
+      "thebetweenlands:entity/rock_snot/eat1",
+      "thebetweenlands:entity/rock_snot/eat2",
+      "thebetweenlands:entity/rock_snot/eat3",
+      "thebetweenlands:entity/rock_snot/eat4",
+      "thebetweenlands:entity/rock_snot/eat5"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.rock_snot.eat"
+  },
+  "entity.rock_snot.spit": {
+    "sounds": [
+      "thebetweenlands:entity/rock_snot/spit"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.rock_snot.spit"
+  },
+  "entity.root_sprite.death": {
+    "sounds": [
+      "thebetweenlands:entity/root_sprite/death"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.root_sprite.death"
+  },
+  "entity.root_sprite.hurt": {
+    "sounds": [
+      "thebetweenlands:entity/root_sprite/hurt1",
+      "thebetweenlands:entity/root_sprite/hurt2",
+      "thebetweenlands:entity/root_sprite/hurt3"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.root_sprite.hurt"
+  },
+  "entity.root_sprite.idle": {
+    "sounds": [
+      "thebetweenlands:entity/root_sprite/idle1",
+      "thebetweenlands:entity/root_sprite/idle2",
+      "thebetweenlands:entity/root_sprite/idle3"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.root_sprite.idle"
+  },
+  "entity.shallowbreath.death": {
+    "sounds": [
+      "thebetweenlands:entity/shallowbreath/death"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.shallowbreath.death"
+  },
+  "entity.shallowbreath.hurt": {
+    "sounds": [
+      "thebetweenlands:entity/shallowbreath/hurt1",
+      "thebetweenlands:entity/shallowbreath/hurt2"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.shallowbreath.hurt"
+  },
+  "entity.shallowbreath.idle": {
+    "sounds": [
+      "thebetweenlands:entity/shallowbreath/idle1",
+      "thebetweenlands:entity/shallowbreath/idle2"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.shallowbreath.idle"
+  },
+  "entity.shambler.death": {
+    "sounds": [
+      "thebetweenlands:entity/shambler/death"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.shambler.death"
+  },
+  "entity.shambler.hurt": {
+    "sounds": [
+      "thebetweenlands:entity/shambler/hurt1",
+      "thebetweenlands:entity/shambler/hurt2"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.shambler.hurt"
+  },
+  "entity.shambler.idle": {
+    "sounds": [
+      "thebetweenlands:entity/shambler/idle1",
+      "thebetweenlands:entity/shambler/idle2",
+      "thebetweenlands:entity/shambler/idle3",
+      "thebetweenlands:entity/shambler/idle4"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.shambler.idle"
+  },
+  "entity.shambler.lick": {
+    "sounds": [
+      "thebetweenlands:entity/shambler/lick"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.shambler.lick"
+  },
+  "entity.sludge.attack": {
+    "sounds": [
+      "mob/slime/attack1",
+      "mob/slime/attack2"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.sludge.attack"
+  },
+  "entity.sludge.jump": {
+    "sounds": [
+      "mob/slime/big1",
+      "mob/slime/big2",
+      "mob/slime/big3",
+      "mob/slime/big4"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.sludge.jump"
+  },
+  "entity.sludge_menace.attack": {
+    "sounds": [
+      "thebetweenlands:entity/sludge_menace/attack1",
+      "thebetweenlands:entity/sludge_menace/attack2",
+      "thebetweenlands:entity/sludge_menace/attack3",
+      "thebetweenlands:entity/sludge_menace/attack4",
+      "thebetweenlands:entity/sludge_menace/attack5"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.sludge_menace.attack"
+  },
+  "entity.sludge_menace.death": {
+    "sounds": [
+      "thebetweenlands:entity/sludge_menace/death"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.sludge_menace.death"
+  },
+  "entity.sludge_menace.hurt": {
+    "sounds": [
+      "thebetweenlands:entity/sludge_menace/hurt1",
+      "thebetweenlands:entity/sludge_menace/hurt2",
+      "thebetweenlands:entity/sludge_menace/hurt3"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.sludge_menace.hurt"
+  },
+  "entity.sludge_menace.idle": {
+    "sounds": [
+      "thebetweenlands:entity/sludge_menace/idle"
+    ]
+  },
+  "entity.sludge_menace.spawn": {
+    "sounds": [
+      "thebetweenlands:entity/sludge_menace/spawn"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.sludge_menace.spawn"
+  },
+  "entity.sludge_menace.spit": {
+    "sounds": [
+      "thebetweenlands:entity/sludge_menace/spit1",
+      "thebetweenlands:entity/sludge_menace/spit2",
+      "thebetweenlands:entity/sludge_menace/spit3"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.sludge_menace.spit"
+  },
+  "entity.sludge_turret.death": {
+    "sounds": [
+      "thebetweenlands:entity/sludge_turret/death"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.sludge_turret.death"
+  },
+  "entity.sludge_turret.hurt": {
+    "sounds": [
+      "thebetweenlands:entity/sludge_turret/hurt1",
+      "thebetweenlands:entity/sludge_turret/hurt2"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.sludge_turret.hurt"
+  },
+  "entity.sludge_turret.idle": {
+    "sounds": [
+      "thebetweenlands:entity/sludge_turret/idle1",
+      "thebetweenlands:entity/sludge_turret/idle2",
+      "thebetweenlands:entity/sludge_turret/idle3",
+      "thebetweenlands:entity/sludge_turret/idle4"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.sludge_turret.idle"
+  },
+  "entity.snail.death": {
+    "sounds": [
+      "thebetweenlands:entity/snail/death"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.snail.death"
+  },
+  "entity.snail.hurt": {
+    "sounds": [
+      "thebetweenlands:entity/snail/hurt"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.snail.hurt"
+  },
+  "entity.snail.idle": {
+    "sounds": [
+      "thebetweenlands:entity/snail/idle1",
+      "thebetweenlands:entity/snail/idle2"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.snail.idle"
+  },
+  "entity.spirit_tree.face_spit_root_spikes": {
+    "sounds": [
+      "thebetweenlands:entity/spirit_tree/face_spit_root_spikes"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.spirit_tree.face_spit_root_spikes"
+  },
+  "entity.spirit_tree.face_suck": {
+    "sounds": [
+      "thebetweenlands:entity/spirit_tree/face_suck"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.spirit_tree.face_suck"
+  },
+  "entity.spirit_tree.large_face_death": {
+    "sounds": [
+      "thebetweenlands:entity/spirit_tree/large_face_death"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.spirit_tree.large_face_death"
+  },
+  "entity.spirit_tree.large_face_emerge": {
+    "sounds": [
+      "thebetweenlands:entity/spirit_tree/large_face_emerge"
+    ]
+  },
+  "entity.spirit_tree.large_face_idle": {
+    "sounds": [
+      "thebetweenlands:entity/spirit_tree/large_face_idle1",
+      "thebetweenlands:entity/spirit_tree/large_face_idle2",
+      "thebetweenlands:entity/spirit_tree/large_face_idle3",
+      "thebetweenlands:entity/spirit_tree/large_face_idle4"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.spirit_tree.large_face_idle"
+  },
+  "entity.spirit_tree.large_face_spit": {
+    "sounds": [
+      "thebetweenlands:entity/spirit_tree/face_spit"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.spirit_tree.large_face_spit"
+  },
+  "entity.spirit_tree.small_face_emerge": {
+    "sounds": [
+      "thebetweenlands:entity/spirit_tree/small_face_emerge"
+    ]
+  },
+  "entity.spirit_tree.small_face_idle": {
+    "sounds": [
+      "thebetweenlands:entity/spirit_tree/large_face_idle1",
+      "thebetweenlands:entity/spirit_tree/large_face_idle2",
+      "thebetweenlands:entity/spirit_tree/large_face_idle3",
+      "thebetweenlands:entity/spirit_tree/large_face_idle4"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.spirit_tree.small_face_idle"
+  },
+  "entity.spirit_tree.small_face_spit": {
+    "sounds": [
+      "thebetweenlands:entity/spirit_tree/face_spit"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.spirit_tree.small_face_spit"
+  },
+  "entity.spirit_tree.spike_trap_emerge": {
+    "sounds": [
+      "thebetweenlands:entity/spirit_tree/spike_trap_emerge"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.spirit_tree.spike_trap_emerge"
+  },
+  "entity.spirit_tree.spikes": {
+    "sounds": [
+      "thebetweenlands:entity/spirit_tree/spikes"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.spirit_tree.spikes"
+  },
+  "entity.splodeshroom.pop": {
+    "sounds": [
+      "thebetweenlands:entity/splodeshroom/pop"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.splodeshroom.pop"
+  },
+  "entity.splodeshroom.wind_down": {
+    "sounds": [
+      "thebetweenlands:entity/splodeshroom/wind_down"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.splodeshroom.wind_down"
+  },
+  "entity.splodeshroom.windup": {
+    "sounds": [
+      "thebetweenlands:entity/splodeshroom/windup"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.splodeshroom.windup"
+  },
+  "entity.sporeling.death": {
+    "sounds": [
+      "thebetweenlands:entity/sporeling/death"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.sporeling.death"
+  },
+  "entity.sporeling.hurt": {
+    "sounds": [
+      "thebetweenlands:entity/sporeling/hurt"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.sporeling.hurt"
+  },
+  "entity.sporeling.idle": {
+    "sounds": [
+      "thebetweenlands:entity/sporeling/idle"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.sporeling.idle"
+  },
+  "entity.stalker.death": {
+    "sounds": [
+      "thebetweenlands:entity/stalker/death"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.stalker.death"
+  },
+  "entity.stalker.hurt": {
+    "sounds": [
+      "thebetweenlands:entity/stalker/hurt1",
+      "thebetweenlands:entity/stalker/hurt2",
+      "thebetweenlands:entity/stalker/hurt3"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.stalker.hurt"
+  },
+  "entity.stalker.idle": {
+    "sounds": [
+      "thebetweenlands:entity/stalker/idle1",
+      "thebetweenlands:entity/stalker/idle2",
+      "thebetweenlands:entity/stalker/idle3"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.stalker.idle"
+  },
+  "entity.stalker.scream": {
+    "sounds": [
+      "thebetweenlands:entity/stalker/scream"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.stalker.scream"
+  },
+  "entity.stalker.screech": {
+    "sounds": [
+      "thebetweenlands:entity/stalker/screech"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.stalker.screech"
+  },
+  "entity.stalker.step": {
+    "sounds": [
+      "thebetweenlands:entity/stalker/step1",
+      "thebetweenlands:entity/stalker/step2",
+      "thebetweenlands:entity/stalker/step3",
+      "thebetweenlands:entity/stalker/step4",
+      "thebetweenlands:entity/stalker/step5",
+      "thebetweenlands:entity/stalker/step6",
+      "thebetweenlands:entity/stalker/step7",
+      "thebetweenlands:entity/stalker/step8",
+      "thebetweenlands:entity/stalker/step9",
+      "thebetweenlands:entity/stalker/step10"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.stalker.step"
+  },
+  "entity.swamp_hag.death": {
+    "sounds": [
+      "thebetweenlands:entity/swamp_hag/death"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.swamp_hag.death"
+  },
+  "entity.swamp_hag.hurt": {
+    "sounds": [
+      "thebetweenlands:entity/swamp_hag/hurt1",
+      "thebetweenlands:entity/swamp_hag/hurt2",
+      "thebetweenlands:entity/swamp_hag/hurt3"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.swamp_hag.hurt"
+  },
+  "entity.swamp_hag.idle1": {
+    "sounds": [
+      "thebetweenlands:entity/swamp_hag/idle1"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.swamp_hag.idle1"
+  },
+  "entity.swamp_hag.idle2": {
+    "sounds": [
+      "thebetweenlands:entity/swamp_hag/idle2"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.swamp_hag.idle1"
+  },
+  "entity.swamp_hag.idle3": {
+    "sounds": [
+      "thebetweenlands:entity/swamp_hag/idle3"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.swamp_hag.idle1"
+  },
+  "entity.swamp_hag.idle4": {
+    "sounds": [
+      "thebetweenlands:entity/swamp_hag/idle4"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.swamp_hag.idle1"
+  },
+  "entity.swamp_hag.worm_throw": {
+    "sounds": [
+      "thebetweenlands:entity/swamp_hag/worm_throw1",
+      "thebetweenlands:entity/swamp_hag/worm_throw2",
+      "thebetweenlands:entity/swamp_hag/worm_throw3"
+    ]
+  },
+  "entity.swarm.attack": {
+    "sounds": [
+      "thebetweenlands:entity/swarm/attack"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.swarm.attack"
+  },
+  "entity.swarm.idle": {
+    "sounds": [
+      "thebetweenlands:entity/swarm/idle"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.swarm.idle"
+  },
+  "entity.tar_beast.death": {
+    "sounds": [
+      "thebetweenlands:entity/tar_beast/death"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.tar_beast.death"
+  },
+  "entity.tar_beast.hurt": {
+    "sounds": [
+      "thebetweenlands:entity/tar_beast/hurt1",
+      "thebetweenlands:entity/tar_beast/hurt2"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.tar_beast.hurt"
+  },
+  "entity.tar_beast.idle": {
+    "sounds": [
+      "thebetweenlands:entity/tar_beast/idle1",
+      "thebetweenlands:entity/tar_beast/idle2",
+      "thebetweenlands:entity/tar_beast/idle3"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.tar_beast.idle"
+  },
+  "entity.tar_beast.step": {
+    "sounds": [
+      "thebetweenlands:entity/tar_beast/step1",
+      "thebetweenlands:entity/tar_beast/step2",
+      "thebetweenlands:entity/tar_beast/step3"
+    ],
+    "subtitle": "subtitles.block.generic.footsteps"
+  },
+  "entity.tar_beast.suck": {
+    "sounds": [
+      "thebetweenlands:entity/tar_beast/suck"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.tar_beast.suck"
+  },
+  "entity.tarminion.death": {
+    "sounds": [
+      "thebetweenlands:entity/snail/death"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.tarminion.death"
+  },
+  "entity.tarminion.hurt": {
+    "sounds": [
+      "thebetweenlands:entity/snail/hurt"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.tarminion.hurt"
+  },
+  "entity.termite.idle": {
+    "sounds": [
+      "thebetweenlands:entity/termite/idle1",
+      "thebetweenlands:entity/termite/idle2"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.termite.idle"
+  },
+  "entity.urchin.shoot": {
+    "sounds": [
+      "thebetweenlands:entity/urchin/shoot1",
+      "thebetweenlands:entity/urchin/shoot2",
+      "thebetweenlands:entity/urchin/shoot3"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.urchin.shoot"
+  },
+  "entity.wall_lamprey.attack": {
+    "sounds": [
+      "thebetweenlands:entity/wall_lamprey/attack1",
+      "thebetweenlands:entity/wall_lamprey/attack2",
+      "thebetweenlands:entity/wall_lamprey/attack3"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.wall_lamprey.attack"
+  },
+  "entity.wall_lamprey.suck": {
+    "sounds": [
+      "thebetweenlands:entity/wall_lamprey/suck"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.wall_lamprey.suck"
+  },
+  "entity.wight.attack": {
+    "sounds": [
+      "thebetweenlands:entity/wight/attack1",
+      "thebetweenlands:entity/wight/attack2",
+      "thebetweenlands:entity/wight/attack3",
+      "thebetweenlands:entity/wight/attack4",
+      "thebetweenlands:entity/wight/attack5"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.wight.attack"
+  },
+  "entity.wight.death": {
+    "sounds": [
+      "thebetweenlands:entity/wight/death"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.wight.death"
+  },
+  "entity.wight.hurt": {
+    "sounds": [
+      "thebetweenlands:entity/wight/hurt1",
+      "thebetweenlands:entity/wight/hurt2"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.wight.hurt"
+  },
+  "entity.wight.moan": {
+    "sounds": [
+      "thebetweenlands:entity/wight/moan1",
+      "thebetweenlands:entity/wight/moan2",
+      "thebetweenlands:entity/wight/moan3",
+      "thebetweenlands:entity/wight/moan4"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.wight.moan"
+  },
+  "entity.worm.death": {
+    "sounds": [
+      "thebetweenlands:entity/worm/death"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.worm.death"
+  },
+  "entity.worm.egg_sac_idle": {
+    "sounds": [
+      "thebetweenlands:entity/worm/egg_sac_idle1",
+      "thebetweenlands:entity/worm/egg_sac_idle2",
+      "thebetweenlands:entity/worm/egg_sac_idle3"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.worm.egg_sac_idle"
+  },
+  "entity.worm.egg_sac_squish": {
+    "sounds": [
+      "thebetweenlands:entity/worm/egg_sac_squish"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.worm.egg_sac_squish"
+  },
+  "entity.worm.emerge": {
+    "sounds": [
+      "thebetweenlands:entity/worm/emerge"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.worm.emerge"
+  },
+  "entity.worm.hurt": {
+    "sounds": [
+      "thebetweenlands:entity/worm/hurt1",
+      "thebetweenlands:entity/worm/hurt2"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.worm.hurt"
+  },
+  "entity.worm.idle": {
+    "sounds": [
+      "thebetweenlands:entity/worm/idle1",
+      "thebetweenlands:entity/worm/idle2",
+      "thebetweenlands:entity/worm/idle3"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.worm.idle"
+  },
+  "entity.worm.plop": {
+    "sounds": [
+      "thebetweenlands:entity/worm/plop"
+    ]
+  },
+  "entity.worm.splat": {
+    "sounds": [
+      "thebetweenlands:entity/worm/splat"
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.worm.splat"
+  },
+  "item.angry_pebble_hiss": {
+    "sounds": [
+      "random/fuse"
+    ],
+    "subtitle": "subtitles.thebetweenlands.item.angry_pebble_hiss"
+  },
+  "item.bl_fishing_cast": {
+    "sounds": [
+      "thebetweenlands:item/bl_fishing_cast"
+    ],
+    "subtitle": "subtitles.thebetweenlands.item.bl_fishing_cast"
+  },
+  "item.bl_fishing_reel": {
+    "sounds": [
+      "thebetweenlands:item/bl_fishing_reel"
+    ],
+    "subtitle": "subtitles.thebetweenlands.item.bl_fishing_reel"
+  },
+  "item.bl_fishing_rod_creak": {
+    "sounds": [
+      "thebetweenlands:item/bl_fishing_rod_creak1",
+      "thebetweenlands:item/bl_fishing_rod_creak2",
+      "thebetweenlands:item/bl_fishing_rod_creak3"
+    ],
+    "subtitle": "subtitles.thebetweenlands.item.bl_fishing_rod_creak"
+  },
+  "item.chirobarb_erupter": {
+    "sounds": [
+      "thebetweenlands:item/chirobarb_erupter"
+    ],
+    "subtitle": "subtitles.thebetweenlands.item.chirobarb_erupter"
+  },
+  "item.gem_singer": {
+    "sounds": [
+      "thebetweenlands:item/gem_singer"
+    ],
+    "subtitle": "subtitles.thebetweenlands.item.gem_singer"
+  },
+  "item.gem_singer_echo": {
+    "sounds": [
+      "thebetweenlands:item/gem_singer_echo"
+    ],
+    "subtitle": "subtitles.thebetweenlands.item.gem_singer_echo"
+  },
+  "item.long_slice": {
+    "sounds": [
+      "thebetweenlands:item/long_slice1",
+      "thebetweenlands:item/long_slice2",
+      "thebetweenlands:item/long_slice3"
+    ]
+  },
+  "item.long_swing": {
+    "sounds": [
+      "thebetweenlands:item/long_swing1",
+      "thebetweenlands:item/long_swing2",
+      "thebetweenlands:item/long_swing3"
+    ]
+  },
+  "item.mist_staff_cast": {
+    "sounds": [
+      "thebetweenlands:item/mist_staff_cast"
+    ],
+    "subtitle": "subtitles.thebetweenlands.item.mist_staff_cast"
+  },
+  "item.mist_staff_vanish": {
+    "sounds": [
+      "thebetweenlands:item/mist_staff_vanish"
+    ],
+    "subtitle": "subtitles.thebetweenlands.item.mist_staff_vanish"
+  },
+  "item.ring_of_dispersion_teleport": {
+    "sounds": [
+      "thebetweenlands:entity/primordial_malevolence/teleport"
+    ]
+  },
+  "item.rope_grab": {
+    "sounds": [
+      "thebetweenlands:item/rope_grab"
+    ],
+    "subtitle": "subtitles.thebetweenlands.item.rope_grab"
+  },
+  "item.rope_pull": {
+    "sounds": [
+      "thebetweenlands:item/rope_pull"
+    ],
+    "subtitle": "subtitles.thebetweenlands.item.rope_pull"
+  },
+  "item.rope_swing": {
+    "sounds": [
+      "thebetweenlands:item/rope_swing"
+    ],
+    "subtitle": "subtitles.thebetweenlands.item.rope_swing"
+  },
+  "item.rope_throw": {
+    "sounds": [
+      "thebetweenlands:item/rope_throw"
+    ],
+    "subtitle": "subtitles.thebetweenlands.item.rope_throw"
+  },
+  "item.rowboat_row_port": {
+    "sounds": [
+      "thebetweenlands:item/rowboat_row_port"
+    ],
+    "subtitle": "subtitles.thebetweenlands.item.rowboat_row_port"
+  },
+  "item.rowboat_row_starboard": {
+    "sounds": [
+      "thebetweenlands:item/rowboat_row_starboard"
+    ],
+    "subtitle": "subtitles.thebetweenlands.item.rowboat_row_port"
+  },
+  "item.rowboat_row_start_port": {
+    "sounds": [
+      "thebetweenlands:item/rowboat_row_start_port"
+    ],
+    "subtitle": "subtitles.thebetweenlands.item.rowboat_row_port"
+  },
+  "item.rowboat_row_start_starboard": {
+    "sounds": [
+      "thebetweenlands:item/rowboat_row_start_starboard"
+    ],
+    "subtitle": "subtitles.thebetweenlands.item.rowboat_row_port"
+  },
+  "item.shockwave_sword": {
+    "sounds": [
+      "thebetweenlands:item/shockwave_sword"
+    ],
+    "subtitle": "subtitles.thebetweenlands.item.shockwave_sword"
+  },
+  "item.silky_pebble_throw": {
+    "sounds": [
+      "thebetweenlands:item/silky_pebble_throw"
+    ],
+    "subtitle": "subtitles.thebetweenlands.item.silky_pebble_throw"
+  },
+  "item.slingshot_charge": {
+    "sounds": [
+      "thebetweenlands:item/slingshot_charge"
+    ],
+    "subtitle": "subtitles.thebetweenlands.item.slingshot_charge"
+  },
+  "item.slingshot_hit": {
+    "sounds": [
+      "thebetweenlands:item/slingshot_hit1",
+      "thebetweenlands:item/slingshot_hit2",
+      "thebetweenlands:item/slingshot_hit3"
+    ],
+    "subtitle": "subtitles.thebetweenlands.item.slingshot_hit"
+  },
+  "item.slingshot_shoot": {
+    "sounds": [
+      "thebetweenlands:item/slingshot_shoot"
+    ],
+    "subtitle": "subtitles.thebetweenlands.item.slingshot_shoot"
+  },
+  "item.spear_land": {
+    "sounds": [
+      "thebetweenlands:item/spear_land"
+    ],
+    "subtitle": "subtitles.thebetweenlands.item.spear_land"
+  },
+  "item.spear_return_1": {
+    "sounds": [
+      "thebetweenlands:item/spear_return_1"
+    ],
+    "subtitle": "subtitles.thebetweenlands.item.spear_return_1"
+  },
+  "item.spear_return_2": {
+    "sounds": [
+      "thebetweenlands:item/spear_return_2"
+    ],
+    "subtitle": "subtitles.thebetweenlands.item.spear_return_1"
+  },
+  "item.spear_throw": {
+    "sounds": [
+      "thebetweenlands:item/spear_throw"
+    ],
+    "subtitle": "subtitles.thebetweenlands.item.spear_throw"
+  },
+  "item.voodoo_doll": {
+    "sounds": [
+      "thebetweenlands:item/voodoo_doll"
+    ],
+    "subtitle": "subtitles.thebetweenlands.item.voodoo_doll"
+  },
+  "misc.anadia_lost": {
+    "sounds": [
+      "thebetweenlands:misc/anadia_lost"
+    ]
+  },
+  "misc.anadia_treasure_collected": {
+    "sounds": [
+      "thebetweenlands:misc/anadia_treasure_collected"
+    ]
+  },
+  "misc.anadia_won": {
+    "sounds": [
+      "thebetweenlands:misc/anadia_won"
+    ]
+  },
+  "misc.chain": {
+    "sounds": [
+      "thebetweenlands:misc/chain"
+    ],
+    "subtitle": "subtitles.thebetweenlands.misc.chain"
+  },
+  "misc.chain_long": {
+    "sounds": [
+      "thebetweenlands:misc/chain_long"
+    ],
+    "subtitle": "subtitles.thebetweenlands.misc.chain_long"
+  },
+  "misc.crunch": {
+    "sounds": [
+      "thebetweenlands:misc/crunch1",
+      "thebetweenlands:misc/crunch2",
+      "thebetweenlands:misc/crunch3"
+    ],
+    "subtitle": "subtitles.thebetweenlands.misc.crunch"
+  },
+  "misc.damage_reduction": {
+    "sounds": [
+      "thebetweenlands:misc/damage_reduction"
+    ]
+  },
+  "misc.fig": {
+    "sounds": [
+      "thebetweenlands:misc/fig"
+    ],
+    "subtitle": "subtitles.thebetweenlands.misc.fig"
+  },
+  "misc.fishing_crab": {
+    "sounds": [
+      "thebetweenlands:misc/fishing_crab"
+    ]
+  },
+  "misc.fortress_teleport": {
+    "sounds": [
+      "thebetweenlands:misc/fortress_teleport"
+    ],
+    "subtitle": "subtitles.thebetweenlands.misc.fortress_teleport"
+  },
+  "misc.gears": {
+    "sounds": [
+      "thebetweenlands:misc/gears"
+    ],
+    "subtitle": "subtitles.thebetweenlands.misc.gears"
+  },
+  "misc.ignite": {
+    "sounds": [
+      "thebetweenlands:misc/ignite"
+    ]
+  },
+  "misc.rejected": {
+    "sounds": [
+      "thebetweenlands:misc/rejected"
+    ],
+    "subtitle": "subtitles.thebetweenlands.misc.rejected"
+  },
+  "misc.resurrection": {
+    "sounds": [
+      "thebetweenlands:misc/resurrection"
+    ]
+  },
+  "misc.roof_collapse": {
+    "sounds": [
+      "thebetweenlands:misc/roof_collapse"
+    ],
+    "subtitle": "subtitles.thebetweenlands.misc.roof_collapse"
+  },
+  "misc.root_spike_particle_hit": {
+    "sounds": [
+      "thebetweenlands:misc/root_spike_particle_hit"
+    ]
+  },
+  "misc.sorry": {
+    "sounds": [
+      "thebetweenlands:misc/sorry"
+    ],
+    "subtitle": "subtitles.thebetweenlands.misc.sorry"
+  },
+  "misc.squish": {
+    "sounds": [
+      "thebetweenlands:misc/squish"
+    ],
+    "subtitle": "subtitles.thebetweenlands.misc.squish"
+  },
+  "misc.zap": {
+    "sounds": [
+      "thebetweenlands:misc/zap1",
+      "thebetweenlands:misc/zap2",
+      "thebetweenlands:misc/zap3",
+      "thebetweenlands:misc/zap4",
+      "thebetweenlands:misc/zap5",
+      "thebetweenlands:misc/zap6",
+      "thebetweenlands:misc/zap7",
+      "thebetweenlands:misc/zap8"
+    ],
+    "subtitle": "subtitles.thebetweenlands.misc.zap"
+  },
+  "music.dimension": {
+    "sounds": [
+      {
+        "name": "thebetweenlands:music/enter_the_mire",
+        "stream": true
+      },
+      {
+        "name": "thebetweenlands:music/numbskull",
+        "stream": true
+      },
+      {
+        "name": "thebetweenlands:music/the_quietus",
+        "stream": true
+      },
+      {
+        "name": "thebetweenlands:music/emerald_embers",
+        "stream": true
+      },
+      {
+        "name": "thebetweenlands:music/barrow_mounds",
+        "stream": true
+      },
+      {
+        "name": "thebetweenlands:music/dont_follow_the_whisps",
+        "stream": true
+      },
+      {
+        "name": "thebetweenlands:music/ghostfaces",
+        "stream": true
+      },
+      {
+        "name": "thebetweenlands:music/incantation",
+        "stream": true
+      },
+      {
+        "name": "thebetweenlands:music/murk_beneath_a_twinkling_void",
+        "stream": true
+      },
+      {
+        "name": "thebetweenlands:music/crocodile_tears",
+        "stream": true
+      },
+      {
+        "name": "thebetweenlands:music/in_between",
+        "stream": true
+      },
+      {
+        "name": "thebetweenlands:music/leech_love_part_1",
+        "stream": true
+      },
+      {
+        "name": "thebetweenlands:music/leech_love_part_2",
+        "stream": true
+      },
+      {
+        "name": "thebetweenlands:music/rip_in_the_fold",
+        "stream": true
+      },
+      {
+        "name": "thebetweenlands:music/spore_ballad",
+        "stream": true
+      },
+      {
+        "name": "thebetweenlands:music/the_other_world",
+        "stream": true
+      }
+    ]
+  },
+  "music.greebling_music_1": {
+    "sounds": [
+      {
+        "name": "thebetweenlands:music/greebling_music_1",
+        "preload": true
+      }
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.greebling_music"
+  },
+  "music.greebling_music_2": {
+    "sounds": [
+      {
+        "name": "thebetweenlands:music/greebling_music_2",
+        "preload": true
+      }
+    ],
+    "subtitle": "subtitles.thebetweenlands.entity.greebling_music"
+  },
+  "music.menu": {
+    "sounds": [
+      {
+        "name": "thebetweenlands:menu/the_adventure_begins",
+        "stream": true
+      },
+      {
+        "name": "thebetweenlands:menu/a_foreboding_welcome",
+        "stream": true
+      },
+      {
+        "name": "thebetweenlands:menu/this_is_where_it_starts",
+        "stream": true
+      }
+    ]
+  },
+  "music_disc.16612": {
+    "sounds": [
+      {
+        "name": "thebetweenlands:music_disc/16612",
+        "stream": true,
+        "volume": 2.0
+      }
+    ]
+  },
+  "music_disc.ancient": {
+    "sounds": [
+      {
+        "name": "thebetweenlands:music_disc/ancient",
+        "stream": true,
+        "volume": 2.0
+      }
+    ]
+  },
+  "music_disc.astatos": {
+    "sounds": [
+      {
+        "name": "thebetweenlands:music_disc/astatos",
+        "stream": true,
+        "volume": 2.0
+      }
+    ]
+  },
+  "music_disc.beneath_a_green_sky": {
+    "sounds": [
+      {
+        "name": "thebetweenlands:music_disc/beneath_a_green_sky",
+        "stream": true,
+        "volume": 2.0
+      }
+    ]
+  },
+  "music_disc.between_you_and_me": {
+    "sounds": [
+      {
+        "name": "thebetweenlands:music_disc/between_you_and_me",
+        "stream": true,
+        "volume": 2.0
+      }
+    ]
+  },
+  "music_disc.christmas_on_the_marsh": {
+    "sounds": [
+      {
+        "name": "thebetweenlands:music_disc/christmas_on_the_marsh",
+        "stream": true,
+        "volume": 2.0
+      }
+    ]
+  },
+  "music_disc.deep_water_theme": {
+    "sounds": [
+      {
+        "name": "thebetweenlands:music_disc/deep_water_theme",
+        "stream": true,
+        "volume": 2.0
+      }
+    ]
+  },
+  "music_disc.dj_wights_mixtape": {
+    "sounds": [
+      {
+        "name": "thebetweenlands:music_disc/dj_wights_mixtape",
+        "stream": true,
+        "volume": 2.0
+      }
+    ]
+  },
+  "music_disc.hag_dance": {
+    "sounds": [
+      {
+        "name": "thebetweenlands:music_disc/hag_dance",
+        "stream": true,
+        "volume": 2.0
+      }
+    ]
+  },
+  "music_disc.lonely_fire": {
+    "sounds": [
+      {
+        "name": "thebetweenlands:music_disc/lonely_fire",
+        "stream": true,
+        "volume": 2.0
+      }
+    ]
+  },
+  "music_disc.onwards": {
+    "sounds": [
+      {
+        "name": "thebetweenlands:music_disc/onwards",
+        "stream": true,
+        "volume": 2.0
+      }
+    ]
+  },
+  "music_disc.stuck_in_the_mud": {
+    "sounds": [
+      {
+        "name": "thebetweenlands:music_disc/stuck_in_the_mud",
+        "stream": true,
+        "volume": 2.0
+      }
+    ]
+  },
+  "music_disc.the_explorer": {
+    "sounds": [
+      {
+        "name": "thebetweenlands:music_disc/the_explorer",
+        "stream": true,
+        "volume": 2.0
+      }
+    ]
+  },
+  "music_disc.wandering_wisps": {
+    "sounds": [
+      {
+        "name": "thebetweenlands:music_disc/wandering_wisps",
+        "stream": true,
+        "volume": 2.0
+      }
+    ]
+  },
+  "music_disc.waterlogged": {
+    "sounds": [
+      {
+        "name": "thebetweenlands:music_disc/waterlogged",
+        "stream": true,
+        "volume": 2.0
+      }
+    ]
+  }
+}

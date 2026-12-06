@@ -1,0 +1,14 @@
+{
+  "type": "thebetweenlands:fluid_pool",
+  "config": {
+    "fluid": {
+      "Name": "thebetweenlands:tar",
+      "Properties": {
+        "boiling": "false",
+        "level": "0"
+      }
+    },
+    "min_y": 115,
+    "side": 1.0
+  }
+}

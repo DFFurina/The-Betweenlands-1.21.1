@@ -1,0 +1,8 @@
+{
+  "parent": "minecraft:block/door_top_right",
+  "render_type": "minecraft:cutout",
+  "textures": {
+    "bottom": "thebetweenlands:block/nibbletwig_door_bottom",
+    "top": "thebetweenlands:block/nibbletwig_door_top"
+  }
+}

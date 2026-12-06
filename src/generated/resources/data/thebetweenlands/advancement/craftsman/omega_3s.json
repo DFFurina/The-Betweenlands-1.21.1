@@ -1,0 +1,48 @@
+{
+  "parent": "thebetweenlands:craftsman/percolation_station",
+  "criteria": {
+    "fish_oil": {
+      "conditions": {
+        "items": [
+          {
+            "components": {
+              "thebetweenlands:stored_fluid": {
+                "amount": 1000,
+                "id": "thebetweenlands:fish_oil"
+              }
+            },
+            "items": [
+              "thebetweenlands:weedwood_bucket",
+              "thebetweenlands:syrmorite_bucket"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.thebetweenlands.craftsman.omega_3s.desc"
+    },
+    "icon": {
+      "components": {
+        "thebetweenlands:stored_fluid": {
+          "amount": 1000,
+          "id": "thebetweenlands:fish_oil"
+        }
+      },
+      "count": 1,
+      "id": "thebetweenlands:weedwood_bucket"
+    },
+    "title": {
+      "translate": "advancement.thebetweenlands.craftsman.omega_3s"
+    }
+  },
+  "requirements": [
+    [
+      "fish_oil"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

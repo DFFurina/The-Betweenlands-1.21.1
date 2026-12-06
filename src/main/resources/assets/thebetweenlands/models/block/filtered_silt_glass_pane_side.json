@@ -1,0 +1,6 @@
+{
+  "parent": "thebetweenlands:block/thick_pane_side",
+  "textures": {
+    "pane": "thebetweenlands:block/filtered_silt_glass_0"
+  }
+}

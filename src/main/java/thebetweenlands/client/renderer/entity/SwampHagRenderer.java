@@ -1,0 +1,31 @@
+package thebetweenlands.client.renderer.entity;
+
+import com.mojang.blaze3d.vertex.PoseStack;
+import net.minecraft.client.renderer.entity.EntityRendererProvider;
+import net.minecraft.client.renderer.entity.MobRenderer;
+import net.minecraft.resources.ResourceLocation;
+import thebetweenlands.client.BLModelLayers;
+import thebetweenlands.client.renderer.entity.layers.GenericEyesLayer;
+import thebetweenlands.client.model.entity.SwampHagModel;
+import thebetweenlands.common.TheBetweenlands;
+import thebetweenlands.common.entity.monster.SwampHag;
+
+public class SwampHagRenderer<T extends SwampHag> extends MobRenderer<T, SwampHagModel<T>> {
+
+	private static final ResourceLocation TEXTURE = TheBetweenlands.prefix("textures/entity/swamp_hag.png");
+
+	public SwampHagRenderer(EntityRendererProvider.Context context) {
+		super(context, new SwampHagModel<>(context.bakeLayer(BLModelLayers.SWAMP_HAG)), 0.5F);
+		this.addLayer(new GenericEyesLayer<>(this, TheBetweenlands.prefix("textures/entity/swamp_hag_eyes.png")));
+	}
+
+	@Override
+	public void scale(T entity, PoseStack stack, float partialTicks) {
+		stack.scale(0.74F, 0.74F, 0.74F);
+	}
+
+	@Override
+	public ResourceLocation getTextureLocation(SwampHag entity) {
+		return TEXTURE;
+	}
+}

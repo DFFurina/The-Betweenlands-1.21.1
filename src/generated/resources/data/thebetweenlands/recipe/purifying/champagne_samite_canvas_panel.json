@@ -1,0 +1,18 @@
+{
+  "type": "thebetweenlands:purifier",
+  "input": {
+    "type": "neoforge:difference",
+    "base": {
+      "tag": "thebetweenlands:samite_canvas_panels"
+    },
+    "subtracted": {
+      "item": "thebetweenlands:champagne_samite_canvas_panel"
+    }
+  },
+  "purifying_time": 432,
+  "result": {
+    "count": 1,
+    "id": "thebetweenlands:champagne_samite_canvas_panel"
+  },
+  "water_needed": 250
+}

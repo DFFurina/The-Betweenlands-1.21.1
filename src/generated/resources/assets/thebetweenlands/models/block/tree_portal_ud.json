@@ -1,0 +1,30 @@
+{
+  "parent": "minecraft:block/cube",
+  "elements": [
+    {
+      "faces": {
+        "down": {
+          "texture": "#portal"
+        },
+        "up": {
+          "texture": "#portal"
+        }
+      },
+      "from": [
+        0,
+        6,
+        0
+      ],
+      "to": [
+        16,
+        10,
+        16
+      ]
+    }
+  ],
+  "render_type": "minecraft:translucent",
+  "textures": {
+    "particle": "thebetweenlands:block/portal",
+    "portal": "thebetweenlands:block/portal"
+  }
+}

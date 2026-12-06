@@ -1,0 +1,56 @@
+{
+  "carvers": {},
+  "downfall": 0.9,
+  "effects": {
+    "fog_color": 12638463,
+    "foliage_color": 11053056,
+    "sky_color": 7907327,
+    "water_color": 1784132,
+    "water_fog_color": 1589792
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [
+      "thebetweenlands:tar_pool_dungeon",
+      "thebetweenlands:underground_dungeon"
+    ],
+    [],
+    [],
+    [
+      "thebetweenlands:sulfur",
+      "thebetweenlands:syrmorite",
+      "thebetweenlands:bone_ore",
+      "thebetweenlands:octine",
+      "thebetweenlands:swamp_dirt",
+      "thebetweenlands:valonite",
+      "thebetweenlands:scabyst",
+      "thebetweenlands:life_gem"
+    ],
+    [],
+    [],
+    [
+      "thebetweenlands:algae",
+      "thebetweenlands:weedwood_tree_rare",
+      "thebetweenlands:sap_tree_common",
+      "thebetweenlands:short_swamp_grass_patch_rare",
+      "thebetweenlands:nettle_patch_rare",
+      "thebetweenlands:volarpad",
+      "thebetweenlands:tall_swamp_grass_common"
+    ]
+  ],
+  "has_precipitation": true,
+  "spawn_costs": {},
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [],
+    "misc": [],
+    "monster": [],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "temperature": 0.8
+}

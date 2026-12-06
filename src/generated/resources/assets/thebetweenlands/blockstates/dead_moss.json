@@ -1,0 +1,25 @@
+{
+  "variants": {
+    "facing=down": {
+      "model": "thebetweenlands:block/moss_ceiling"
+    },
+    "facing=east": {
+      "model": "thebetweenlands:block/moss_wall",
+      "y": 270
+    },
+    "facing=north": {
+      "model": "thebetweenlands:block/moss_wall",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "thebetweenlands:block/moss_wall"
+    },
+    "facing=up": {
+      "model": "thebetweenlands:block/moss_floor"
+    },
+    "facing=west": {
+      "model": "thebetweenlands:block/moss_wall",
+      "y": 90
+    }
+  }
+}

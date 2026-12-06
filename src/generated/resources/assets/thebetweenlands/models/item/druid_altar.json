@@ -1,0 +1,73 @@
+{
+  "parent": "minecraft:builtin/entity",
+  "display": {
+    "firstperson_righthand": {
+      "rotation": [
+        0,
+        315,
+        0
+      ],
+      "scale": [
+        0.21666665,
+        0.21666665,
+        0.21666665
+      ]
+    },
+    "fixed": {
+      "scale": [
+        0.325,
+        0.325,
+        0.325
+      ]
+    },
+    "ground": {
+      "scale": [
+        0.3,
+        0.3,
+        0.3
+      ],
+      "translation": [
+        0,
+        3,
+        0
+      ]
+    },
+    "gui": {
+      "rotation": [
+        30,
+        225,
+        0
+      ],
+      "scale": [
+        0.325,
+        0.325,
+        0.325
+      ],
+      "translation": [
+        0,
+        -1.25,
+        0
+      ]
+    },
+    "thirdperson_righthand": {
+      "rotation": [
+        75,
+        315,
+        0
+      ],
+      "scale": [
+        0.1625,
+        0.1625,
+        0.1625
+      ],
+      "translation": [
+        0,
+        2.5,
+        0
+      ]
+    }
+  },
+  "textures": {
+    "particle": "thebetweenlands:block/particle/druid_altar_particle"
+  }
+}

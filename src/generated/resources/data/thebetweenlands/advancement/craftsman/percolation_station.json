@@ -1,0 +1,55 @@
+{
+  "parent": "thebetweenlands:craftsman/all_over_again",
+  "criteria": {
+    "clean_water": {
+      "conditions": {
+        "items": [
+          {
+            "components": {
+              "thebetweenlands:stored_fluid": {
+                "amount": 1000,
+                "id": "thebetweenlands:clean_water"
+              }
+            },
+            "items": [
+              "thebetweenlands:weedwood_bucket",
+              "thebetweenlands:syrmorite_bucket"
+            ]
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    },
+    "filter": {
+      "conditions": {
+        "items": [
+          {
+            "items": "thebetweenlands:water_filter"
+          }
+        ]
+      },
+      "trigger": "minecraft:inventory_changed"
+    }
+  },
+  "display": {
+    "description": {
+      "translate": "advancement.thebetweenlands.craftsman.percolation_station.desc"
+    },
+    "icon": {
+      "count": 1,
+      "id": "thebetweenlands:water_filter"
+    },
+    "title": {
+      "translate": "advancement.thebetweenlands.craftsman.percolation_station"
+    }
+  },
+  "requirements": [
+    [
+      "filter"
+    ],
+    [
+      "clean_water"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

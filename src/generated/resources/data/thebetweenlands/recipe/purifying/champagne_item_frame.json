@@ -1,0 +1,18 @@
+{
+  "type": "thebetweenlands:purifier",
+  "input": {
+    "type": "neoforge:difference",
+    "base": {
+      "tag": "thebetweenlands:item_frames"
+    },
+    "subtracted": {
+      "item": "thebetweenlands:champagne_item_frame"
+    }
+  },
+  "purifying_time": 432,
+  "result": {
+    "count": 1,
+    "id": "thebetweenlands:champagne_item_frame"
+  },
+  "water_needed": 250
+}

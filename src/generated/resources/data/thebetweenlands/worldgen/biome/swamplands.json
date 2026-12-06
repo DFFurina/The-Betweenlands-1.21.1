@@ -1,0 +1,66 @@
+{
+  "carvers": {},
+  "downfall": 0.9,
+  "effects": {
+    "fog_color": 12638463,
+    "foliage_color": 5418842,
+    "grass_color": 2817792,
+    "sky_color": 7907327,
+    "water_color": 1589792,
+    "water_fog_color": 1589792
+  },
+  "features": [
+    [],
+    [],
+    [],
+    [
+      "thebetweenlands:tar_pool_dungeon",
+      "thebetweenlands:underground_dungeon"
+    ],
+    [],
+    [],
+    [
+      "thebetweenlands:sulfur",
+      "thebetweenlands:syrmorite",
+      "thebetweenlands:bone_ore",
+      "thebetweenlands:octine",
+      "thebetweenlands:swamp_dirt",
+      "thebetweenlands:valonite",
+      "thebetweenlands:scabyst",
+      "thebetweenlands:life_gem"
+    ],
+    [],
+    [],
+    [
+      "thebetweenlands:algae",
+      "thebetweenlands:weedwood_tree_common",
+      "thebetweenlands:sap_tree_rare",
+      "thebetweenlands:rubber_tree",
+      "thebetweenlands:nibbletwig_tree",
+      "thebetweenlands:short_swamp_grass_patch_common",
+      "thebetweenlands:nettle_patch_common",
+      "thebetweenlands:swamp_plant_patch_common",
+      "thebetweenlands:venus_fly_trap_patch_common",
+      "thebetweenlands:pitcher_plant",
+      "thebetweenlands:flat_head_mushroom_patch_common",
+      "thebetweenlands:black_hat_mushroom_patch_common",
+      "thebetweenlands:volarpad",
+      "thebetweenlands:tall_cattail_uncommon",
+      "thebetweenlands:tall_swamp_grass",
+      "thebetweenlands:tall_swamp_grass_uncommon"
+    ]
+  ],
+  "has_precipitation": true,
+  "spawn_costs": {},
+  "spawners": {
+    "ambient": [],
+    "axolotls": [],
+    "creature": [],
+    "misc": [],
+    "monster": [],
+    "underground_water_creature": [],
+    "water_ambient": [],
+    "water_creature": []
+  },
+  "temperature": 0.8
+}

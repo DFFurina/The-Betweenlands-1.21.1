@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:block",
+  "pools": [
+    {
+      "bonus_rolls": 0.0,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "thebetweenlands:orange_aspect_vial"
+        }
+      ],
+      "functions": [
+        {
+          "fallback_item": "thebetweenlands:orange_dentrothyst_vial",
+          "function": "thebetweenlands:set_aspect_from_block_entity"
+        }
+      ],
+      "rolls": 1.0
+    }
+  ],
+  "random_sequence": "thebetweenlands:blocks/orange_aspect_vial"
+}

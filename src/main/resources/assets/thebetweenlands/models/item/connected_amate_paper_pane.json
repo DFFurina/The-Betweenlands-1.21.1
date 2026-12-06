@@ -1,0 +1,22 @@
+{
+  "parent": "thebetweenlands:block/connected_amate_paper_pane_post",
+  "display": {
+    "gui": {
+      "rotation": [
+        30,
+        45,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.625,
+        0.625,
+        0.625
+      ]
+    }
+  }
+}

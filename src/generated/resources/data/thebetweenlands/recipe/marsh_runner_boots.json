@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    {
+      "item": "thebetweenlands:rubber_boots"
+    },
+    {
+      "type": "thebetweenlands:aspect",
+      "aspect": "thebetweenlands:byrginaz",
+      "input": [
+        {
+          "item": "thebetweenlands:green_aspect_vial"
+        },
+        {
+          "item": "thebetweenlands:orange_aspect_vial"
+        }
+      ],
+      "min_amount": 1000
+    }
+  ],
+  "result": {
+    "count": 1,
+    "id": "thebetweenlands:marsh_runner_boots"
+  }
+}
