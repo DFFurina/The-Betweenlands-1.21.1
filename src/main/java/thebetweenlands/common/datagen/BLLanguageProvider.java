@@ -1111,6 +1111,7 @@ public class BLLanguageProvider extends LanguageProvider {
 		this.addEntityAndEgg(EntityRegistry.DARK_DRUID, "Dark Druid");
 		this.addEntityAndEgg(EntityRegistry.FROG, "Frog");
 		this.addEntityAndEgg(EntityRegistry.GIANT_TOAD, "Giant Toad");
+		this.addEntityAndEgg(EntityRegistry.BOULDER_SPRITE, "Boulder Sprite");
 		this.addEntityAndEgg(EntityRegistry.ROOT_SPRITE, "Root Sprite");
 		this.addEntityAndEgg(EntityRegistry.SPORELING, "Sporeling");
 		this.addEntityAndEgg(EntityRegistry.SPLODESHROOM, "Splodeshroom");
