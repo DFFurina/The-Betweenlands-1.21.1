@@ -3,7 +3,7 @@
     "loader": "thebetweenlands:connected_texture",
     "ambient_occlusion": true,
     "textures": {
-        "particle": "thebetweenlands:block/swamp_grass"
+        "particle": "thebetweenlands:block/swamp_grass_top"
     },
     "connected_texture_faces": [
         {
