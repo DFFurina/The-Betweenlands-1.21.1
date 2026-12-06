@@ -51,6 +51,7 @@ public class BLEntityLootProvider extends EntityLootSubProvider {
 					.apply(SetItemCountFunction.setCount(UniformGenerator.between(1, 2)))
 					.apply(EnchantedCountIncreaseFunction.lootingMultiplier(this.registries, UniformGenerator.between(0, 1))))));
 		this.noLoot(EntityRegistry.GECKO);
+		this.noLoot(EntityRegistry.GIANT_TOAD);
 		this.addWithSeasonalDrops(EntityRegistry.BUBBLER_CRAB.get(), 2, 10, 1, 5, LootTable.lootTable());
 		this.addWithSeasonalDrops(EntityRegistry.SILT_CRAB.get(), 2, 10, 1, 5, LootTable.lootTable()
 			.withPool(LootPool.lootPool()

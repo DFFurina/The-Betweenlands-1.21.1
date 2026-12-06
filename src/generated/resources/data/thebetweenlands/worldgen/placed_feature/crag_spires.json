@@ -17,6 +17,9 @@
         "noise_value_offset": 2.4
       },
       "use_biome_weights": true
+    },
+    {
+      "type": "minecraft:biome"
     }
   ]
 }

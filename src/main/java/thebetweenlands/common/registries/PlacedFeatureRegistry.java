@@ -263,7 +263,8 @@ public class PlacedFeatureRegistry {
 								SimplexNoiseConfiguration.of(4, 0.16D, 1.0D / 1.5D, 2.4D),
 								12.0D,
 								4
-							)
+							),
+						BiomeFilter.biome()
 					)));
 	}
 	
