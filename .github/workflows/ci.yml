@@ -107,3 +107,66 @@ jobs:
         with:
           name: server-log
           path: server.log
+
+  client:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Install Xvfb and Mesa
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libgl1 libegl1 libxi6 libxcursor1 libxrandr2 libxinerama1 libxxf86vm1 libx11-6 libxext6 mesa-utils
+          sudo apt-get install -y libasound2t64 || sudo apt-get install -y libasound2
+
+      - name: Start client
+        run: |
+          chmod +x gradlew
+          mkdir -p run
+          echo "eula=true" > run/eula.txt
+          nohup xvfb-run -a -s "-screen 0 1280x720x24" env LIBGL_ALWAYS_SOFTWARE=1 ./gradlew runClient --no-daemon > client.log 2>&1 &
+          echo $! > client.pid
+
+      - name: Wait for title screen
+        run: |
+          for i in $(seq 1 300); do
+            if grep -q "Sound engine started" client.log; then
+              echo "client reached the title screen"
+              sleep 10
+              if grep -qE "GLFW error|crash report|Encountered an unexpected exception" client.log; then
+                tail -n 300 client.log
+                exit 1
+              fi
+              exit 0
+            fi
+            if grep -qE "BUILD FAILED|GLFW error|Mod loading has failed|Exception in thread \"main\"" client.log; then
+              break
+            fi
+            sleep 2
+          done
+          echo "client did not start"
+          tail -n 300 client.log
+          exit 1
+
+      - name: Stop client
+        if: always()
+        run: |
+          pkill -f "net.minecraft.client.main.Main" || true
+          pkill -f "net.neoforged" || true
+          sleep 5
+          pkill -f "Xvfb" || true
+
+      - name: Upload client log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: client-log
+          path: client.log
