@@ -57,7 +57,8 @@ neoForge {
 			programArguments.addAll '--username', secrets.getProperty("username") ?: 'Dev', secrets.getProperty("uuid") ? '--uuid' : '', secrets.getProperty("uuid") ?: ''
 
 			if (project.hasProperty('quickPlayWorld')) {
-				programArguments.addAll '--quickPlaySingleplayer', project.property('quickPlayWorld').toString(), '--width', '1280', '--height', '720'
+				systemProperty 'thebetweenlands.quickPlayWorld', project.property('quickPlayWorld').toString()
+				programArguments.addAll '--width', '1280', '--height', '720'
 			}
 		}
 

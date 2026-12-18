@@ -4,8 +4,7 @@
       "model": "thebetweenlands:block/bauble"
     },
     "diagonal=true": {
-      "model": "thebetweenlands:block/bauble",
-      "y": 45
+      "model": "thebetweenlands:block/bauble_diagonal"
     }
   }
 }

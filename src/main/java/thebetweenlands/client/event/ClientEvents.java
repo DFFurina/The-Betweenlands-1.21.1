@@ -35,6 +35,7 @@ public class ClientEvents {
 		EquipmentRenderingHandler.init();
 		ItemTooltipHandler.init();
 		MainMenuHandler.init();
+		QuickPlayHandler.init();
 		MusicHandler.INSTANCE.init();
 		RadialMenuHandler.INSTANCE.init();
 		ScreenHandler.init();
