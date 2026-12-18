@@ -1,5 +1,6 @@
 package thebetweenlands.common.entity.monster;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import java.util.EnumSet;
 import java.util.List;
 
@@ -312,7 +313,7 @@ public class RockSnot extends BasicProximitySpawnerExtended {
 				if (isInWater())
 					level().addParticle(ParticleTypes.BUBBLE, getX(), getY() + count * 0.5D, getZ(), 0.0D, 0.1D, 0.0D);
 				else
-					TheBetweenlands.createParticle(ParticleRegistry.RAIN.get(), level(), getX(), getY() + count * 0.5D, getZ(), ParticleFactory.ParticleArgs.get().withColor(FastColor.ARGB32.colorFromFloat(1F, 0.4118F, 0.2745F, 0.1568F)));
+					TheBetweenlands.createParticle(ParticleRegistry.RAIN.get(), level(), getX(), getY() + count * 0.5D, getZ(), ParticleArgs.get().withColor(FastColor.ARGB32.colorFromFloat(1F, 0.4118F, 0.2745F, 0.1568F)));
 			}
 	}
 

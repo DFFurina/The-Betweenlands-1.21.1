@@ -1,5 +1,6 @@
 package thebetweenlands.common.block.entity.spawner;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
@@ -110,7 +111,7 @@ public abstract class BetweenlandsBaseSpawner extends BaseSpawner {
 		double rz = level.getRandom().nextFloat();
 		double len = Math.sqrt(rx * rx + ry * ry + rz * rz);
 //				BLParticles.SPAWNER.spawn(len, (float) pos.getX() + rx, (float) pos.getY() + ry, (float) pos.getZ() + rz,
-//					ParticleFactory.ParticleArgs.get().withMotion((rx - 0.5D) / len * 0.05D, (ry - 0.5D) / len * 0.05D, (rz - 0.5D) / len * 0.05D));
+//					ParticleArgs.get().withMotion((rx - 0.5D) / len * 0.05D, (ry - 0.5D) / len * 0.05D, (rz - 0.5D) / len * 0.05D));
 	}
 
 	//[VanillaCopy] of BaseSpawner.clientTick, edits noted

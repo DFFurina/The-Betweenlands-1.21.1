@@ -1,5 +1,6 @@
 package thebetweenlands.common.entity.creature;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import java.util.List;
 
 import net.minecraft.core.BlockPos;
@@ -167,7 +168,7 @@ public class FreshwaterUrchin extends PathfinderMob implements ProximitySpawner 
 				float rz = rnd.nextFloat() * 4.0F - 2.0F;
 				Vec3 vec = new Vec3(rx, ry, rz);
 				vec = vec.normalize();
-				TheBetweenlands.createParticle(new SpikeParticleOptions(SpikeParticle.URCHIN_TEXTURE, this.level().getRandom().nextInt(15) == 0), this.level(), frontCenter.x, frontCenter.y - 0.25D, frontCenter.z, ParticleFactory.ParticleArgs.get().withMotion(vec.x * 0.175F, vec.y * 0.15F + 0.35F, vec.z * 0.175F).withScale(0.2F));
+				TheBetweenlands.createParticle(new SpikeParticleOptions(SpikeParticle.URCHIN_TEXTURE, this.level().getRandom().nextInt(15) == 0), this.level(), frontCenter.x, frontCenter.y - 0.25D, frontCenter.z, ParticleArgs.get().withMotion(vec.x * 0.175F, vec.y * 0.15F + 0.35F, vec.z * 0.175F).withScale(0.2F));
 			}
 		}
 	}

@@ -1,5 +1,6 @@
 package thebetweenlands.common.entity.monster;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import java.util.List;
 
 import net.minecraft.core.particles.ItemParticleOption;
@@ -141,7 +142,7 @@ public class Splodeshroom extends BasicProximitySpawner {
 
 		if (id == EVENT_EXPLODE_PARTICLES) {
 			for (int count = 0; count <= 200; ++count) {
-				TheBetweenlands.createParticle(new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(Items.SNOWBALL)), this.level(), this.getX() + (this.getRandom().nextDouble() - 0.5D), this.getY() + 0.25f + this.getRandom().nextDouble(), this.getZ() + (this.getRandom().nextDouble() - 0.5D), ParticleFactory.ParticleArgs.get().withColor(199F / 255, 79F / 255, 123F / 255, 1.0F));
+				TheBetweenlands.createParticle(new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(Items.SNOWBALL)), this.level(), this.getX() + (this.getRandom().nextDouble() - 0.5D), this.getY() + 0.25f + this.getRandom().nextDouble(), this.getZ() + (this.getRandom().nextDouble() - 0.5D), ParticleArgs.get().withColor(199F / 255, 79F / 255, 123F / 255, 1.0F));
 			}
 		} else if (id == EVENT_START_EXPLODE) {
 			this.playSound(SoundRegistry.SPLODESHROOM_WINDUP.get(), 0.5F, 1.0F + (this.getRandom().nextFloat() - this.getRandom().nextFloat()) * 0.8F);
@@ -258,7 +259,7 @@ public class Splodeshroom extends BasicProximitySpawner {
 		int[] color = {100, 100, 0, 255};
 
 //		ParticleGasCloud hazeParticle = (ParticleGasCloud) BLParticles.GAS_CLOUD
-//			.create(this.world, x, y, z, ParticleFactory.ParticleArgs.get()
+//			.create(this.world, x, y, z, ParticleArgs.get()
 //				.withData(null)
 //				.withMotion(mx, my, mz)
 //				.withColor(color[0] / 255.0F, color[1] / 255.0F, color[2] / 255.0F, color[3] / 255.0F)
@@ -267,7 +268,7 @@ public class Splodeshroom extends BasicProximitySpawner {
 //		BatchedParticleRenderer.INSTANCE.addParticle(DefaultParticleBatches.GAS_CLOUDS_HEAT_HAZE, hazeParticle);
 //
 //		ParticleGasCloud particle = (ParticleGasCloud) BLParticles.GAS_CLOUD
-//			.create(this.world, x, y, z, ParticleFactory.ParticleArgs.get()
+//			.create(this.world, x, y, z, ParticleArgs.get()
 //				.withData(null)
 //				.withMotion(mx, my, mz)
 //				.withColor(color[0] / 255.0F, color[1] / 255.0F, color[2] / 255.0F, color[3] / 255.0F)

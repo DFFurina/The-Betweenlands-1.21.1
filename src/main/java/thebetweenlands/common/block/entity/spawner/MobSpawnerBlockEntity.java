@@ -1,5 +1,6 @@
 package thebetweenlands.common.block.entity.spawner;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import com.mojang.datafixers.util.Either;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -42,7 +43,7 @@ public class MobSpawnerBlockEntity extends SyncedBlockEntity implements Spawner 
 				float counter = -MobSpawnerBlockEntity.this.counter;
 
 //				BLParticles.SPAWNER.spawn(level, (float) pos.getX() + rx, (float) pos.getY() + ry, (float) pos.getZ() + rz,
-//					ParticleFactory.ParticleArgs.get().withMotion((rx - 0.5D) / len * 0.05D, (ry - 0.5D) / len * 0.05D, (rz - 0.5D) / len * 0.05D).withColor(1.0F, Mth.clamp(4 + (float) Math.sin(counter) * 3, 0, 1), Mth.clamp((float) Math.sin(counter) * 2, 0, 1), 0.65F));
+//					ParticleArgs.get().withMotion((rx - 0.5D) / len * 0.05D, (ry - 0.5D) / len * 0.05D, (rz - 0.5D) / len * 0.05D).withColor(1.0F, Mth.clamp(4 + (float) Math.sin(counter) * 3, 0, 1), Mth.clamp((float) Math.sin(counter) * 2, 0, 1), 0.65F));
 			}
 		}
 

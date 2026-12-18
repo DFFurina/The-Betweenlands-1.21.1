@@ -1,5 +1,6 @@
 package thebetweenlands.client.particle;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.SpriteSet;

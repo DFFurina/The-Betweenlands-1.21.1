@@ -1,5 +1,6 @@
 package thebetweenlands.common.block.entity;
 
+import thebetweenlands.common.TheBetweenlands;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.HolderLookup;
@@ -12,8 +13,6 @@ import net.minecraft.world.entity.projectile.ProjectileDeflection;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
-import thebetweenlands.client.BetweenlandsClient;
-import thebetweenlands.client.audio.DecayPitChainSoundInstance;
 import thebetweenlands.common.registries.BlockEntityRegistry;
 import thebetweenlands.common.registries.BlockRegistry;
 
@@ -73,7 +72,7 @@ public class DecayPitHangingChainBlockEntity extends SyncedBlockEntity {
 
 		if (level.isClientSide() && entity.playChainSound) {
 			if (!entity.isBroken()) {
-				BetweenlandsClient.playLocalSound(new DecayPitChainSoundInstance(entity));
+				TheBetweenlands.callClient("playLocalSoundFor", "decay_pit_chain", entity, null);
 			} else {
 				//TODO Add final chain sound/other thing (1.12)
 			}

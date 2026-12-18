@@ -201,7 +201,10 @@ public class BLItemRecipeProvider {
 			.pattern("lll").pattern("lpl").pattern("lll").define('p', ItemRegistry.LARGE_LURKER_SKIN_POUCH).define('l', ItemRegistry.LURKER_SKIN)
 			.unlockedBy("has_pouch", has(ItemRegistry.LARGE_LURKER_SKIN_POUCH)).save(output);
 		//TODO caving rope
-		//TODO grapples
+		ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ItemRegistry.GRAPPLING_HOOK)
+			.pattern("ta ").pattern("ata").pattern(" ab")
+			.define('t', ItemRegistry.SHAMBLER_TONGUE).define('a', ItemRegistry.ANGLER_TOOTH).define('b', ItemRegistry.SLIMY_BONE)
+			.unlockedBy("has_tongue", has(ItemRegistry.SHAMBLER_TONGUE)).save(output);
 		ShapedRecipeBuilder.shaped(RecipeCategory.TOOLS, ItemRegistry.VOLARKITE)
 			.pattern("vvv").pattern("rsr").pattern(" s ").define('v', Ingredient.of(BlockRegistry.VOLARPAD, ItemRegistry.VOLARPAD_LEAF)).define('s', ItemRegistry.WEEDWOOD_STICK).define('r', ItemRegistry.REED_ROPE)
 			.unlockedBy("has_volarpad", inventoryTrigger(ItemPredicate.Builder.item().of(BlockRegistry.VOLARPAD, ItemRegistry.VOLARPAD_LEAF))).save(output);

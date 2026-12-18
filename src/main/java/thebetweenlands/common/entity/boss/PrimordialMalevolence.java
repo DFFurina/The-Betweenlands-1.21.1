@@ -31,7 +31,7 @@ import thebetweenlands.api.attachment.ProtectionShield;
 import thebetweenlands.api.entity.MusicPlayer;
 import thebetweenlands.api.entity.bossbar.BetweenlandsBoss;
 import thebetweenlands.api.entity.bossbar.BetweenlandsServerBossBar;
-import thebetweenlands.client.audio.EntityMusicLayers;
+import thebetweenlands.api.audio.EntityMusicLayers;
 import thebetweenlands.common.entity.BLEntity;
 import thebetweenlands.common.entity.boss.malevolence.PrimordialMalevolenceBlockade;
 import thebetweenlands.common.entity.boss.malevolence.PrimordialMalevolenceProjectile;

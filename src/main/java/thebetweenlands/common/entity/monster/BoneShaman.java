@@ -1,5 +1,6 @@
 package thebetweenlands.common.entity.monster;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import java.util.ArrayList;
 import java.util.EnumSet;
 import java.util.List;
@@ -148,7 +149,7 @@ public class BoneShaman extends FlyingMonster {
 
 				if (isAlive() && !isEmerging()) {
 					if (getRandom().nextInt(3) == 0) {
-						ParticleFactory.ParticleArgs<?> args = ParticleFactory.ParticleArgs.get().withData(400, getRandom().nextFloat(), this);
+						ParticleArgs<?> args = ParticleArgs.get().withData(400, getRandom().nextFloat(), this);
 						args.withScale((1.5F + getRandom().nextFloat() * 1.5F) * 0.5F);
 						args.withColor(1F, 1F, 1F, 0.5F);
 						TheBetweenlands.createParticle(new EntitySwirlParticleOptions(ParticleRegistry.WIGHT_FACE_SWIRL.get(), new Vec3(0, -2D, 0), new Vec3(0, 0, 0), Vec3.ZERO, Vec3.ZERO, 4.0D, true), level(), getX(), getY(), getZ(), args);
@@ -345,7 +346,7 @@ public class BoneShaman extends FlyingMonster {
 	public void spawnEmergingEndParticles() {
 		for (int a = 0; a < 360; a += 4) {
 			double ang = a * Math.PI / 180D;
-			TheBetweenlands.createParticle(ParticleRegistry.WIGHT_FACE.get(), level(), getX() -Math.sin((float) ang) * 0.75D, getY() + getBbHeight() * 0.6D , getZ() + Math.cos((float) ang) * 0.75D, ParticleFactory.ParticleArgs.get().withMotion(-Math.sin((float) ang) * 0.6D, 0D, Math.cos((float) ang) * 0.6D).withScale(1F).withData(40)); 
+			TheBetweenlands.createParticle(ParticleRegistry.WIGHT_FACE.get(), level(), getX() -Math.sin((float) ang) * 0.75D, getY() + getBbHeight() * 0.6D , getZ() + Math.cos((float) ang) * 0.75D, ParticleArgs.get().withMotion(-Math.sin((float) ang) * 0.6D, 0D, Math.cos((float) ang) * 0.6D).withScale(1F).withData(40)); 
 		}
 		Vec3 frontCenter = this.position();
 		for (int i = 0; i < 10; i++) {
@@ -355,7 +356,7 @@ public class BoneShaman extends FlyingMonster {
 			float rz = rnd.nextFloat() * 4.0F - 2.0F;
 			Vec3 vec = new Vec3(rx, ry, rz);
 			vec = vec.normalize();
-			TheBetweenlands.createParticle(new SpikeParticleOptions(SpikeParticle.BONE_TEXTURE, this.level().getRandom().nextInt(15) == 0), this.level(), frontCenter.x, frontCenter.y + 1.6D, frontCenter.z, ParticleFactory.ParticleArgs.get().withMotion(vec.x * 0.5F, vec.y * 0.15F + 0.35F, vec.z * 0.5F).withScale(0.75F));
+			TheBetweenlands.createParticle(new SpikeParticleOptions(SpikeParticle.BONE_TEXTURE, this.level().getRandom().nextInt(15) == 0), this.level(), frontCenter.x, frontCenter.y + 1.6D, frontCenter.z, ParticleArgs.get().withMotion(vec.x * 0.5F, vec.y * 0.15F + 0.35F, vec.z * 0.5F).withScale(0.75F));
 		}
 	}
 
@@ -368,7 +369,7 @@ public class BoneShaman extends FlyingMonster {
 		double motionX = level().getRandom().nextDouble() * 0.4F - 0.2F;
 		double motionY = level().getRandom().nextDouble() * 0.2F + 0.15F;
 		double motionZ = level().getRandom().nextDouble() * 0.4F - 0.2F;
-		TheBetweenlands.createParticle(ParticleRegistry.DRUID_CASTING.get(), level(), px + ox, py, pz + oz, ParticleFactory.ParticleArgs.get().withMotion(motionX, motionY, motionZ).withScale(getRandom().nextFloat() * 0.5F + 0.5F).withColor(1F, 1F, 1F, 1F));
+		TheBetweenlands.createParticle(ParticleRegistry.DRUID_CASTING.get(), level(), px + ox, py, pz + oz, ParticleArgs.get().withMotion(motionX, motionY, motionZ).withScale(getRandom().nextFloat() * 0.5F + 0.5F).withColor(1F, 1F, 1F, 1F));
 	}
 
 	private void shootParticles(Level level, Vec3 target) {
@@ -383,7 +384,7 @@ public class BoneShaman extends FlyingMonster {
 			double offSetX = -Math.sin(angle) * 1.25D;
 			double offSetZ = Math.cos(angle) * 1.25D;
 			//TODO add better particles - will use smoke for now
-			TheBetweenlands.createParticle(ParticleRegistry.WIGHT_FACE.get(), level, getX() + offset.x + offSetX, getY() + getBbHeight() / 1.25D + offset.y, getZ() + offset.z + offSetZ, ParticleFactory.ParticleArgs.get().withMotion(vx, 0D, vz).withScale(scale).withData(10)); 
+			TheBetweenlands.createParticle(ParticleRegistry.WIGHT_FACE.get(), level, getX() + offset.x + offSetX, getY() + getBbHeight() / 1.25D + offset.y, getZ() + offset.z + offSetZ, ParticleArgs.get().withMotion(vx, 0D, vz).withScale(scale).withData(10)); 
 			//level.addParticle(ParticleTypes.CLOUD, false, getX() + offset.x + offSetX, getY() + getBbHeight() / 1.25D + offset.y, getZ() + offset.z + offSetZ, vx, vy, vz);
 		}
 	}

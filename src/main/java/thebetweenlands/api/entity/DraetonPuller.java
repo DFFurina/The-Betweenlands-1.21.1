@@ -1,13 +1,17 @@
 package thebetweenlands.api.entity;
 
+import javax.annotation.Nullable;
+
 import net.minecraft.world.entity.Entity;
+import thebetweenlands.common.entity.draeton.Draeton;
+import thebetweenlands.common.entity.draeton.DraetonPhysicsPart;
 
 public interface DraetonPuller {
 
-//	@Nullable
-//	Draeton getCarriage();
+	@Nullable
+	Draeton getCarriage();
 
-//	void setPuller(Draeton carriage, DraetonPhysicsPart puller);
+	void setPuller(Draeton carriage, DraetonPhysicsPart puller);
 
 	float getPull(float pull);
 

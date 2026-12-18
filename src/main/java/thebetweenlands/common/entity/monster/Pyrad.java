@@ -1,5 +1,6 @@
 package thebetweenlands.common.entity.monster;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -216,7 +217,7 @@ public class Pyrad extends FlyingMonster {
 
 		if (this.level().isClientSide() && this.isActive()) {
 			if (this.getRandom().nextInt(4) == 0) {
-				ParticleFactory.ParticleArgs<?> args = ParticleFactory.ParticleArgs.get().withDataBuilder().setData(2, this).buildData();
+				ParticleArgs<?> args = ParticleArgs.get().withDataBuilder().setData(2, this).buildData();
 				if (this.isCharging()) {
 					args.withColor(0.9F, 0.35F, 0.1F, 1);
 				} else {
@@ -225,7 +226,7 @@ public class Pyrad extends FlyingMonster {
 				TheBetweenlands.createParticle(EntitySwirlParticleOptions.defaultSwirl(ParticleRegistry.LEAF_SWIRL.get()), this.level(), this.getX(), this.getY(), this.getZ(), args);
 			}
 			if (this.isCharging() || this.getRandom().nextInt(10) == 0) {
-				ParticleFactory.ParticleArgs<?> args = ParticleFactory.ParticleArgs.get().withMotion((this.getRandom().nextFloat() - 0.5F) / 4.0F, (this.getRandom().nextFloat() - 0.5F) / 4.0F, (this.getRandom().nextFloat() - 0.5F) / 4.0F);
+				ParticleArgs<?> args = ParticleArgs.get().withMotion((this.getRandom().nextFloat() - 0.5F) / 4.0F, (this.getRandom().nextFloat() - 0.5F) / 4.0F, (this.getRandom().nextFloat() - 0.5F) / 4.0F);
 				if (this.isCharging()) {
 					args.withColor(0.9F, 0.35F, 0.1F, 1);
 					args.withData(60);
@@ -310,10 +311,10 @@ public class Pyrad extends FlyingMonster {
 			if (this.deathTime > 10) {
 				if (this.level().isClientSide()) {
 					for (int i = 0; i < 10; i++) {
-						ParticleFactory.ParticleArgs<?> args = ParticleFactory.ParticleArgs.get().withMotion((this.getRandom().nextFloat() - 0.5F) / 2.0F, (this.getRandom().nextFloat() - 0.5F) / 2.0F, (this.getRandom().nextFloat() - 0.5F) / 2.0F).withScale(2.0F);
+						ParticleArgs<?> args = ParticleArgs.get().withMotion((this.getRandom().nextFloat() - 0.5F) / 2.0F, (this.getRandom().nextFloat() - 0.5F) / 2.0F, (this.getRandom().nextFloat() - 0.5F) / 2.0F).withScale(2.0F);
 						args.withColor(0.25F, 0.25F + this.getRandom().nextFloat() * 0.5F, 0.05F + this.getRandom().nextFloat() * 0.25F, 1);
 						TheBetweenlands.createParticle(ParticleRegistry.LEAF.get(), this.level(), this.getX(), this.getY() + 0.8D, this.getZ(), args);
-						args = ParticleFactory.ParticleArgs.get().withMotion((this.getRandom().nextFloat() - 0.5F) / 2.0F, (this.getRandom().nextFloat() - 0.5F) / 2.0F, (this.getRandom().nextFloat() - 0.5F) / 2.0F);
+						args = ParticleArgs.get().withMotion((this.getRandom().nextFloat() - 0.5F) / 2.0F, (this.getRandom().nextFloat() - 0.5F) / 2.0F, (this.getRandom().nextFloat() - 0.5F) / 2.0F);
 						TheBetweenlands.createParticle(ParticleRegistry.SMOOTH_SMOKE.get(), this.level(), this.getX(), this.getY() + 0.8D, this.getZ(), args);
 					}
 				}
@@ -357,7 +358,7 @@ public class Pyrad extends FlyingMonster {
 	@Override
 	public void handleEntityEvent(byte id) {
 		if (id == EVENT_HURT) {
-			ParticleFactory.ParticleArgs<?> args = ParticleFactory.ParticleArgs.get().withMotion((this.getRandom().nextFloat() - 0.5F) / 2.0F, (this.getRandom().nextFloat() - 0.5F) / 2.0F, (this.getRandom().nextFloat() - 0.5F) / 2.0F).withColor(1.0F, 0.65F, 0.25F, 1.0F);
+			ParticleArgs<?> args = ParticleArgs.get().withMotion((this.getRandom().nextFloat() - 0.5F) / 2.0F, (this.getRandom().nextFloat() - 0.5F) / 2.0F, (this.getRandom().nextFloat() - 0.5F) / 2.0F).withColor(1.0F, 0.65F, 0.25F, 1.0F);
 			TheBetweenlands.createParticle(ParticleRegistry.LEAF.get(), this.level(), this.getX(), this.getY() + 0.8D, this.getZ(), args);
 			this.hitTicks = 20;
 		} else {

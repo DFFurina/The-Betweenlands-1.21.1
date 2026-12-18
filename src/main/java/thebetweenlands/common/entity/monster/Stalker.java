@@ -1,5 +1,6 @@
 package thebetweenlands.common.entity.monster;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Vec3i;
@@ -486,7 +487,7 @@ public class Stalker extends ClimbingMob implements Enemy {
 		float osz = Mth.cos(angle + Mth.PI * 0.5f) * 0.05f * screechingHeadRotationStrength;
 
 		TheBetweenlands.createParticle(ParticleRegistry.SONIC_SCREAM.get(), this.level(), this.getX() + ox, this.getY() + 1.5f, this.getZ() + oz,
-			ParticleFactory.ParticleArgs.get().withMotion(osx, 0.3f, osz).withScale(10).withData(30, Mth.floor(this.tickCount * 3.3f))
+			ParticleArgs.get().withMotion(osx, 0.3f, osz).withScale(10).withData(30, Mth.floor(this.tickCount * 3.3f))
 				.withColor(1.0f, 0.9f, 0.8f, 1.0f));
 
 //		BatchedParticleRenderer.INSTANCE.addParticle(DefaultParticleBatches.TRANSLUCENT_GLOWING, particle);

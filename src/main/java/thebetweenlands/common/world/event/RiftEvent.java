@@ -14,8 +14,7 @@ import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.network.PacketDistributor;
-import thebetweenlands.client.BetweenlandsClient;
-import thebetweenlands.client.sky.RiftVariant;
+import thebetweenlands.common.world.event.RiftVariant;
 import thebetweenlands.common.TheBetweenlands;
 import thebetweenlands.common.network.clientbound.RiftSoundPacket;
 import thebetweenlands.common.network.datamanager.GenericDataAccessor;
@@ -207,7 +206,8 @@ public class RiftEvent extends TimedEnvironmentEvent {
 	}
 
 	public RiftVariant getVariant() {
-		List<RiftVariant> availableVariants = BetweenlandsClient.getRiftVariantLoader().getRiftVariants();
+		@SuppressWarnings("unchecked")
+		List<RiftVariant> availableVariants = TheBetweenlands.callClient("getRiftVariants") instanceof List<?> list ? (List<RiftVariant>) list : List.of();
 		if (availableVariants.isEmpty()) {
 			return RiftVariant.DEFAULT;
 		} else {

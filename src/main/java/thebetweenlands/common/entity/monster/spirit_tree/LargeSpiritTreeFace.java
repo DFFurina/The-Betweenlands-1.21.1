@@ -1,5 +1,6 @@
 package thebetweenlands.common.entity.monster.spirit_tree;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import com.google.common.collect.ImmutableMap;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -216,7 +217,7 @@ public class LargeSpiritTreeFace extends AbstractSpiritTreeFace implements Entit
 				float rz = rnd.nextFloat() * 6.0F - 3.0F + this.getFacing().getStepZ() * 2;
 				Vec3 vec = new Vec3(rx, ry, rz);
 				vec = vec.normalize();
-				TheBetweenlands.createParticle(new SpikeParticleOptions(SpikeParticle.ROOT_TEXTURE, this.getRandom().nextInt(15) == 0), this.level(), frontCenter.x, frontCenter.y - 0.25D, frontCenter.z, ParticleFactory.ParticleArgs.get().withMotion(vec.x * 0.45F, vec.y * 0.45F + 0.2F, vec.z * 0.45F));
+				TheBetweenlands.createParticle(new SpikeParticleOptions(SpikeParticle.ROOT_TEXTURE, this.getRandom().nextInt(15) == 0), this.level(), frontCenter.x, frontCenter.y - 0.25D, frontCenter.z, ParticleArgs.get().withMotion(vec.x * 0.45F, vec.y * 0.45F + 0.2F, vec.z * 0.45F));
 			}
 			frontCenter = this.getFrontCenter();
 			for (int i = 0; i < 32; i++) {

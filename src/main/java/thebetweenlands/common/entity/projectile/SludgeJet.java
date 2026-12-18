@@ -1,5 +1,6 @@
 package thebetweenlands.common.entity.projectile;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.util.FastColor;
@@ -46,11 +47,11 @@ public class SludgeJet extends Entity {
 
 			int color = FastColor.ARGB32.color(105, 70, 40);
 
-			TheBetweenlands.createParticle(ParticleRegistry.FALLING_FLUID.get(), this.level(), d0, this.getY(), d4, ParticleFactory.ParticleArgs.get().withMotion(accel * (this.getRandom().nextFloat() - 0.5f), (yy - this.getY()) * spurtStrength, accel * (this.getRandom().nextFloat() - 0.5f)).withScale(2.5F).withData(false).withColor(color));
-			TheBetweenlands.createParticle(ParticleRegistry.FALLING_FLUID.get(), this.level(), d3, this.getY(), d2, ParticleFactory.ParticleArgs.get().withMotion(accel * (this.getRandom().nextFloat() - 0.5f), (yy - this.getY()) * spurtStrength, accel * (this.getRandom().nextFloat() - 0.5f)).withScale(2.5F).withData(false).withColor(color));
-			TheBetweenlands.createParticle(ParticleRegistry.FALLING_FLUID.get(), this.level(), d3, this.getY(), d4, ParticleFactory.ParticleArgs.get().withMotion(accel * (this.getRandom().nextFloat() - 0.5f), (yy - this.getY()) * spurtStrength, accel * (this.getRandom().nextFloat() - 0.5f)).withScale(2.5F).withData(false).withColor(color));
-			TheBetweenlands.createParticle(ParticleRegistry.FALLING_FLUID.get(), this.level(), d0, this.getY(), d2, ParticleFactory.ParticleArgs.get().withMotion(accel * (this.getRandom().nextFloat() - 0.5f), (yy - this.getY()) * spurtStrength, accel * (this.getRandom().nextFloat() - 0.5f)).withScale(2.5F).withData(false).withColor(color));
-			TheBetweenlands.createParticle(ParticleRegistry.FALLING_FLUID.get(), this.level(), d0, this.getY(), d2, ParticleFactory.ParticleArgs.get().withMotion(accel * (this.getRandom().nextFloat() - 0.5f), (yy - this.getY()) * spurtStrength, accel * (this.getRandom().nextFloat() - 0.5f)).withScale(2.5F).withData(false).withColor(color));
+			TheBetweenlands.createParticle(ParticleRegistry.FALLING_FLUID.get(), this.level(), d0, this.getY(), d4, ParticleArgs.get().withMotion(accel * (this.getRandom().nextFloat() - 0.5f), (yy - this.getY()) * spurtStrength, accel * (this.getRandom().nextFloat() - 0.5f)).withScale(2.5F).withData(false).withColor(color));
+			TheBetweenlands.createParticle(ParticleRegistry.FALLING_FLUID.get(), this.level(), d3, this.getY(), d2, ParticleArgs.get().withMotion(accel * (this.getRandom().nextFloat() - 0.5f), (yy - this.getY()) * spurtStrength, accel * (this.getRandom().nextFloat() - 0.5f)).withScale(2.5F).withData(false).withColor(color));
+			TheBetweenlands.createParticle(ParticleRegistry.FALLING_FLUID.get(), this.level(), d3, this.getY(), d4, ParticleArgs.get().withMotion(accel * (this.getRandom().nextFloat() - 0.5f), (yy - this.getY()) * spurtStrength, accel * (this.getRandom().nextFloat() - 0.5f)).withScale(2.5F).withData(false).withColor(color));
+			TheBetweenlands.createParticle(ParticleRegistry.FALLING_FLUID.get(), this.level(), d0, this.getY(), d2, ParticleArgs.get().withMotion(accel * (this.getRandom().nextFloat() - 0.5f), (yy - this.getY()) * spurtStrength, accel * (this.getRandom().nextFloat() - 0.5f)).withScale(2.5F).withData(false).withColor(color));
+			TheBetweenlands.createParticle(ParticleRegistry.FALLING_FLUID.get(), this.level(), d0, this.getY(), d2, ParticleArgs.get().withMotion(accel * (this.getRandom().nextFloat() - 0.5f), (yy - this.getY()) * spurtStrength, accel * (this.getRandom().nextFloat() - 0.5f)).withScale(2.5F).withData(false).withColor(color));
 		}
 	}
 

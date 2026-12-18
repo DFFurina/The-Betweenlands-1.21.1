@@ -1,5 +1,6 @@
 package thebetweenlands.common.entity.monster;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import java.util.Optional;
 
 import org.jetbrains.annotations.Nullable;
@@ -635,7 +636,7 @@ public class Wight extends Monster implements BLEntity {
 		oneShotParticle = false;
 		for (int a = 0; a < 360; a += 4) {
 			double ang = a * Math.PI / 180D;
-			TheBetweenlands.createParticle(ParticleRegistry.WIGHT_FACE.get(), level(), getX() -Math.sin((float) ang) * 0.75D, getY(), getZ() + Math.cos((float) ang) * 0.75D, ParticleFactory.ParticleArgs.get().withMotion(-Math.sin((float) ang) * 0.3D, 0D, Math.cos((float) ang) * 0.3D).withScale(1F).withData(40)); 
+			TheBetweenlands.createParticle(ParticleRegistry.WIGHT_FACE.get(), level(), getX() -Math.sin((float) ang) * 0.75D, getY(), getZ() + Math.cos((float) ang) * 0.75D, ParticleArgs.get().withMotion(-Math.sin((float) ang) * 0.3D, 0D, Math.cos((float) ang) * 0.3D).withScale(1F).withData(40)); 
 		}
 	}
 

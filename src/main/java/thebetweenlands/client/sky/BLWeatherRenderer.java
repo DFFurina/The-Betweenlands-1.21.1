@@ -1,5 +1,6 @@
 package thebetweenlands.client.sky;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.*;
 import net.minecraft.client.Minecraft;
@@ -110,10 +111,10 @@ public class BLWeatherRenderer {
 									int waterColor = BiomeColors.getAverageWaterColor(level, below);
 
 									for (int particleCounter = 0; particleCounter < 4 + random.nextInt(6); particleCounter++) {
-										TheBetweenlands.createParticle(ParticleRegistry.RAIN.get(), level, (double) below.getX() + rx, (double) ((float) below.getY() + 0.1F) + height, (double) below.getZ() + rz, ParticleFactory.ParticleArgs.get().withColor(1.0F, waterColor));
+										TheBetweenlands.createParticle(ParticleRegistry.RAIN.get(), level, (double) below.getX() + rx, (double) ((float) below.getY() + 0.1F) + height, (double) below.getZ() + rz, ParticleArgs.get().withColor(1.0F, waterColor));
 									}
 
-									TheBetweenlands.createParticle(ParticleRegistry.WATER_RIPPLE.get(), level, (double) below.getX() + rx, (double) ((float) below.getY() + 0.1F) + height, (double) below.getZ() + rz, ParticleFactory.ParticleArgs.get().withScale(size * 10).withColor(1.0F, waterColor));
+									TheBetweenlands.createParticle(ParticleRegistry.WATER_RIPPLE.get(), level, (double) below.getX() + rx, (double) ((float) below.getY() + 0.1F) + height, (double) below.getZ() + rz, ParticleArgs.get().withScale(size * 10).withColor(1.0F, waterColor));
 								}
 							}
 						}

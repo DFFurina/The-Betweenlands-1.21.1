@@ -1,5 +1,6 @@
 package thebetweenlands.common;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import java.util.Locale;
 
 import javax.annotation.Nullable;
@@ -25,7 +26,6 @@ import net.neoforged.fml.loading.FMLEnvironment;
 import net.neoforged.neoforge.common.ItemAbility;
 import net.neoforged.neoforge.common.NeoForgeMod;
 import net.neoforged.neoforge.server.ServerLifecycleHooks;
-import thebetweenlands.client.BetweenlandsClient;
 import thebetweenlands.client.event.ClientRegistrationEvents;
 import thebetweenlands.client.particle.ParticleFactory;
 import thebetweenlands.common.config.BetweenlandsConfigSetup;
@@ -118,6 +118,36 @@ public class TheBetweenlands {
 		StorageRegistry.preInit();
 	}
 
+
+	/**
+	 * 服务端不能直接引用客户端类，这里用反射调用 BetweenlandsClient
+	 */
+	@Nullable
+	public static Object callClient(String method, Object... args) {
+		try {
+			Class<?> clientClass = Class.forName("thebetweenlands.client.BetweenlandsClient");
+
+			for (java.lang.reflect.Method candidate : clientClass.getMethods()) {
+				if (candidate.getName().equals(method) && candidate.getParameterCount() == args.length) {
+					return candidate.invoke(null, args);
+				}
+			}
+		} catch (Throwable ignored) {
+		}
+
+		return null;
+	}
+
+
+	/**
+	 * 客户端主世界；服务端返回 null
+	 */
+	@Nullable
+	public static Level getClientLevel() {
+		Object level = callClient("getClientLevel");
+		return level instanceof Level clientLevel ? clientLevel : null;
+	}
+
 	public static ResourceLocation prefix(String name) {
 		return ResourceLocation.fromNamespaceAndPath(ID, name.toLowerCase(Locale.ROOT));
 	}
@@ -128,7 +158,8 @@ public class TheBetweenlands {
 		if (server != null) {
 			return server.getLevel(dimension);
 		} else if (FMLEnvironment.dist.isClient()) {
-			return BetweenlandsClient.getClientLevel();
+			Object clientLevel = callClient("getClientLevel");
+			return clientLevel instanceof Level level ? level : null;
 		}
 		return null;
 	}
@@ -148,7 +179,7 @@ public class TheBetweenlands {
 		MinecraftServer server = ServerLifecycleHooks.getCurrentServer();
 		if (server != null) {
 			return server.registryAccess();
-		} else if (FMLEnvironment.dist.isClient() && BetweenlandsClient.getClientLevel() instanceof Level level) {
+		} else if (FMLEnvironment.dist.isClient() && callClient("getClientLevel") instanceof Level level) {
 			return level.registryAccess();
 		}
 		return null;
@@ -158,9 +189,9 @@ public class TheBetweenlands {
 		createParticle(options, level, x, y, z, null);
 	}
 
-	public static void createParticle(ParticleOptions options, Level level, double x, double y, double z, @Nullable ParticleFactory.ParticleArgs<?> args) {
+	public static void createParticle(ParticleOptions options, Level level, double x, double y, double z, @Nullable ParticleArgs<?> args) {
 		if (level.isClientSide()) {
-			BetweenlandsClient.createParticle(options, level, x, y, z, args);
+			callClient("createParticle", options, level, x, y, z, args);
 		} else {
 			//TODO send particles to client
 		}
@@ -188,7 +219,7 @@ public class TheBetweenlands {
 	}
 
 	public static boolean isOnGameThread() {
-		return isOnServerGameThread() || (FMLEnvironment.dist.isClient() && BetweenlandsClient.isOnClientGameThread());
+		return isOnServerGameThread() || (FMLEnvironment.dist.isClient() && Boolean.TRUE.equals(callClient("isOnClientGameThread")));
 	}
 
 	public static void ensureOnGameThread() {

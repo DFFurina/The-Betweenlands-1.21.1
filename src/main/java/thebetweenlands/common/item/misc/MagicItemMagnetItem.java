@@ -1,5 +1,6 @@
 package thebetweenlands.common.item.misc;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import java.util.List;
 
 import org.jetbrains.annotations.Nullable;
@@ -112,7 +113,7 @@ public class MagicItemMagnetItem extends Item implements RadialMenuEquippable {/
 	protected void spawnParticles(ItemEntity item) {
 		if(item.tickCount % 4 == 0) {
 			// new working code for what the old one looks like it was supposed to do
-			TheBetweenlands.createParticle(ParticleRegistry.CORRUPTED.get(), item.level(), item.getX(), item.getY() + item.getBbHeight() / 2.0f + 0.25f, item.getZ(), ParticleFactory.ParticleArgs.get().withScale(0.5f));
+			TheBetweenlands.createParticle(ParticleRegistry.CORRUPTED.get(), item.level(), item.getX(), item.getY() + item.getBbHeight() / 2.0f + 0.25f, item.getZ(), ParticleArgs.get().withScale(0.5f));
 			
 			//Old un-working particle code
 			//BLParticles.CORRUPTED.spawn(item.world, item.getX(), item.getY() + item.height / 2.0f + 0.25f, item.getZ(), ParticleArgs.get().withScale(0.5f));

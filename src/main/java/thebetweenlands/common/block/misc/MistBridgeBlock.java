@@ -1,5 +1,6 @@
 package thebetweenlands.common.block.misc;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import java.util.Map;
 
 import javax.annotation.Nullable;
@@ -66,7 +67,7 @@ public class MistBridgeBlock extends TransparentBlock {
 		if (level.isEmptyBlock(pos.above())) {
 			for(int i = 0; i < 3 + random.nextInt(5); i++) {
 				TheBetweenlands.createParticle(ParticleRegistry.SMOOTH_SMOKE.get(), level, pos.getX() + 0.5F, pos.getY() + 1F, pos.getZ() + 0.5F,
-					ParticleFactory.ParticleArgs.get()
+					ParticleArgs.get()
 						.withMotion((random.nextFloat() - 0.5F) * 0.08F, random.nextFloat() * 0.01F + 0.01F, (random.nextFloat() - 0.5F) * 0.08F)
 						.withScale(1.0F + random.nextFloat() * 8.0F)
 						.withColor(1.0F, 1.0F, 1.0F, 0.05F)

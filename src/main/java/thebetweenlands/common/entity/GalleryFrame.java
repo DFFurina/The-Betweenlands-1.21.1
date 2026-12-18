@@ -1,5 +1,6 @@
 package thebetweenlands.common.entity;
 
+import thebetweenlands.common.TheBetweenlands;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -26,7 +27,6 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.registries.DeferredItem;
 import org.jetbrains.annotations.Nullable;
-import thebetweenlands.client.BetweenlandsClient;
 import thebetweenlands.common.registries.EntityRegistry;
 import thebetweenlands.common.registries.ItemRegistry;
 
@@ -151,7 +151,7 @@ public class GalleryFrame extends HangingEntity {
 	@Override
 	public InteractionResult interact(Player player, InteractionHand hand) {
 		if (this.level().isClientSide()) {
-			BetweenlandsClient.openGalleryScreen(this);
+			TheBetweenlands.callClient("openGalleryScreen", this);
 			return InteractionResult.SUCCESS;
 		}
 		return super.interact(player, hand);

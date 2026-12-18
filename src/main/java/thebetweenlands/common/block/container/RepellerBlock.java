@@ -1,5 +1,6 @@
 package thebetweenlands.common.block.container;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.chat.Component;
@@ -231,7 +232,7 @@ public class RepellerBlock extends HorizontalBaseEntityBlock implements SwampWat
 						points.add(new Vec3(centerX, centerY + radius, centerZ));
 						points.add(new Vec3(centerX + rotX, centerY + radius, centerZ + rotZ));
 						points.add(new Vec3(centerX + rotX, pos.getY() + 0.1D, centerZ + rotZ));
-						TheBetweenlands.createParticle(ParticleRegistry.ANIMATOR.get(), level, centerX, centerY, centerZ, ParticleFactory.ParticleArgs.get().withData(points));
+						TheBetweenlands.createParticle(ParticleRegistry.ANIMATOR.get(), level, centerX, centerY, centerZ, ParticleArgs.get().withData(points));
 					}
 				}
 			}

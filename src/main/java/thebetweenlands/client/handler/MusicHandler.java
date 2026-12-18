@@ -135,7 +135,9 @@ public class MusicHandler {
 				Pair<EntitySoundInstance, MusicPlayer> pair = this.entityMusicMap.get(layer);
 				EntitySoundInstance sound = pair.getLeft();
 				MusicPlayer music = pair.getRight();
-				if (!manager.isActive(sound)) {
+				boolean soundActive = sound instanceof net.minecraft.client.resources.sounds.SoundInstance instance && manager.isActive(instance);
+
+				if (!soundActive) {
 					it.remove();
 					this.entityMusicMap.remove(layer);
 				} else if (!music.isMusicActive(player)) {
@@ -154,11 +156,18 @@ public class MusicHandler {
 					if (currentlyPlaying == null) {
 						EntitySoundInstance newSound = closestEntityMusic.getMusicSound(player);
 
+						// 客户的 Greebling 音乐实例在 client 包，这里补上
+						if (newSound == null && closestEntityMusic instanceof thebetweenlands.common.entity.creature.Greebling greebling) {
+							newSound = new thebetweenlands.client.audio.GreeblingMusicInstance(greebling.getGreeblingType(), greebling, 0.75F);
+						}
+
 						if (newSound != null) {
 							this.entityMusicMap.put(entry.getIntKey(), Pair.of(newSound, closestEntityMusic));
 							this.playingEntityMusicLayers.add(entry.getIntKey());
 
-							manager.play(newSound);
+							if (newSound instanceof net.minecraft.client.resources.sounds.SoundInstance soundInstance) {
+								manager.play(soundInstance);
+							}
 						}
 					} else if (currentlyPlaying.getEntity() != closestEntity && closestEntityMusic.canInterruptOtherEntityMusic(player)) {
 						currentlyPlaying.stopEntityMusic();

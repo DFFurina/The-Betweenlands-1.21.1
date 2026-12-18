@@ -1,5 +1,6 @@
 package thebetweenlands.client.particle;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import java.util.ArrayList;
 import java.util.List;
 

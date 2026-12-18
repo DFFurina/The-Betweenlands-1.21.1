@@ -1,5 +1,6 @@
 package thebetweenlands.common.entity.boss;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -30,7 +31,7 @@ import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.event.EventHooks;
 import thebetweenlands.api.entity.MusicPlayer;
 import thebetweenlands.api.entity.ScreenShaker;
-import thebetweenlands.client.audio.EntityMusicLayers;
+import thebetweenlands.api.audio.EntityMusicLayers;
 import thebetweenlands.client.particle.ParticleFactory;
 import thebetweenlands.common.TheBetweenlands;
 import thebetweenlands.common.block.container.LootUrnBlock;
@@ -379,7 +380,7 @@ public class Barrishee extends Monster implements ScreenShaker, BLEntity, PathOb
 		Vec3 look = this.getViewVector(1.0F).normalize();
 		float speed = 0.6f;
 		TheBetweenlands.createParticle(ParticleRegistry.SONIC_SCREAM.get(), this.level(), this.getX(), this.getY() + (this.getScreamTimer() < 25 ? 0.8 + (this.getScreamTimer() * 0.0125F) : 1.25 - (25 - this.getScreamTimer()) * 0.025F), this.getZ(),
-			ParticleFactory.ParticleArgs.get().withMotion(look.x * speed, look.y * speed, look.z * speed).withScale(10).withData(30, Mth.floor(this.tickCount * 3.3f))
+			ParticleArgs.get().withMotion(look.x * speed, look.y * speed, look.z * speed).withScale(10).withData(30, Mth.floor(this.tickCount * 3.3f))
 				.withColor(1.0f, 0.9f, 0.8f, 1.0f));
 //		BatchedParticleRenderer.INSTANCE.addParticle(DefaultParticleBatches.TRANSLUCENT_GLOWING, particle);
 	}

@@ -1,5 +1,6 @@
 package thebetweenlands.common.block.container;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -154,7 +155,7 @@ public class CenserBlock extends HorizontalBaseEntityBlock implements DungeonFog
 
 					for (int i = 0; i < 3 + random.nextInt(5); i++) {
 						TheBetweenlands.createParticle(ParticleRegistry.SMOOTH_SMOKE.get(), level, pos.getX() + 0.5F, pos.getY() + 0.5F, pos.getZ() + 0.5F,
-							ParticleFactory.ParticleArgs.get()
+							ParticleArgs.get()
 								.withMotion((random.nextFloat() - 0.5F) * 0.08F, random.nextFloat() * 0.01F + 0.005F, (random.nextFloat() - 0.5F) * 0.08F)
 								.withScale(2.0F + random.nextFloat() * 8.0F)
 								.withColor(r, g, b, 0.1F)

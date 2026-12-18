@@ -1095,6 +1095,8 @@ public class BLLanguageProvider extends LanguageProvider {
 		this.addEntityAndEgg(EntityRegistry.DREADFUL_PEAT_MUMMY, "Dreadful Peat Mummy");
 		this.addEntityAndEgg(EntityRegistry.ASH_SPRITE, "Ash Sprite");
 		this.addEntityAndEgg(EntityRegistry.BARRISHEE, "Barrishee");
+		this.addEntityAndEgg(EntityRegistry.SLUDGE_MENACE, "Sludge Menace");
+		this.addEntityType(EntityRegistry.DRAETON, "Draeton");
 		this.addEntityAndEgg(EntityRegistry.GREEBLING, "Greebling");
 		this.addEntityAndEgg(EntityRegistry.GREEBLING_CORACLE, "Greebling Coracle");
 		this.addEntityAndEgg(EntityRegistry.CRYPT_CRAWLER, "Crypt Crawler");
@@ -1468,6 +1470,7 @@ public class BLLanguageProvider extends LanguageProvider {
 		this.add("item.thebetweenlands.caving_rope.already_connected", "Already connected to another caving rope");
 		this.add("item.thebetweenlands.caving_rope.disconnected", "You were disconnected from the caving rope");
 		this.add("item.thebetweenlands.caving_rope.too_far", "You're too far away from the last anchor point");
+		this.add("item.thebetweenlands.caving_rope.desc", "Right click a block to anchor, right click again to extend. Despawns after %d seconds without a connection");
 		this.addItem(ItemRegistry.ANGRY_PEBBLE, "Angry Pebble");
 		this.addItemWithDesc(ItemRegistry.OCTINE_INGOT, "Octine Ingot", "Hot enough to set moss on fire");
 		this.addItem(ItemRegistry.SHAMBLER_TONGUE, "Shambler Tongue");
@@ -1603,7 +1606,13 @@ public class BLLanguageProvider extends LanguageProvider {
 		this.add("item.thebetweenlands.lurker_skin_pouch.upgrade", "Craft surrounded with Lurker Skin to upgrade");
 		this.add("item.thebetweenlands.lurker_skin_pouch.usage", "Press '%s' or right click to open the Pouch");
 		//caving rope light
-		//grappling hooks
+		this.addItem(ItemRegistry.GRAPPLING_HOOK, "Grappling Hook");
+		this.add("item.thebetweenlands.grappling_hook.length", "Length: %d blocks (%d nodes)");
+		this.add("item.thebetweenlands.grappling_hook.upgrade", "Craft with a Shambler Tongue to extend");
+		this.add("item.thebetweenlands.grappling_hook.more_info", "Jump + Forward/Back to reel in or out, hold Jump to swing");
+		this.add("chat.grappling_hook.max_length", "The grappling hook cannot extend any further");
+		this.add("chat.grappling_hook.disconnected", "The grappling hook got ripped off");
+		this.add("entity.thebetweenlands.grappling_hook_node", "Grappling Hook");
 		this.addItem(ItemRegistry.VOLARKITE, "Volarkite");
 		this.addItemWithDesc(ItemRegistry.SLINGSHOT, "Simple Slingshot", "Shoots Betweenstone Pebbles");
 		this.addItem(ItemRegistry.WEEDWOOD_FISHING_ROD, "Weedwood Fishing Rod");

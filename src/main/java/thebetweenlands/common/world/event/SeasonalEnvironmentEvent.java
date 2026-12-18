@@ -1,10 +1,10 @@
 package thebetweenlands.common.world.event;
 
+import thebetweenlands.common.TheBetweenlands;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import thebetweenlands.client.BetweenlandsClient;
 import thebetweenlands.common.config.BetweenlandsConfig;
 
 import javax.annotation.Nullable;
@@ -36,9 +36,9 @@ public abstract class SeasonalEnvironmentEvent extends BLEnvironmentEvent {
 
 	@Override
 	public void setActive(Level level, boolean active) {
-		if (active && (!this.isActive() || this.lastWorld != level) && level.isClientSide() && BetweenlandsClient.getClientPlayer() != null) {
+		if (active && (!this.isActive() || this.lastWorld != level) && level.isClientSide() && (net.minecraft.world.entity.player.Player) TheBetweenlands.callClient("getClientPlayer") != null) {
 			this.lastWorld = level;
-			Player player = BetweenlandsClient.getClientPlayer();
+			Player player = (net.minecraft.world.entity.player.Player) TheBetweenlands.callClient("getClientPlayer");
 			this.showStatusMessage(player);
 		}
 

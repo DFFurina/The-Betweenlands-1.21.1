@@ -1,5 +1,6 @@
 package thebetweenlands.common.component.item;
 
+import thebetweenlands.common.TheBetweenlands;
 import com.mojang.serialization.Codec;
 import com.mojang.serialization.codecs.RecordCodecBuilder;
 import net.minecraft.ChatFormatting;
@@ -13,7 +14,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import thebetweenlands.api.aspect.Aspect;
 import thebetweenlands.api.aspect.registry.AspectType;
-import thebetweenlands.client.BetweenlandsClient;
 import thebetweenlands.common.herblore.aspect.AspectManager;
 
 import java.util.LinkedHashMap;
@@ -60,7 +60,7 @@ public record InfusionBucketData(List<ItemStack> ingredients, int infusionTime) 
 				} else {
 					tooltip.add(ingredient.getHoverName().copy().withStyle(ChatFormatting.GRAY));
 				}
-				List<Aspect> ingredientAspects = AspectContents.getAspectsFromContainer(ingredient, context.registries(), AspectManager.get(context.level()), DiscoveryContainerData.getMergedDiscoveryContainer(BetweenlandsClient.getClientPlayer()));
+				List<Aspect> ingredientAspects = AspectContents.getAspectsFromContainer(ingredient, context.registries(), AspectManager.get(context.level()), DiscoveryContainerData.getMergedDiscoveryContainer((net.minecraft.world.entity.player.Player) TheBetweenlands.callClient("getClientPlayer")));
 				if (!ingredientAspects.isEmpty()) {
 					if (flag.hasShiftDown()) {
 						for (Aspect aspect : ingredientAspects) {

@@ -1,5 +1,6 @@
 package thebetweenlands.common.entity.creature;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -137,7 +138,7 @@ public class Tarminion extends TamableAnimal implements BLEntity {
 						float rz = rnd.nextFloat() - 0.5F;
 						Vec3 vec = new Vec3(rx, ry, rz);
 						vec = vec.normalize();
-						TheBetweenlands.createParticle(new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(Items.SLIME_BALL)), this.level(), this.getX() + rx + 0.1F, this.getY() + ry, this.getZ() + rz + 0.1F, ParticleFactory.ParticleArgs.get().withColor(0.0F, 0.0F, 0.0F, 1.0F).withMotion(vec.x * 0.4F, vec.y * 0.4F, vec.z * 0.4F));
+						TheBetweenlands.createParticle(new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(Items.SLIME_BALL)), this.level(), this.getX() + rx + 0.1F, this.getY() + ry, this.getZ() + rz + 0.1F, ParticleArgs.get().withColor(0.0F, 0.0F, 0.0F, 1.0F).withMotion(vec.x * 0.4F, vec.y * 0.4F, vec.z * 0.4F));
 					}
 				} else {
 					for (int i = 0; i < 8; i++) {
@@ -167,7 +168,7 @@ public class Tarminion extends TamableAnimal implements BLEntity {
 					float rz = rnd.nextFloat() - 0.5F;
 					Vec3 vec = new Vec3(rx, ry, rz);
 					vec = vec.normalize();
-					TheBetweenlands.createParticle(new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(Items.SLIME_BALL)), this.level(), this.getX() + rx + 0.1F, this.getY() + ry, this.getZ() + rz + 0.1F, ParticleFactory.ParticleArgs.get().withColor(0.0F, 0.0F, 0.0F, 1.0F).withMotion(vec.x * 0.2F, vec.y * 0.2F, vec.z * 0.2F));
+					TheBetweenlands.createParticle(new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(Items.SLIME_BALL)), this.level(), this.getX() + rx + 0.1F, this.getY() + ry, this.getZ() + rz + 0.1F, ParticleArgs.get().withColor(0.0F, 0.0F, 0.0F, 1.0F).withMotion(vec.x * 0.2F, vec.y * 0.2F, vec.z * 0.2F));
 				}
 			}
 		}
@@ -232,7 +233,7 @@ public class Tarminion extends TamableAnimal implements BLEntity {
 			double a = Math.toRadians(this.getYRot());
 			double offSetX = -Math.sin(a) * 0D + rand.nextDouble() * 0.1D - rand.nextDouble() * 0.1D;
 			double offSetZ = Math.cos(a) * 0D + rand.nextDouble() * 0.1D - rand.nextDouble() * 0.1D;
-			TheBetweenlands.createParticle(ParticleRegistry.DRIPPING_FLUID.get(), level, x + offSetX, y + 0.1D, z + offSetZ, ParticleFactory.ParticleArgs.get().withColor(0xFF000000));
+			TheBetweenlands.createParticle(ParticleRegistry.DRIPPING_FLUID.get(), level, x + offSetX, y + 0.1D, z + offSetZ, ParticleArgs.get().withColor(0xFF000000));
 		}
 	}
 

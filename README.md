@@ -44,14 +44,15 @@ Based on the upstream `1.21-port` / `1.21-worldgen` work, with the remaining gap
 
 以下内容在原版 1.12.2 里存在，但这个移植版本还没做完（源码里留了 `//` 占位）：
 
-- **Draeton**（飞艇）：物品和配方在，实体/拖拽物理/升级 GUI 未接回来
-- **Sludge Menace**：音效和字幕已就位，实体、模型、渲染器未移植
-- **Grappling Hook**（抓钩）：物品贴图与音效已就位，物品/绳索节点实体未移植
-- **Rope Node**（攀爬绳节点）、**Ring of Flight**、**Resurrection**：尚未移植
-- **Boulder Sprite** 的巢穴机制（钻进地下、从洞里滚出来）没做 —— 1.12 靠自定义方块碰撞实现，1.21 里对应 API 不存在；身体上的石钟乳目前也不渲染
-- **Diagonal Energy Barrier** 暂时用简化模型（1.12 的 connected-texture 特殊模型体系在 1.21 里没有对应实现）
+- **Draeton**（飞艇）：核心实体、拖拽物理、拉手/锚部件、漏气、燃料与升级槽、右键放出并上船、车身/气球/吊索/升级部件/泄漏孔渲染、升级 GUI、部件位置与漏气点的网络同步、三种拉手生物（奇罗姆/蜻蜓/萤火虫，复用原生物渲染器）都已移植。**还差**：GUI 背景贴图（现在是纯色面板，1.12 的四页 `draeton_upgrades_*` 已下载但布局对不上）；气球与升级部件位置需要实机微调
+- **Ring of Dispersion 的相位**：有 `noPhysics` 穿墙、300 tick 上限、回传与冷却，也有屏幕中间的相位进度条（`DispersionOverlay`）；但 1.12 那套半透明/世界着色器效果没做（`RingOfDispersionEntityCapability` 和 `ScreenHandler` 里的着色逻辑仍未移植）
+- **Diagonal Energy Barrier**：斜向的阶梯状碰撞形状已经补上（`SHAPE_X`/`SHAPE_Z`，按 `flipped` 切换），但方块模型仍是简化版——1.12 的 connected-texture 特殊模型体系在 1.21 里没有对应实现
+- **Sludge Menace** 的已知差异：1.21 没有 multipart dummy 实体，`POKE` 的「吸住并骑在尖端」改成尖端 3.5 格内持续拽拉 + 伤害 + 回血（能自己走出去，没有骑在尖端的视觉）；出场时的三层衰减洞环没画；掉落表只保留 `ring_of_dispersion` 和 `amulet_slot`，节日糖果/肉馅饼分支没做
+- **Grappling Hook**（抓钩）的收放绳：1.21.1 的服务端只同步跳跃/潜行，拿不到前进/后退输入，服务端用「跳跃收绳、跳跃+潜行放绳」近似；单机下摆动与前后键甩绳按原版生效。悬挂时的身体倾斜已接回（`GrapplingHookHandler`），但还没有实机进世界验证手感。攀爬绳的节点本体（1.12 的 `ModelRopeNode`）没有模型，只渲染绳段
+- **Boulder Sprite 的巢穴**：做的是简化版——`FindHideoutGoal` 随机找周围实心方块（旁边要有空气当入口），走过去后用 `noPhysics + setInvisible` 钻进去藏着；`RollFromHideoutGoal` 在隐藏状态下发现目标就现身并 `startRolling` 冲出来。**没有做**：1.12 的 `IEntityCustomBlockCollisions` 自定义碰撞（现在靠 `noPhysics` 近似）、钻入/钻出的过渡动画、`AIFindRandomHideoutFlee`（残血时更频繁找巢穴）；身体上的石钟乳目前也不渲染
+- **Ring of Gathering** 在 1.12 分支里没有对应类，1.21 里仍是空物品
 
-已经补完的：巨型蟾蜍（含驯服/骑乘/游泳）、巨石精灵（滚动攻击、撞墙破坏、战利品按石钟乳数量计算、`bouldery_bois` 成就触发）、全部方块名与物品名的语言条目、缺失的 blockstate/模型（吊饰、绳子、粗玻璃板、斜向能量屏障）、`crag_spires` 地形特性的 `BiomeFilter`、`weedwood_fishing_rod` 模型里多余的括号。
+已经补完的：抓钩（发射、绳索节点链、悬挂/收放绳、节点间碰撞伤害、绳索与钩头渲染、升级耐久与配方）、攀爬绳（放置/延长/自动连接、断裂回收、绳灯方块、`spelunking` 成就）、Simulacrum 复活（`EntityResurrection` 倒计时重新生成实体）、飞行之戒（1.12 的 `ring_of_flight` 类，显示名 Ring of Ascent：装备后允许飞行、离地 3.5 格限高、飞行时消耗耐久、卸下即收回飞行能力）、穿墙之戒（潜行进入相位、`noPhysics` 穿墙、300 tick 上限、超时/松手回传并进冷却）、Sludge Menace（七态动作状态机、五种隆起生成、Boss 条、BGM、屏幕震动、死亡动作与经验）、Draeton（飞艇全套）、巨型蟾蜍（含驯服/骑乘/游泳）、巨石精灵（滚动攻击、撞墙破坏、战利品按石钟乳数量计算、`bouldery_bois` 成就触发）、全部方块名与物品名的语言条目、缺失的 blockstate/模型（吊饰、绳子、粗玻璃板、斜向能量屏障）、`crag_spires` 地形特性的 `BiomeFilter`、`weedwood_fishing_rod` 模型里多余的括号。
 
 除上面这些，其余内容已按 1.12.2 的完整度移植，`gradlew build` 与 `gradlew runData` 均通过。
 

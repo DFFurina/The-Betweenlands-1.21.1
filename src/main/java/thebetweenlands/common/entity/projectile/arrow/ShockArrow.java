@@ -1,5 +1,6 @@
 package thebetweenlands.common.entity.projectile.arrow;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import javax.annotation.Nullable;
 
 import net.minecraft.client.Minecraft;
@@ -49,7 +50,7 @@ public class ShockArrow extends AbstractArrow {
 			float oz = this.level().getRandom().nextFloat() - 0.5f + (!this.inGround ? (float)this.getDeltaMovement().z() : 0);
 
 			TheBetweenlands.createParticle(LightningArcParticleOptions.defaultArc(), this.level(), this.getX(), this.getY(), this.getZ(),
-				ParticleFactory.ParticleArgs.get()
+				ParticleArgs.get()
 					.withMotion(!this.inGround ? this.getDeltaMovement().x() : 0, !this.inGround ? this.getDeltaMovement().y() : 0, !this.inGround ? this.getDeltaMovement().z() : 0)
 					.withColor(0.3f, 0.5f, 1.0f, 0.9f)
 					.withData(new Vec3(this.getX() + ox, this.getY() + oy, this.getZ() + oz)));

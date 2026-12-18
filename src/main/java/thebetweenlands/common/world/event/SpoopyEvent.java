@@ -1,11 +1,11 @@
 package thebetweenlands.common.world.event;
 
+import thebetweenlands.common.TheBetweenlands;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
-import thebetweenlands.client.BetweenlandsClient;
 import thebetweenlands.common.registries.EnvironmentEventRegistry;
 import thebetweenlands.common.world.storage.BetweenlandsWorldStorage;
 import thebetweenlands.common.world.storage.WorldStorageGetter;
@@ -50,10 +50,10 @@ public class SpoopyEvent extends SeasonalEnvironmentEvent {
 	@Override
 	public void setActive(Level level, boolean active) {
 		//Mark blocks in range for render update to update block textures
-		if (active != this.isActive() && BetweenlandsClient.getClientLevel() != null && BetweenlandsClient.getClientPlayer() != null) {
+		if (active != this.isActive() && TheBetweenlands.getClientLevel() != null && (net.minecraft.world.entity.player.Player) TheBetweenlands.callClient("getClientPlayer") != null) {
 			updateModelActiveState(active);
 
-			Player player = BetweenlandsClient.getClientPlayer();
+			Player player = (net.minecraft.world.entity.player.Player) TheBetweenlands.callClient("getClientPlayer");
 			int px = Mth.floor(player.getX()) - 256;
 			int py = Mth.floor(player.getY()) - 256;
 			int pz = Mth.floor(player.getZ()) - 256;

@@ -1,5 +1,6 @@
 package thebetweenlands.common.network.clientbound;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.StreamCodec;
@@ -39,7 +40,7 @@ public record InfestWeedwoodBushPacket(BlockPos tilePos, BlockPos bushPos) imple
 
 				for (int i = 0; i < 20 + level.getRandom().nextInt(5); i++) {
 					TheBetweenlands.createParticle(ParticleRegistry.SMOOTH_SMOKE.get(), level, packet.tilePos().getX() + 0.5F, packet.tilePos().getY() + 0.325F, packet.tilePos().getZ() + 0.5F,
-						ParticleFactory.ParticleArgs.get()
+						ParticleArgs.get()
 							.withMotion(dir.x * 0.08f, dir.y * 0.08F, dir.z * 0.08F)
 							.withScale(0.6f + level.getRandom().nextFloat() * 5.0F)
 							.withColor(0.45f, 0.1f, 0.6f, 0.08f)

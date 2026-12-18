@@ -1,5 +1,6 @@
 package thebetweenlands.common.item.misc.bucket;
 
+import thebetweenlands.common.TheBetweenlands;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Holder;
@@ -17,7 +18,6 @@ import net.minecraft.world.item.context.UseOnContext;
 import net.minecraft.world.level.Level;
 import thebetweenlands.api.aspect.Aspect;
 import thebetweenlands.api.aspect.registry.AspectType;
-import thebetweenlands.client.BetweenlandsClient;
 import thebetweenlands.common.component.item.AspectContents;
 import thebetweenlands.common.component.item.InfusionBucketData;
 import thebetweenlands.common.herblore.aspect.AspectManager;
@@ -57,7 +57,7 @@ public class InfusionBucketItem extends Item {
 		List<Holder<AspectType>> infusingAspects = new ArrayList<>();
 		List<ItemStack> stacks = stack.getOrDefault(DataComponentRegistry.INFUSION_BUCKET_DATA, InfusionBucketData.EMPTY).ingredients();
 		for (ItemStack currentStack : stacks) {
-			for (Aspect aspect : AspectContents.getAllAspectsForItem(currentStack, registries, AspectManager.get(BetweenlandsClient.getClientLevel()))) {
+			for (Aspect aspect : AspectContents.getAllAspectsForItem(currentStack, registries, AspectManager.get(TheBetweenlands.getClientLevel()))) {
 				infusingAspects.add(aspect.type());
 			}
 			//infusingAspects.addAll(AspectManager.get(TheBetweenlands.proxy.getClientWorld()).getDiscoveredAspectTypes(AspectManager.getAspectItem(ingredient), null));
@@ -70,7 +70,7 @@ public class InfusionBucketItem extends Item {
 	}
 
 	public static int getColor(ItemStack stack) {
-		Holder<ElixirRecipe> holder = getInfusionElixirRecipe(stack, BetweenlandsClient.getClientLevel().registryAccess());
+		Holder<ElixirRecipe> holder = getInfusionElixirRecipe(stack, TheBetweenlands.getClientLevel().registryAccess());
 		int infusionTime = getInfusionTime(stack);
 		//Infusion liquid
 		if (holder != null) {

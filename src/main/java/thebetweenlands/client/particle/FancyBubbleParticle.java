@@ -1,5 +1,6 @@
 package thebetweenlands.client.particle;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.SpriteSet;
 import net.minecraft.core.particles.SimpleParticleType;
@@ -41,7 +42,7 @@ public class FancyBubbleParticle extends BLBubbleParticle {
 				double velX = (this.random.nextFloat() - 0.5f) * 0.15f;
 				double velY = 0.075f + (this.random.nextFloat() - 0.5f) * 0.15f;
 				double velZ = (this.random.nextFloat() - 0.5f) * 0.15f;
-				TheBetweenlands.createParticle(new DripParticleOptions(true, true), this.level, this.x, this.y, this.z, ParticleFactory.ParticleArgs.get().withMotion(velX, velY, velZ).withScale(this.quadSize * (0.75f + 0.5f * this.level.getRandom().nextFloat())).withColor(this.rCol * 0.8f, this.gCol * 0.8f, this.bCol * 0.8f, this.alpha));
+				TheBetweenlands.createParticle(new DripParticleOptions(true, true), this.level, this.x, this.y, this.z, ParticleArgs.get().withMotion(velX, velY, velZ).withScale(this.quadSize * (0.75f + 0.5f * this.level.getRandom().nextFloat())).withColor(this.rCol * 0.8f, this.gCol * 0.8f, this.bCol * 0.8f, this.alpha));
 			}
 		}
 	}

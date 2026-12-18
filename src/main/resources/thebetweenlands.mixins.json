@@ -7,6 +7,7 @@
     "ClientLevelMixin",
     "GameRendererMixin",
     "HumanoidArmorLayerMixin",
+    "LevelMixin",
     "LevelRendererMixin",
     "ModelBlockRendererMixin",
     "ParticleEngineMixin",
@@ -17,7 +18,6 @@
     "defaultRequire": 1
   },
   "mixins": [
-    "LevelMixin",
     "RandomStateMixin",
     "StateHolderMixin"
   ]

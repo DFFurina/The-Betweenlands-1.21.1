@@ -8,8 +8,6 @@ import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.ModLoadingContext;
 import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.event.config.ModConfigEvent;
-import net.neoforged.neoforge.client.gui.ConfigurationScreen;
-import net.neoforged.neoforge.client.gui.IConfigScreenFactory;
 import net.neoforged.neoforge.common.ModConfigSpec;
 
 public class BetweenlandsConfigSetup {
@@ -29,7 +27,12 @@ public class BetweenlandsConfigSetup {
 		ModContainer container = ModLoadingContext.get().getActiveContainer();
 		container.registerConfig(ModConfig.Type.COMMON, COMMON_CONFIG_SPEC);
 		
-		container.registerExtensionPoint(IConfigScreenFactory.class, ConfigurationScreen::new);
+		if (dist.isClient()) {
+			try {
+				Class.forName("thebetweenlands.client.ClientConfigSetup").getMethod("registerScreen").invoke(null);
+			} catch (Throwable ignored) {
+			}
+		}
 		
 		eventbus.addListener(BetweenlandsConfigSetup::loadConfigs);
 		eventbus.addListener(BetweenlandsConfigSetup::reloadConfigs);

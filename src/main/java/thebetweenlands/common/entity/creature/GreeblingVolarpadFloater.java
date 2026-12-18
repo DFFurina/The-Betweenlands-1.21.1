@@ -1,5 +1,6 @@
 package thebetweenlands.common.entity.creature;
 
+import thebetweenlands.common.TheBetweenlands;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.SynchedEntityData;
 import net.minecraft.util.Mth;
@@ -11,8 +12,6 @@ import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.entity.projectile.ProjectileUtil;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.HitResult;
-import thebetweenlands.client.BetweenlandsClient;
-import thebetweenlands.client.audio.GreeblingFallSoundInstance;
 import thebetweenlands.common.registries.EntityRegistry;
 import thebetweenlands.common.registries.ParticleRegistry;
 import thebetweenlands.common.registries.SoundRegistry;
@@ -58,7 +57,7 @@ public class GreeblingVolarpadFloater extends Entity {
 	public void tick() {
 		if (this.firstTick)
 			if (this.level().isClientSide())
-				BetweenlandsClient.playLocalSound(new GreeblingFallSoundInstance(this));
+				TheBetweenlands.callClient("playLocalSoundFor", "greebling_fall", this, null);
 		super.tick();
 
 		if (this.getDeltaMovement().y() < 0.0D) {

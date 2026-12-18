@@ -1,5 +1,6 @@
 package thebetweenlands.common.network.clientbound;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -28,9 +29,9 @@ public record DruidParticlePacket(BlockPos pos) implements CustomPacketPayload {
 				Level level = ctx.player().level();
 				for (int a = 0; a < 360; a += 4) {
 					double rad = a * Mth.DEG_TO_RAD;
-					TheBetweenlands.createParticle(ParticleTypes.WHITE_SMOKE, level, message.pos().getX() - Mth.sin((float) rad) * 0.25D, message.pos().getY(), message.pos().getZ() + Mth.cos((float) rad) * 0.25D, ParticleFactory.ParticleArgs.get().withMotion(-Mth.sin((float) rad) * 0.1D, 0.01D, Mth.cos((float) rad) * 0.1));
-					TheBetweenlands.createParticle(ParticleTypes.WHITE_SMOKE, level, message.pos().getX() - Mth.sin((float) rad) * 0.25D, message.pos().getY() + 0.5D, message.pos().getZ() + Mth.cos((float) rad) * 0.25D, ParticleFactory.ParticleArgs.get().withMotion(-Mth.sin((float) rad) * 0.1D, 0.01D, Mth.cos((float) rad) * 0.1));
-					TheBetweenlands.createParticle(ParticleTypes.WHITE_SMOKE, level, message.pos().getX() - Mth.sin((float) rad) * 0.25D, message.pos().getY() + 1D, message.pos().getZ() + Mth.cos((float) rad) * 0.25D, ParticleFactory.ParticleArgs.get().withMotion(-Mth.sin((float) rad) * 0.1D, 0.01D, Mth.cos((float) rad) * 0.1));
+					TheBetweenlands.createParticle(ParticleTypes.WHITE_SMOKE, level, message.pos().getX() - Mth.sin((float) rad) * 0.25D, message.pos().getY(), message.pos().getZ() + Mth.cos((float) rad) * 0.25D, ParticleArgs.get().withMotion(-Mth.sin((float) rad) * 0.1D, 0.01D, Mth.cos((float) rad) * 0.1));
+					TheBetweenlands.createParticle(ParticleTypes.WHITE_SMOKE, level, message.pos().getX() - Mth.sin((float) rad) * 0.25D, message.pos().getY() + 0.5D, message.pos().getZ() + Mth.cos((float) rad) * 0.25D, ParticleArgs.get().withMotion(-Mth.sin((float) rad) * 0.1D, 0.01D, Mth.cos((float) rad) * 0.1));
+					TheBetweenlands.createParticle(ParticleTypes.WHITE_SMOKE, level, message.pos().getX() - Mth.sin((float) rad) * 0.25D, message.pos().getY() + 1D, message.pos().getZ() + Mth.cos((float) rad) * 0.25D, ParticleArgs.get().withMotion(-Mth.sin((float) rad) * 0.1D, 0.01D, Mth.cos((float) rad) * 0.1));
 				}
 			});
 		}

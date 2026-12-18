@@ -1,5 +1,6 @@
 package thebetweenlands.common.entity.monster;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -179,7 +180,7 @@ public class TarBeast extends Monster implements BLEntity {
 					float rz = this.getRandom().nextFloat() * 4.0F - 2.0F;
 					Vec3 vec = new Vec3(rx, ry, rz);
 					vec = vec.normalize();
-					TheBetweenlands.createParticle(new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(Items.SLIME_BALL)), this.level(), this.getX() + rx + 0.25F, this.getY() + ry, this.getZ() + rz + 0.25F, ParticleFactory.ParticleArgs.get().withColor(0xFF000000).withMotion(vec.x * 0.5F, vec.y * 0.5F, vec.z * 0.5F));
+					TheBetweenlands.createParticle(new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(Items.SLIME_BALL)), this.level(), this.getX() + rx + 0.25F, this.getY() + ry, this.getZ() + rz + 0.25F, ParticleArgs.get().withColor(0xFF000000).withMotion(vec.x * 0.5F, vec.y * 0.5F, vec.z * 0.5F));
 				}
 			} else if (this.isShedding() || this.sheddingProgress > 0) {
 				this.sheddingProgress++;
@@ -315,8 +316,8 @@ public class TarBeast extends Monster implements BLEntity {
 			double velY = (rand.nextFloat() - 0.5D) * 0.125D;
 			double velZ = rand.nextFloat() * 0.5F * motionZ;
 			double velX = rand.nextFloat() * 0.5F * motionX;
-			TheBetweenlands.createParticle(new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(Items.SLIME_BALL)), level, this.getX(), this.getY() + rand.nextDouble() * 1.9D, this.getZ(), ParticleFactory.ParticleArgs.get().withColor(0xFF000000).withMotion(velX * 0.15D, velY * 0.1D, velZ * 0.15D));
-			TheBetweenlands.createParticle(ParticleRegistry.FALLING_FLUID.get(), level, this.getX() + offSetX, this.getY() + 1.2D, this.getZ() + offSetZ, ParticleFactory.ParticleArgs.get().withColor(0xFF000000));
+			TheBetweenlands.createParticle(new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(Items.SLIME_BALL)), level, this.getX(), this.getY() + rand.nextDouble() * 1.9D, this.getZ(), ParticleArgs.get().withColor(0xFF000000).withMotion(velX * 0.15D, velY * 0.1D, velZ * 0.15D));
+			TheBetweenlands.createParticle(ParticleRegistry.FALLING_FLUID.get(), level, this.getX() + offSetX, this.getY() + 1.2D, this.getZ() + offSetZ, ParticleArgs.get().withColor(0xFF000000));
 		}
 	}
 

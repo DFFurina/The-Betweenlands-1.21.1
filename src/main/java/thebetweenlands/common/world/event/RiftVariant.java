@@ -1,4 +1,4 @@
-package thebetweenlands.client.sky;
+package thebetweenlands.common.world.event;
 
 import javax.annotation.Nullable;
 

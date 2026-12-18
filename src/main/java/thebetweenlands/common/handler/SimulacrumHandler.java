@@ -1,6 +1,7 @@
 package thebetweenlands.common.handler;
 
 import net.minecraft.core.BlockPos;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.sounds.SoundEvents;
@@ -23,6 +24,7 @@ import thebetweenlands.common.block.entity.simulacrum.SimulacrumBlockEntity;
 import thebetweenlands.common.component.entity.BlessingData;
 import thebetweenlands.common.component.entity.LastKilledData;
 import thebetweenlands.common.entity.BLLightningBolt;
+import thebetweenlands.common.entity.EntityResurrection;
 import thebetweenlands.common.registries.*;
 
 import java.util.Optional;
@@ -125,18 +127,15 @@ public class SimulacrumHandler {
 		if (!entity.level().isClientSide() && !(entity instanceof Player) && entity.level().getRandom().nextInt(4) == 0) {
 			SimulacrumBlockEntity simulacrum = SimulacrumBlockEntity.getClosestActiveTile(SimulacrumBlockEntity.class, null, entity.level(), entity.getX(), entity.getY(), entity.getZ(), 16.0D, SimulacrumEffectRegistry.RESURRECTION.get(), null);
 
-			//TODO resurrection
 			if (simulacrum != null) {
-//				entity.setDropItemsWhenDead(false);
-//
-//				CompoundTag tag = new CompoundTag();
-//				entity.addAdditionalSaveData(tag);
-//
-//				if (!tag.isEmpty()) {
-//					EntityResurrection resurrection = new EntityResurrection(entity.level(), tag, () -> !entity.isDeadOrDying() ? entity.position() : null, 60 + entity.level().getRandom().nextInt(60));
-//					resurrection.moveTo(entity.getX(), entity.getY(), entity.getZ(), entity.getYRot(), entity.getXRot());
-//					entity.level().addFreshEntity(resurrection);
-//				}
+				CompoundTag tag = new CompoundTag();
+				entity.save(tag);
+
+				if (!tag.isEmpty()) {
+					EntityResurrection resurrection = new EntityResurrection(EntityRegistry.RESURRECTION.get(), entity.level(), tag, () -> !entity.isDeadOrDying() ? entity.position() : null, 60 + entity.level().getRandom().nextInt(60));
+					resurrection.moveTo(entity.getX(), entity.getY(), entity.getZ(), entity.getYRot(), entity.getXRot());
+					entity.level().addFreshEntity(resurrection);
+				}
 			}
 		}
 	}

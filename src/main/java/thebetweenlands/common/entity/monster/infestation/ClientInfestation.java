@@ -1,5 +1,6 @@
 package thebetweenlands.common.entity.monster.infestation;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.client.sounds.SoundManager;
@@ -80,7 +81,7 @@ public class ClientInfestation {
 					if (infestation.getRandom().nextInt(3) == 0) {
 						TheBetweenlands.createParticle(ParticleRegistry.FLYING_SWARM.get(), infestation.level(), x, y, z);
 					} else {
-						TheBetweenlands.createParticle(ParticleRegistry.FLY.get(), infestation.level(), x, y, z, ParticleFactory.ParticleArgs.get().withScale(0.15F * infestation.getRandom().nextFloat() + 0.25F).withData(40, 0.01F, 0.0025F, false));
+						TheBetweenlands.createParticle(ParticleRegistry.FLY.get(), infestation.level(), x, y, z, ParticleArgs.get().withScale(0.15F * infestation.getRandom().nextFloat() + 0.25F).withData(40, 0.01F, 0.0025F, false));
 					}
 				} else {
 					AABB particle = new AABB(x - 0.01f, y - 0.01f, z - 0.01f, x + 0.01f, y + 0.01f, z + 0.01f);
@@ -158,7 +159,7 @@ public class ClientInfestation {
 						}
 
 						TheBetweenlands.createParticle(variant, infestation.level(), x, y, z,
-							ParticleFactory.ParticleArgs.get()
+							ParticleArgs.get()
 								.withMotion((infestation.getRandom().nextFloat() - 0.5f) * 0.05f * ox, (infestation.getRandom().nextFloat() - 0.5f) * 0.05f * oy, (infestation.getRandom().nextFloat() - 0.5f) * 0.05f * oz)
 								.withScale(0.25F)
 								.withData(Direction.getNearest((float) -closestDX, (float) -closestDY, (float) -closestDZ), 40, infestation.position(), (Supplier<Vec3>) infestation::position));

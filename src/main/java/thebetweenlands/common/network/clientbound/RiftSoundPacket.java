@@ -1,8 +1,5 @@
 package thebetweenlands.common.network.clientbound;
 
-import net.minecraft.client.Minecraft;
-import net.minecraft.client.resources.sounds.SimpleSoundInstance;
-import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -10,7 +7,6 @@ import net.minecraft.network.protocol.common.custom.CustomPacketPayload;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.StringRepresentable;
-import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
 import thebetweenlands.common.TheBetweenlands;
@@ -31,28 +27,7 @@ public record RiftSoundPacket(RiftSoundType soundType) implements CustomPacketPa
 
 	public static void handle(RiftSoundPacket packet, IPayloadContext context) {
 		if (context.flow().isClientbound()) {
-			context.enqueueWork(() -> {
-				Player player = context.player();
-				Level level = player.level();
-				Minecraft.getInstance().getSoundManager().play(new SimpleSoundInstance(packet.soundType().getSoundEvent().getLocation(), SoundSource.AMBIENT, 1.0F, 1.0F, level.getRandom(), false, 0, SoundInstance.Attenuation.NONE, 0.0F, 0.0F, 0.0F, false) {
-					@Override
-					public float getPitch() {
-						if (player.getY() < TheBetweenlands.CAVE_START) {
-							return (0.5F + (float) player.getY() / TheBetweenlands.CAVE_START * 0.5F) * packet.soundType().getPitch(level);
-						}
-
-						return 1.0F;
-					}
-
-					@Override
-					public float getVolume() {
-						if (player.getY() < TheBetweenlands.CAVE_START) {
-							return (0.15F + (float) player.getY() / TheBetweenlands.CAVE_START * 0.85F);
-						}
-						return 1.0F;
-					}
-				});
-			});
+			context.enqueueWork(() -> TheBetweenlands.callClient("playRiftSound", packet));
 		}
 	}
 

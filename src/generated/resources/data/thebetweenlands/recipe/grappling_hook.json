@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "key": {
+    "a": {
+      "item": "thebetweenlands:angler_tooth"
+    },
+    "b": {
+      "item": "thebetweenlands:slimy_bone"
+    },
+    "t": {
+      "item": "thebetweenlands:shambler_tongue"
+    }
+  },
+  "pattern": [
+    "ta ",
+    "ata",
+    " ab"
+  ],
+  "result": {
+    "count": 1,
+    "id": "thebetweenlands:grappling_hook"
+  }
+}

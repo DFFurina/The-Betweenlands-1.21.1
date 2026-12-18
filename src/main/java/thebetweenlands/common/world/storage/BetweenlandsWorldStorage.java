@@ -28,7 +28,6 @@ import net.neoforged.neoforge.attachment.IAttachmentHolder;
 import thebetweenlands.api.entity.spawning.CustomSpawnEntriesProvider;
 import thebetweenlands.api.entity.spawning.CustomSpawnEntry;
 import thebetweenlands.api.environment.EnvironmentEvent;
-import thebetweenlands.client.BetweenlandsClient;
 import thebetweenlands.common.TheBetweenlands;
 import thebetweenlands.common.herblore.aspect.AspectManager;
 import thebetweenlands.common.registries.DimensionRegistries;
@@ -112,7 +111,7 @@ public class BetweenlandsWorldStorage extends WorldStorageImpl {
 		super.tick(level);
 
 		if (level.isClientSide() && level.dimension() == DimensionRegistries.DIMENSION_KEY) {
-			this.updateAmbientCaveSounds(level, BetweenlandsClient.getClientPlayer());
+			this.updateAmbientCaveSounds(level, (net.minecraft.world.entity.player.Player) TheBetweenlands.callClient("getClientPlayer"));
 		}
 	}
 

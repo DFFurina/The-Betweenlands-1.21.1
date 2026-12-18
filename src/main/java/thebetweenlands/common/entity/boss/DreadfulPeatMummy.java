@@ -44,7 +44,7 @@ import thebetweenlands.api.entity.CameraOffsetter;
 import thebetweenlands.api.entity.MusicPlayer;
 import thebetweenlands.api.entity.ScreenShaker;
 import thebetweenlands.api.entity.bossbar.BetweenlandsServerBossBar;
-import thebetweenlands.client.audio.EntityMusicLayers;
+import thebetweenlands.api.audio.EntityMusicLayers;
 import thebetweenlands.common.datagen.tags.BLDamageTagProvider;
 import thebetweenlands.common.entity.BLEntity;
 import thebetweenlands.common.entity.monster.MummyArm;

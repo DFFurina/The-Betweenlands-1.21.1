@@ -19,6 +19,7 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.ArmorItem;
 import net.minecraft.world.item.BlockItem;
@@ -69,6 +70,7 @@ import thebetweenlands.client.gui.overlay.AprilFoolsOverlay;
 import thebetweenlands.client.gui.overlay.CircleGemItemOverlay;
 import thebetweenlands.client.gui.overlay.CorrosiveBootsOverlay;
 import thebetweenlands.client.gui.overlay.DecayBarOverlay;
+import thebetweenlands.client.gui.overlay.DispersionOverlay;
 import thebetweenlands.client.gui.overlay.EquipmentOverlay;
 import thebetweenlands.client.gui.overlay.FishStaminaBarOverlay;
 import thebetweenlands.client.gui.overlay.GunkOverlay;
@@ -79,6 +81,7 @@ import thebetweenlands.client.gui.screen.BarrelScreen;
 import thebetweenlands.client.gui.screen.CenserScreen;
 import thebetweenlands.client.gui.screen.CrabPotFilterScreen;
 import thebetweenlands.client.gui.screen.DruidAltarScreen;
+import thebetweenlands.client.gui.screen.DraetonScreen;
 import thebetweenlands.client.gui.screen.FishTrimmingTableScreen;
 import thebetweenlands.client.gui.screen.FishingTackleBoxScreen;
 import thebetweenlands.client.gui.screen.LurkerSkinPouchScreen;
@@ -352,6 +355,7 @@ import thebetweenlands.client.renderer.entity.CustomArrowRenderer;
 import thebetweenlands.client.renderer.entity.DarkDruidRenderer;
 import thebetweenlands.client.renderer.entity.DecayPitTargetRenderer;
 import thebetweenlands.client.renderer.entity.DragonflyRenderer;
+import thebetweenlands.client.renderer.entity.DraetonRenderer;
 import thebetweenlands.client.renderer.entity.DreadfulPeatMummyRenderer;
 import thebetweenlands.client.renderer.entity.EmberlingRenderer;
 import thebetweenlands.client.renderer.entity.EmberlingShamanRenderer;
@@ -367,6 +371,7 @@ import thebetweenlands.client.renderer.entity.GreeblingCoracleRenderer;
 import thebetweenlands.client.renderer.entity.GreeblingCorpseRenderer;
 import thebetweenlands.client.renderer.entity.GreeblingRenderer;
 import thebetweenlands.client.renderer.entity.GreeblingVolarpadFloaterRenderer;
+import thebetweenlands.client.renderer.entity.GrapplingHookNodeRenderer;
 import thebetweenlands.client.renderer.entity.InfestationRenderer;
 import thebetweenlands.client.renderer.entity.JellyfishRenderer;
 import thebetweenlands.client.renderer.entity.LargeSludgeWormRenderer;
@@ -390,6 +395,7 @@ import thebetweenlands.client.renderer.entity.PrimordialMalevolenceTurretRendere
 import thebetweenlands.client.renderer.entity.PyradRenderer;
 import thebetweenlands.client.renderer.entity.RockSnotRenderer;
 import thebetweenlands.client.renderer.entity.RockSnotTendrilRenderer;
+import thebetweenlands.client.renderer.entity.RopeNodeRenderer;
 import thebetweenlands.client.renderer.entity.RootGrabberRenderer;
 import thebetweenlands.client.renderer.entity.RootSpriteRenderer;
 import thebetweenlands.client.renderer.entity.ShamblerRenderer;
@@ -398,6 +404,7 @@ import thebetweenlands.client.renderer.entity.ShockwaveSwordItemEntityRenderer;
 import thebetweenlands.client.renderer.entity.SiltCrabRenderer;
 import thebetweenlands.client.renderer.entity.SludgeBallRenderer;
 import thebetweenlands.client.renderer.entity.SludgeRenderer;
+import thebetweenlands.client.renderer.entity.SludgeMenaceRenderer;
 import thebetweenlands.client.renderer.entity.SludgeWormArrowRenderer;
 import thebetweenlands.client.renderer.entity.SludgeWormEggSacRenderer;
 import thebetweenlands.client.renderer.entity.SludgeWormRenderer;
@@ -432,6 +439,7 @@ import thebetweenlands.common.block.entity.AspectrusCropBlockEntity;
 import thebetweenlands.common.component.item.AspectContents;
 import thebetweenlands.common.component.item.ElixirContents;
 import thebetweenlands.common.component.item.ShockwaveSwordData;
+import thebetweenlands.common.entity.EntityGrapplingHookNode;
 import thebetweenlands.common.entity.fishing.anadia.AnadiaParts;
 import thebetweenlands.common.fluid.BasicFluidTypeExtension;
 import thebetweenlands.common.fluid.ColoredFluidTypeExtension;
@@ -440,6 +448,7 @@ import thebetweenlands.common.herblore.elixir.effects.ElixirEffect;
 import thebetweenlands.common.item.misc.AnadiaMobItem;
 import thebetweenlands.common.item.misc.BLItemFrameItem;
 import thebetweenlands.common.item.misc.MobItem;
+import thebetweenlands.common.item.misc.GrapplingHookItem;
 import thebetweenlands.common.item.misc.bucket.InfusionBucketItem;
 import thebetweenlands.common.item.shield.SwatShieldItem;
 import thebetweenlands.common.item.tool.WeedwoodBowItem;
@@ -449,6 +458,9 @@ import thebetweenlands.common.registries.BlockEntityRegistry;
 import thebetweenlands.common.registries.BlockRegistry;
 import thebetweenlands.common.registries.DataComponentRegistry;
 import thebetweenlands.common.registries.DimensionRegistries;
+import thebetweenlands.common.entity.monster.chiromaw.TameChiromaw;
+import thebetweenlands.common.entity.creature.Dragonfly;
+import thebetweenlands.common.entity.creature.Firefly;
 import thebetweenlands.common.registries.EntityRegistry;
 import thebetweenlands.common.registries.FluidRegistry;
 import thebetweenlands.common.registries.FluidTypeRegistry;
@@ -515,6 +527,7 @@ public class ClientRegistrationEvents {
 		event.registerAbove(VanillaGuiLayers.HOTBAR, TheBetweenlands.prefix("item_equipment"), EquipmentOverlay::renderEquipment);
 		event.registerAbove(VanillaGuiLayers.HOTBAR, TheBetweenlands.prefix("radial_equipment_menu"), RadialMenuHandler.INSTANCE::renderRadialMenu);
 		event.registerAbove(VanillaGuiLayers.AIR_LEVEL, DECAY_METER_OVERLAY_LAYER, DecayBarOverlay::renderDecayBar);
+		event.registerAbove(VanillaGuiLayers.HOTBAR, TheBetweenlands.prefix("dispersion"), DispersionOverlay::render);
 		event.registerAbove(DECAY_METER_OVERLAY_LAYER, GUNK_METER_OVERLAY_LAYER, GunkOverlay::renderGunkBar);
 		event.registerAboveAll(TheBetweenlands.prefix("fishing_minigame"), FishStaminaBarOverlay::renderFishingHud);
 		event.registerAboveAll(TheBetweenlands.prefix("swarm"), SwarmOverlay.INSTANCE::renderSwarm);
@@ -526,6 +539,7 @@ public class ClientRegistrationEvents {
 		event.register(MenuRegistry.ANIMATOR.get(), AnimatorScreen::new);
 		event.register(MenuRegistry.BARREL.get(), BarrelScreen::new);
 		event.register(MenuRegistry.CENSER.get(), CenserScreen::new);
+		event.register(MenuRegistry.DRAETON.get(), DraetonScreen::new);
 		event.register(MenuRegistry.CRAB_POT_FILTER.get(), CrabPotFilterScreen::new);
 		event.register(MenuRegistry.DRUID_ALTAR.get(), DruidAltarScreen::new);
 		event.register(MenuRegistry.FISHING_TACKLE_BOX.get(), FishingTackleBoxScreen::new);
@@ -660,7 +674,15 @@ public class ClientRegistrationEvents {
 		event.registerEntityRenderer(EntityRegistry.SMALL_TAMED_SPIRIT_TREE_FACE.get(), SmallSpiritTreeFaceRenderer::new);
 		event.registerEntityRenderer(EntityRegistry.LARGE_SPIRIT_TREE_FACE.get(), LargeSpiritTreeFaceRenderer::new);
 		event.registerEntityRenderer(EntityRegistry.ROOT_GRABBER.get(), RootGrabberRenderer::new);
-		event.registerEntityRenderer(EntityRegistry.SPIKE_WAVE.get(), SpikeWaveRenderer::new);
+		event.registerEntityRenderer(EntityRegistry.GRAPPLING_HOOK_NODE.get(), GrapplingHookNodeRenderer::new);
+		event.registerEntityRenderer(EntityRegistry.ROPE_NODE.get(), RopeNodeRenderer::new);
+		event.registerEntityRenderer(EntityRegistry.RESURRECTION.get(), NoopRenderer::new);
+		event.registerEntityRenderer(EntityRegistry.SLUDGE_MENACE.get(), SludgeMenaceRenderer::new);
+		event.registerEntityRenderer(EntityRegistry.DRAETON.get(), DraetonRenderer::new);
+		event.<TameChiromaw>registerEntityRenderer(EntityRegistry.DRAETON_PULLER_CHIROMAW.get(), TameChiromawRenderer::new);
+		event.<Dragonfly>registerEntityRenderer(EntityRegistry.DRAETON_PULLER_DRAGONFLY.get(), DragonflyRenderer::new);
+		event.<Firefly>registerEntityRenderer(EntityRegistry.DRAETON_PULLER_FIREFLY.get(), FireflyRenderer::new);
+								event.registerEntityRenderer(EntityRegistry.SPIKE_WAVE.get(), SpikeWaveRenderer::new);
 		event.registerEntityRenderer(EntityRegistry.WATCHER_EYES.get(), WatcherEyesRenderer::new);
 		event.registerEntityRenderer(EntityRegistry.BONE_SHAMAN_PROJECTILE.get(), BoneShamanProjectileRenderer::new);
 		event.registerEntityRenderer(EntityRegistry.WALL_ROOT.get(), WallRootRenderer::new);
@@ -819,6 +841,9 @@ public class ClientRegistrationEvents {
 		event.registerLayerDefinition(BLModelLayers.VOLARKITE, VolarkiteModel::createBodyLayer);
 
 		event.registerLayerDefinition(BLModelLayers.DRAETON_CARRIAGE, DraetonModel::createCarriage);
+		event.registerLayerDefinition(BLModelLayers.DRAETON_BALLOON, DraetonModel::createBalloon);
+		event.registerLayerDefinition(BLModelLayers.DRAETON_PULLEY, DraetonModel::createPulley);
+		event.registerLayerDefinition(BLModelLayers.DRAETON_STORAGE, DraetonModel::createStorageCompartment);
 		event.registerLayerDefinition(BLModelLayers.DRAETON_ANCHOR, DraetonModel::createAnchor);
 		event.registerLayerDefinition(BLModelLayers.DRAETON_CRAFTING, DraetonModel::createCraftingUpgrade);
 		event.registerLayerDefinition(BLModelLayers.DRAETON_FURNACE, DraetonModel::createFurnaceUpgrade);
@@ -941,8 +966,7 @@ public class ClientRegistrationEvents {
 			return 0;
 		});
 
-		ItemProperties.register(ItemRegistry.LIFE_CRYSTAL_FRAGMENT.get(), TheBetweenlands.prefix("remaining"), (stack, level, entity, seed) -> {
-			int damage = stack.getDamageValue();
+		ItemProperties.register(ItemRegistry.LIFE_CRYSTAL_FRAGMENT.get(), TheBetweenlands.prefix("remaining"), (stack, level, entity, seed) -> {			int damage = stack.getDamageValue();
 			if (damage >= stack.getMaxDamage())
 				return 4;
 			if (damage > stack.getMaxDamage() * 0.75F)
@@ -952,6 +976,18 @@ public class ClientRegistrationEvents {
 			if (damage > stack.getMaxDamage() * 0.25F)
 				return 1;
 			return 0;
+		});
+
+		ItemProperties.register(ItemRegistry.GRAPPLING_HOOK.get(), TheBetweenlands.prefix("length"), (stack, level, entity, seed) -> GrapplingHookItem.MIN_GRAPPLING_HOOK_LENGTH + stack.getDamageValue());
+
+		ItemProperties.register(ItemRegistry.GRAPPLING_HOOK.get(), TheBetweenlands.prefix("extended"), (stack, level, entity, seed) -> {
+			if (entity instanceof LivingEntity living && living.getVehicle() instanceof EntityGrapplingHookNode) {
+				boolean isMainHand = stack == living.getMainHandItem();
+				boolean isOffHand = stack == living.getOffhandItem();
+				boolean hasOffHand = !living.getOffhandItem().isEmpty() && living.getOffhandItem().getItem() instanceof GrapplingHookItem;
+				return (isMainHand || isOffHand) && ((isMainHand && !hasOffHand) || isOffHand) ? 1.0F : 0.0F;
+			}
+			return 0.0F;
 		});
 
 		ItemProperties.register(ItemRegistry.ANGRY_PEBBLE.get(), TheBetweenlands.prefix("charging"), (stack, level, entity, seed) -> entity != null && entity.isUsingItem() && entity.getUseItem() == stack ? 1.0F : 0.0F);

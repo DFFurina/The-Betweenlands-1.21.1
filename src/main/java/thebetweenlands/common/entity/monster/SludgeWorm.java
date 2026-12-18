@@ -1,5 +1,6 @@
 package thebetweenlands.common.entity.monster;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.util.RandomSource;
@@ -150,7 +151,7 @@ public class SludgeWorm extends Monster implements BLEntity {
 			double a = Math.toRadians(this.yBodyRot);
 			double offSetX = -Math.sin(a) * 0D + rand.nextDouble() * 0.3D - rand.nextDouble() * 0.3D;
 			double offSetZ = Math.cos(a) * 0D + rand.nextDouble() * 0.3D - rand.nextDouble() * 0.3D;
-			TheBetweenlands.createParticle(ParticleRegistry.FALLING_FLUID.get(), level , x + offSetX, y, z + offSetZ, ParticleFactory.ParticleArgs.get().withColor(0xFF694628));
+			TheBetweenlands.createParticle(ParticleRegistry.FALLING_FLUID.get(), level , x + offSetX, y, z + offSetZ, ParticleArgs.get().withColor(0xFF694628));
 		}
 	}
 

@@ -1,5 +1,6 @@
 package thebetweenlands.common.block.terrain;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import com.google.common.collect.ImmutableMap;
 import com.google.common.collect.Maps;
 import net.minecraft.client.renderer.BiomeColors;
@@ -118,7 +119,7 @@ public class PuddleBlock extends Block {
 				for (int j = 0; (float) j < 10.0F + entity.getBbWidth() * 20.0F; ++j) {
 					float rx = (level.getRandom().nextFloat() * 2.0F - 1.0F) * entity.getBbWidth();
 					float rz = (level.getRandom().nextFloat() * 2.0F - 1.0F) * entity.getBbWidth();
-					TheBetweenlands.createParticle(ParticleRegistry.RAIN.get(), level, entity.getX() + rx, pos.getY() + 0.1f, entity.getZ() + rz, ParticleFactory.ParticleArgs.get().withMotion(entity.getDeltaMovement().x() + (level.getRandom().nextFloat() - 0.5f) * strength * 20, entity.getDeltaMovement().y(), entity.getDeltaMovement().z() + (level.getRandom().nextFloat() - 0.5f) * strength * 20).withColor(1.0F, BiomeColors.getAverageWaterColor(level, pos)));
+					TheBetweenlands.createParticle(ParticleRegistry.RAIN.get(), level, entity.getX() + rx, pos.getY() + 0.1f, entity.getZ() + rz, ParticleArgs.get().withMotion(entity.getDeltaMovement().x() + (level.getRandom().nextFloat() - 0.5f) * strength * 20, entity.getDeltaMovement().y(), entity.getDeltaMovement().z() + (level.getRandom().nextFloat() - 0.5f) * strength * 20).withColor(1.0F, BiomeColors.getAverageWaterColor(level, pos)));
 				}
 			}
 		}

@@ -1,5 +1,6 @@
 package thebetweenlands.common.entity;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -83,7 +84,7 @@ public class BLLightningBolt extends LightningBolt implements IEntityWithComplex
 		options.setLengthDecay(0.1f);
 		options.setSizeDecay(0.3f);
 
-		TheBetweenlands.createParticle(options.build(), this.level(), start.x, start.y, start.z, ParticleFactory.ParticleArgs.get().withColor(0.5f, 0.4f, 1.0f, 0.9f).withData(end, 20));
+		TheBetweenlands.createParticle(options.build(), this.level(), start.x, start.y, start.z, ParticleArgs.get().withColor(0.5f, 0.4f, 1.0f, 0.9f).withData(end, 20));
 	}
 
 	@Override
@@ -200,7 +201,7 @@ public class BLLightningBolt extends LightningBolt implements IEntityWithComplex
 					options.setSplits(2);
 				}
 
-				TheBetweenlands.createParticle(options.build(), this.level(), this.getX(), this.getY(), this.getZ(), ParticleFactory.ParticleArgs.get()
+				TheBetweenlands.createParticle(options.build(), this.level(), this.getX(), this.getY(), this.getZ(), ParticleArgs.get()
 						.withColor(0.5f, 0.4f, 1.0f, 0.9f)
 						.withData(new Vec3(this.getX() + ox, this.getY() + oy, this.getZ() + oz)));
 

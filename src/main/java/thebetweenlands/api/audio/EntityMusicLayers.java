@@ -1,4 +1,4 @@
-package thebetweenlands.client.audio;
+package thebetweenlands.api.audio;
 
 public final class EntityMusicLayers {
 	private EntityMusicLayers() { }

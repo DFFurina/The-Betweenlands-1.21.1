@@ -20,6 +20,8 @@ import net.minecraft.world.entity.EntitySelector;
 import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.Mob;
+import java.util.EnumSet;
+import net.minecraft.core.Direction;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.AttributeSupplier;
@@ -56,7 +58,7 @@ public class BoulderSprite extends Monster implements BLEntity, IEntityWithCompl
 	private static final ResourceLocation ROLLING_ATTACK_MODIFIER_ID = ResourceLocation.fromNamespaceAndPath("thebetweenlands", "rolling_attack");
 	private static final EntityDataAccessor<Float> ROLL_SPEED = SynchedEntityData.defineId(BoulderSprite.class, EntityDataSerializers.FLOAT);
 
-	private boolean isAiHiding = false;
+	protected boolean isAiHiding = false;
 
 	private float prevRollAnimationInAirWeight = 0.0F;
 	private float prevRollAnimation = 0.0F;
@@ -103,6 +105,8 @@ public class BoulderSprite extends Monster implements BLEntity, IEntityWithCompl
 	@Override
 	protected void registerGoals() {
 		this.goalSelector.addGoal(0, new FloatGoal(this));
+		this.goalSelector.addGoal(2, new RollFromHideoutGoal(this));
+		this.goalSelector.addGoal(3, new FindHideoutGoal(this));
 		this.goalSelector.addGoal(4, new BoulderSpriteRollGoal(this));
 		this.goalSelector.addGoal(5, new MeleeAttackGoal(this, 1.0D, true));
 		this.goalSelector.addGoal(6, new RandomStrollGoal(this, 0.9D));
@@ -305,6 +309,7 @@ public class BoulderSprite extends Monster implements BLEntity, IEntityWithCompl
 
 	@Override
 	public void tick() {
+		this.updateHiding();
 		super.tick();
 
 		if (!this.level().isClientSide()) {
@@ -529,4 +534,149 @@ public class BoulderSprite extends Monster implements BLEntity, IEntityWithCompl
 			return false;
 		}
 	}
+
+	// 巢穴：找个实心方块钻进去，躲着等猎物
+	@javax.annotation.Nullable
+	protected BlockPos hideout = null;
+
+	@javax.annotation.Nullable
+	protected Direction hideoutEntrance = null;
+
+	public void setHideout(@javax.annotation.Nullable BlockPos pos) {
+		this.hideout = pos;
+	}
+
+	@javax.annotation.Nullable
+	public BlockPos getHideout() {
+		return this.hideout;
+	}
+
+	public void setHideoutEntrance(@javax.annotation.Nullable Direction entrance) {
+		this.hideoutEntrance = entrance;
+	}
+
+	@javax.annotation.Nullable
+	public Direction getHideoutEntrance() {
+		return this.hideoutEntrance;
+	}
+
+	protected boolean isValidHideoutBlock(BlockPos pos) {
+		BlockState state = this.level().getBlockState(pos);
+		return !state.isAir() && state.isSolid();
+	}
+
+	private void updateHiding() {
+		this.noPhysics = this.isAiHiding;
+		this.setInvisible(this.isAiHiding);
+	}
+
+	protected static class FindHideoutGoal extends Goal {
+		private final BoulderSprite sprite;
+		private int cooldown;
+
+		public FindHideoutGoal(BoulderSprite sprite) {
+			this.sprite = sprite;
+			this.setFlags(EnumSet.of(Goal.Flag.MOVE, Goal.Flag.LOOK));
+		}
+
+		@Override
+		public boolean canUse() {
+			if (this.sprite.isAiHiding) {
+				return false;
+			}
+
+			if (--this.cooldown > 0) {
+				return false;
+			}
+
+			this.cooldown = 40;
+
+			return this.sprite.getRandom().nextInt(10) == 0 && this.findHideout();
+		}
+
+		private boolean findHideout() {
+			BlockPos origin = this.sprite.blockPosition();
+
+			for (int i = 0; i < 32; i++) {
+				BlockPos pos = origin.offset(this.sprite.getRandom().nextInt(16) - 8, this.sprite.getRandom().nextInt(3) - 1, this.sprite.getRandom().nextInt(16) - 8);
+
+				if (!this.sprite.isValidHideoutBlock(pos)) {
+					continue;
+				}
+
+				for (Direction dir : Direction.Plane.HORIZONTAL) {
+					if (this.sprite.level().isEmptyBlock(pos.relative(dir))) {
+						this.sprite.setHideout(pos);
+						this.sprite.setHideoutEntrance(dir.getOpposite());
+						return true;
+					}
+				}
+			}
+
+			return false;
+		}
+
+		@Override
+		public void tick() {
+			BlockPos target = this.sprite.getHideout();
+
+			if (target == null) {
+				return;
+			}
+
+			if (this.sprite.position().distanceToSqr(Vec3.atCenterOf(target)) <= 0.5D) {
+				this.sprite.isAiHiding = true;
+				return;
+			}
+
+			this.sprite.getNavigation().moveTo(target.getX() + 0.5D, target.getY(), target.getZ() + 0.5D, 1.0D);
+		}
+
+		@Override
+		public boolean canContinueToUse() {
+			return !this.sprite.isAiHiding && this.sprite.getHideout() != null;
+		}
+
+		@Override
+		public void stop() {
+			if (!this.sprite.isAiHiding) {
+				this.sprite.setHideout(null);
+			}
+		}
+	}
+
+	protected static class RollFromHideoutGoal extends Goal {
+		private final BoulderSprite sprite;
+
+		public RollFromHideoutGoal(BoulderSprite sprite) {
+			this.sprite = sprite;
+			this.setFlags(EnumSet.of(Goal.Flag.MOVE, Goal.Flag.JUMP));
+		}
+
+		@Override
+		public boolean canUse() {
+			return this.sprite.isAiHiding && this.sprite.getTarget() != null && this.sprite.getRandom().nextInt(10) == 0;
+		}
+
+		@Override
+		public void start() {
+			LivingEntity target = this.sprite.getTarget();
+
+			if (target == null) {
+				return;
+			}
+
+			Vec3 dir = new Vec3(target.getX() - this.sprite.getX(), 0, target.getZ() - this.sprite.getZ()).normalize();
+
+			this.sprite.isAiHiding = false;
+			this.sprite.setHideout(null);
+			this.sprite.startRolling(80, 10, 10, dir, 1.0D);
+		}
+
+		@Override
+		public boolean canContinueToUse() {
+			return false;
+		}
+	}
+
 }

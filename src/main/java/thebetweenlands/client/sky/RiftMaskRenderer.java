@@ -1,5 +1,6 @@
 package thebetweenlands.client.sky;
 
+import thebetweenlands.common.world.event.RiftVariant;
 import com.mojang.blaze3d.systems.RenderSystem;
 import com.mojang.blaze3d.vertex.*;
 import com.mojang.math.Axis;

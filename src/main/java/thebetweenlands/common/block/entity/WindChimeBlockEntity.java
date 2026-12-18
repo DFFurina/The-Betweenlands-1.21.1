@@ -1,5 +1,6 @@
 package thebetweenlands.common.block.entity;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.nbt.CompoundTag;
@@ -200,7 +201,7 @@ public class WindChimeBlockEntity extends SyncedBlockEntity {
 //					rz *= 0.6f + size * 0.1f;
 //
 //					ParticleVisionOrb particle = (ParticleVisionOrb) BLParticles.WIND_CHIME_VISION
-//						.create(len, cx + rx, cy + ry, cz + rz, ParticleFactory.ParticleArgs.get()
+//						.create(len, cx + rx, cy + ry, cz + rz, ParticleArgs.get()
 //							.withData(cx, cy, cz, 150)
 //							.withMotion(0, 0, 0)
 //							.withColor(1.0f, 1.0f, 1.0f, 0.85f)

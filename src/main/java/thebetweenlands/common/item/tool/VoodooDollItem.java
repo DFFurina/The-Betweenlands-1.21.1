@@ -1,5 +1,6 @@
 package thebetweenlands.common.item.tool;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
@@ -52,7 +53,7 @@ public class VoodooDollItem extends Item {
 				} else if (!living.isInvulnerableTo(source)) {
 					attacked = true;
 					for (int i = 0; i < 20; i++) {
-//						BLParticles.SWAMP_SMOKE.spawn(level, living.getX(), living.getY() + living.getBbHeight() / 2.0D, living.getZ(), ParticleFactory.ParticleArgs.get().withMotion((level.getRandom().nextFloat() - 0.5F) * 0.5F, (level.getRandom().nextFloat() - 0.5F) * 0.5F, (level.getRandom().nextFloat() - 0.5F) * 0.5F).withColor(1, 1, 1, 1));
+//						BLParticles.SWAMP_SMOKE.spawn(level, living.getX(), living.getY() + living.getBbHeight() / 2.0D, living.getZ(), ParticleArgs.get().withMotion((level.getRandom().nextFloat() - 0.5F) * 0.5F, (level.getRandom().nextFloat() - 0.5F) * 0.5F, (level.getRandom().nextFloat() - 0.5F) * 0.5F).withColor(1, 1, 1, 1));
 					}
 				}
 			}

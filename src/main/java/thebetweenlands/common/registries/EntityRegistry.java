@@ -21,12 +21,18 @@ import thebetweenlands.common.entity.fishing.BubblerCrab;
 import thebetweenlands.common.entity.fishing.FishBait;
 import thebetweenlands.common.entity.fishing.SiltCrab;
 import thebetweenlands.common.entity.fishing.anadia.Anadia;
+import thebetweenlands.common.entity.draeton.Draeton;
+import thebetweenlands.common.entity.draeton.PullerChiromaw;
+import thebetweenlands.common.entity.draeton.PullerDragonfly;
+import thebetweenlands.common.entity.draeton.PullerFirefly;
+
 import thebetweenlands.common.entity.monster.*;
 import thebetweenlands.common.entity.monster.chiromaw.*;
 import thebetweenlands.common.entity.monster.infestation.Infestation;
 import thebetweenlands.common.entity.monster.spirit_tree.LargeSpiritTreeFace;
 import thebetweenlands.common.entity.monster.spirit_tree.SmallSpiritTreeFace;
 import thebetweenlands.common.entity.monster.spirit_tree.SmallTamedSpiritTreeFace;
+import thebetweenlands.common.entity.monster.wall.SludgeMenace;
 import thebetweenlands.common.entity.monster.wall.WallLamprey;
 import thebetweenlands.common.entity.monster.wall.WallRoot;
 import thebetweenlands.common.entity.projectile.*;
@@ -98,7 +104,7 @@ public class EntityRegistry {
 	public static final DeferredHolder<EntityType<?>, EntityType<Shambler>> SHAMBLER = registerWithEgg("shambler", EntityType.Builder.of(Shambler::new, MobCategory.MONSTER).sized(0.95F, 1.25F), 0x14331C, 0xCD5472, Shambler::registerAttributes);
 	public static final DeferredHolder<EntityType<?>, EntityType<SiltCrab>> SILT_CRAB = registerWithEgg("silt_crab", EntityType.Builder.of(SiltCrab::new, MobCategory.WATER_CREATURE).sized(0.8F, 0.6F), 0x468282, 0xBC4114, SiltCrab::registerAttributes);
 	public static final DeferredHolder<EntityType<?>, EntityType<Sludge>> SLUDGE = registerWithEgg("sludge", EntityType.Builder.of(Sludge::new, MobCategory.MONSTER).sized(1.1F, 1.2F).fireImmune(), 0x726459, 0x726459, Sludge::registerAttributes);
-	//sludge menace
+	public static final DeferredHolder<EntityType<?>, EntityType<SludgeMenace>> SLUDGE_MENACE = registerWithEgg("sludge_menace", EntityType.Builder.of(SludgeMenace::new, MobCategory.MONSTER).sized(0.9F, 0.9F).fireImmune().noSummon(), 0x726459, 0x30291F, SludgeMenace::registerAttributes);
 	public static final DeferredHolder<EntityType<?>, EntityType<SludgeWorm>> SLUDGE_WORM = registerWithEgg("sludge_worm", EntityType.Builder.of(SludgeWorm::new, MobCategory.MONSTER).sized(0.4375F, 0.3125F).fireImmune(), 0x6D3D39, 0x301411, SludgeWorm::registerAttributes);
 	public static final DeferredHolder<EntityType<?>, EntityType<SmolSludge>> SMOL_SLUDGE = registerWithEgg("smol_sludge", EntityType.Builder.of(SmolSludge::new, MobCategory.MONSTER).sized(0.7F, 0.7F).fireImmune(), 0x726459, 0x726459, SmolSludge::registerAttributes);
 	public static final DeferredHolder<EntityType<?>, EntityType<SmallSpiritTreeFace>> SMALL_SPIRIT_TREE_FACE = registerWithAttributes("small_spirit_tree_face", EntityType.Builder.of(SmallSpiritTreeFace::new, MobCategory.MONSTER).sized(0.9F, 0.9F), SmallSpiritTreeFace::createAttributes);
@@ -129,7 +135,10 @@ public class EntityRegistry {
 	public static final DeferredHolder<EntityType<?>, EntityType<ChiromawShockBarb>> CHIROMAW_SHOCK_BARB = register("chiromaw_shock_barb", EntityType.Builder.<ChiromawShockBarb>of(ChiromawShockBarb::new, MobCategory.MISC).sized(0.5F, 0.5F).eyeHeight(0.13F).clientTrackingRange(4).updateInterval(20));
 	public static final DeferredHolder<EntityType<?>, EntityType<ChiromawDroppings>> CHIROMAW_DROPPINGS = register("chiromaw_droppings", EntityType.Builder.<ChiromawDroppings>of(ChiromawDroppings::new, MobCategory.MISC).sized(0.5F, 0.5F).noSave().noSummon().fireImmune());
 	public static final DeferredHolder<EntityType<?>, EntityType<DecayPitTarget>> DECAY_PIT_TARGET = register("decay_pit_target", EntityType.Builder.of(DecayPitTarget::new, MobCategory.MISC).sized(5.0F, 5.0F).noSummon().fireImmune().clientTrackingRange(10).updateInterval(Integer.MAX_VALUE));
-	//draeton
+	public static final DeferredHolder<EntityType<?>, EntityType<Draeton>> DRAETON = register("draeton", EntityType.Builder.<Draeton>of(Draeton::new, MobCategory.MISC).sized(1.5F, 1.5F).clientTrackingRange(16));
+	public static final DeferredHolder<EntityType<?>, EntityType<PullerChiromaw>> DRAETON_PULLER_CHIROMAW = registerWithAttributes("draeton_puller_chiromaw", EntityType.Builder.<PullerChiromaw>of(PullerChiromaw::new, MobCategory.CREATURE).sized(0.7F, 0.9F).noSummon(), TameChiromaw::registerAttributes);
+	public static final DeferredHolder<EntityType<?>, EntityType<PullerDragonfly>> DRAETON_PULLER_DRAGONFLY = registerWithAttributes("draeton_puller_dragonfly", EntityType.Builder.<PullerDragonfly>of(PullerDragonfly::new, MobCategory.AMBIENT).sized(0.9F, 0.5F).noSummon(), Dragonfly::registerAttributes);
+	public static final DeferredHolder<EntityType<?>, EntityType<PullerFirefly>> DRAETON_PULLER_FIREFLY = registerWithAttributes("draeton_puller_firefly", EntityType.Builder.<PullerFirefly>of(PullerFirefly::new, MobCategory.AMBIENT).sized(0.6F, 0.6F).noSummon(), Firefly::registerAttributes);
 	//draeton chiromaw
 	//draeton dragonfly
 	//draeton firefly
@@ -144,7 +153,7 @@ public class EntityRegistry {
 	public static final DeferredHolder<EntityType<?>, EntityType<FlameJet>> FLAME_JET = register("flame_jet", EntityType.Builder.<FlameJet>of(FlameJet::new, MobCategory.MISC).sized(1.0F, 2.6F).fireImmune().noSummon().noSave());
 	public static final DeferredHolder<EntityType<?>, EntityType<GalleryFrame>> GALLERY_FRAME = register("gallery_frame", EntityType.Builder.<GalleryFrame>of(GalleryFrame::new, MobCategory.MISC).sized(0.5F, 0.5F).noSummon().clientTrackingRange(10).updateInterval(Integer.MAX_VALUE));
 	public static final DeferredHolder<EntityType<?>, EntityType<GlowingGoop>> GLOWING_GOOP_ENTITY = register("glowing_goop_entity", EntityType.Builder.<GlowingGoop>of(GlowingGoop::new, MobCategory.MISC).sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(10));
-	//grappling hoke node
+	public static final DeferredHolder<EntityType<?>, EntityType<EntityGrapplingHookNode>> GRAPPLING_HOOK_NODE = register("grappling_hook_node", EntityType.Builder.<EntityGrapplingHookNode>of(EntityGrapplingHookNode::new, MobCategory.MISC).sized(0.2F, 0.2F).clientTrackingRange(16).updateInterval(1).setShouldReceiveVelocityUpdates(true).noSummon());
 	public static final DeferredHolder<EntityType<?>, EntityType<GreeblingCorpse>> GREEBLING_CORPSE = register("greebling_corpse", EntityType.Builder.of(GreeblingCorpse::new, MobCategory.MISC).sized(0.6F, 0.2F).noSummon().clientTrackingRange(10).updateInterval(Integer.MAX_VALUE));
 	public static final DeferredHolder<EntityType<?>, EntityType<CCGroundSpawner>> CC_GROUND_SPAWNER = registerWithAttributes("cc_ground_spawner", EntityType.Builder.of(CCGroundSpawner::new, MobCategory.MISC).sized(3F, 0.5F).eyeHeight(1F), BasicProximitySpawnerExtended::registerAttributes);
 	public static final DeferredHolder<EntityType<?>, EntityType<WormGroundSpawner>> WORM_GROUND_SPAWNER = registerWithAttributes("worm_ground_spawner", EntityType.Builder.of(WormGroundSpawner::new, MobCategory.MISC).sized(3F, 0.5F).eyeHeight(1F), BasicProximitySpawnerExtended::registerAttributes);
@@ -163,10 +172,10 @@ public class EntityRegistry {
 	public static final DeferredHolder<EntityType<?>, EntityType<PrimordialMalevolenceTeleporter>> PRIMORDIAL_MALEVOLENCE_TELEPORTER = register("primordial_malevolence_teleporter", EntityType.Builder.of(PrimordialMalevolenceTeleporter::new, MobCategory.MISC).sized(1.0F, 1.0F));
 	public static final DeferredHolder<EntityType<?>, EntityType<PrimordialMalevolenceTurret>> PRIMORDIAL_MALEVOLENCE_TURRET = registerWithAttributes("primordial_malevolence_turret", EntityType.Builder.<PrimordialMalevolenceTurret>of(PrimordialMalevolenceTurret::new, MobCategory.MISC).sized(0.4F, 0.4F), Mob::createMobAttributes);
 	public static final DeferredHolder<EntityType<?>, EntityType<PyradFlame>> PYRAD_FLAME = register("pyrad_flame", EntityType.Builder.<PyradFlame>of(PyradFlame::new, MobCategory.MISC).sized(0.3125F, 0.3125F));
-	//resurrection
+	public static final DeferredHolder<EntityType<?>, EntityType<EntityResurrection>> RESURRECTION = register("resurrection", EntityType.Builder.<EntityResurrection>of(EntityResurrection::new, MobCategory.MISC).sized(0.1F, 0.1F).clientTrackingRange(8).updateInterval(20).noSummon());
 	public static final DeferredHolder<EntityType<?>, EntityType<RobustFishingSpear>> ROBUST_FISHING_SPEAR = register("robust_fishing_spear", EntityType.Builder.of(RobustFishingSpear::new, MobCategory.MISC).sized(0.25F, 0.25F));
 	public static final DeferredHolder<EntityType<?>, EntityType<RootGrabber>> ROOT_GRABBER = register("root_grabber", EntityType.Builder.<RootGrabber>of(RootGrabber::new, MobCategory.MISC).sized(2.0F, 2.0F));
-	//rope node
+	public static final DeferredHolder<EntityType<?>, EntityType<EntityRopeNode>> ROPE_NODE = register("rope_node", EntityType.Builder.<EntityRopeNode>of(EntityRopeNode::new, MobCategory.MISC).sized(0.1F, 0.1F).clientTrackingRange(16).updateInterval(1).noSummon());
 	public static final DeferredHolder<EntityType<?>, EntityType<SapSpit>> SAP_SPIT = register("sap_spit", EntityType.Builder.<SapSpit>of(SapSpit::new, MobCategory.MISC).sized(0.25F, 0.25F).clientTrackingRange(4).updateInterval(20));
 	public static final DeferredHolder<EntityType<?>, EntityType<Seat>> SEAT = register("seat", EntityType.Builder.<Seat>of(Seat::new, MobCategory.MISC).sized(0.0F, 0.0F).fireImmune().noSummon());
 	public static final DeferredHolder<EntityType<?>, EntityType<ShockArrow>> SHOCK_ARROW = register("shock_arrow", EntityType.Builder.<ShockArrow>of(ShockArrow::new, MobCategory.MISC).sized(0.5F, 0.5F).eyeHeight(0.13F).clientTrackingRange(4).updateInterval(20));

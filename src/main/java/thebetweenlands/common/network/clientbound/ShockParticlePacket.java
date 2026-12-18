@@ -1,5 +1,6 @@
 package thebetweenlands.common.network.clientbound;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import net.minecraft.client.Minecraft;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -10,7 +11,7 @@ import net.minecraft.world.entity.Entity;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
-import thebetweenlands.client.particle.ParticleFactory.ParticleArgs;
+import thebetweenlands.api.particle.ParticleArgs;
 import thebetweenlands.client.particle.options.LightningArcParticleOptions;
 import thebetweenlands.common.TheBetweenlands;
 import thebetweenlands.common.registries.ParticleRegistry;

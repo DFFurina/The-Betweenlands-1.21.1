@@ -1,5 +1,6 @@
 package thebetweenlands.common.entity.monster;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -149,7 +150,7 @@ public class EmberlingShaman extends Monster implements BLEntity {
 
 		if (this.level().isClientSide()) {
 			if (this.getRandom().nextInt(4) == 0) {
-				ParticleFactory.ParticleArgs<?> args = ParticleFactory.ParticleArgs.get().withDataBuilder().setData(2, this).buildData();
+				ParticleArgs<?> args = ParticleArgs.get().withDataBuilder().setData(2, this).buildData();
 				args.withColor(1F, 1F, 1F, 1F);
 				args.withScale(0.75F + this.getRandom().nextFloat() * 0.75F);
 				TheBetweenlands.createParticle(new EntitySwirlParticleOptions(ParticleRegistry.EMBER_SWIRL.get(), new Vec3(0, -0.6D, 0), Vec3.ZERO, Vec3.ZERO, Vec3.ZERO, 4.0F, false), this.level(), this.getX(), this.getY(), this.getZ(), args);

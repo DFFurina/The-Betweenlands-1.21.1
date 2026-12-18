@@ -1,5 +1,6 @@
 package thebetweenlands.common.entity.monster.chiromaw;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -278,7 +279,7 @@ public class ChiromawHatchling extends PathfinderMob implements OwnableEntity, P
 		}
 
 		if (id == EVENT_FLOAT_UP_PARTICLES) {
-			ParticleFactory.ParticleArgs<?> args = ParticleFactory.ParticleArgs.get().withDataBuilder().setData(2, this).buildData()
+			ParticleArgs<?> args = ParticleArgs.get().withDataBuilder().setData(2, this).buildData()
 				.withColor(this.getElectricBoogaloo() ? thunderColor : normalColor)
 				.withScale(0.5F + this.getRandom().nextFloat() * 0.5f);
 			TheBetweenlands.createParticle(EntitySwirlParticleOptions.defaultSwirl(ParticleRegistry.CHIROMAW_TRANSFORM.get()),
@@ -295,7 +296,7 @@ public class ChiromawHatchling extends PathfinderMob implements OwnableEntity, P
 				float dy = this.getRandom().nextFloat() - 0.1F;
 				float dz = this.getRandom().nextFloat() - 0.5f;
 				float mag = 0.08F + this.getRandom().nextFloat() * 0.07F;
-				TheBetweenlands.createParticle(ParticleRegistry.SCRAP.get(), this.level(), x, y, z, ParticleFactory.ParticleArgs.get().withColor(this.getElectricBoogaloo() ? thunderColor : normalColor).withMotion(dx * mag, dy * mag, dz * mag));
+				TheBetweenlands.createParticle(ParticleRegistry.SCRAP.get(), this.level(), x, y, z, ParticleArgs.get().withColor(this.getElectricBoogaloo() ? thunderColor : normalColor).withMotion(dx * mag, dy * mag, dz * mag));
 			}
 		}
 	}
@@ -314,7 +315,7 @@ public class ChiromawHatchling extends PathfinderMob implements OwnableEntity, P
 			float oz = (this.getRandom().nextFloat() - 0.5f) * 2;
 
 			TheBetweenlands.createParticle(new LightningArcParticleOptions.Builder().setLighting(false).build(), this.level(), this.getX(), this.getY() + 0.5F + this.getTransformCount() * 0.02F, this.getZ(),
-				ParticleFactory.ParticleArgs.get()
+				ParticleArgs.get()
 					.withMotion(this.getDeltaMovement())
 					.withColor(0.3f, 0.5f, 1.0f, 0.9f)
 					.withData(new Vec3(this.getX() + ox, this.getY() + oy, this.getZ() + oz)));

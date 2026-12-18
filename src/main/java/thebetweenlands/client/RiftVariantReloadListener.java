@@ -8,7 +8,7 @@ import net.minecraft.resources.ResourceLocation;
 import net.minecraft.server.packs.resources.Resource;
 import net.minecraft.server.packs.resources.ResourceManager;
 import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
-import thebetweenlands.client.sky.RiftVariant;
+import thebetweenlands.common.world.event.RiftVariant;
 import thebetweenlands.common.TheBetweenlands;
 
 import java.io.InputStreamReader;

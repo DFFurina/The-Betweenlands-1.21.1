@@ -1,5 +1,6 @@
 package thebetweenlands.common.entity.projectile;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.EntityType;
@@ -58,7 +59,7 @@ public class PyradFlame extends SmallFireball {
 		if (rand.nextInt(4) == 0) {
 			level.addParticle(ParticleTypes.SMALL_FLAME, x, y, z, velX, velY, velZ);
 		}
-		TheBetweenlands.createParticle(ParticleRegistry.LEAF.get(), level, x, y + this.getBbHeight() / 2.0F, z, ParticleFactory.ParticleArgs.get().withMotion(velX, velY, velZ).withColor(1F, 0.25F, 0.0F, 1.0F).withData(40));
+		TheBetweenlands.createParticle(ParticleRegistry.LEAF.get(), level, x, y + this.getBbHeight() / 2.0F, z, ParticleArgs.get().withMotion(velX, velY, velZ).withColor(1F, 0.25F, 0.0F, 1.0F).withData(40));
 	}
 
 	@Override

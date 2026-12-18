@@ -1,5 +1,6 @@
 package thebetweenlands.client.particle;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import net.minecraft.client.particle.Particle;
 import net.minecraft.client.particle.ParticleProvider;
 import net.minecraft.core.particles.ParticleOptions;

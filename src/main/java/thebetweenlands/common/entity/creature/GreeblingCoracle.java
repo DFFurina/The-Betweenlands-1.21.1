@@ -1,5 +1,6 @@
 package thebetweenlands.common.entity.creature;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import net.minecraft.client.renderer.BiomeColors;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.NonNullList;
@@ -247,9 +248,9 @@ public class GreeblingCoracle extends PathfinderMob implements BLEntity {
 				float b = (waterColor & 255) / 255.0f;
 
 				if(this.getSinkingTicks() <= 240) {
-					TheBetweenlands.createParticle(ParticleRegistry.RAIN.get(), this.level(), x, y, z, ParticleFactory.ParticleArgs.get().withMotion(dx * mag, dy * mag, dz * mag).withColor(r, g, b + 0.075f, 1.0f));
+					TheBetweenlands.createParticle(ParticleRegistry.RAIN.get(), this.level(), x, y, z, ParticleArgs.get().withMotion(dx * mag, dy * mag, dz * mag).withColor(r, g, b + 0.075f, 1.0f));
 				} else if(this.getSinkingTicks() > 240 && this.getSinkingTicks() <= 400 && this.getSinkingTicks()%5 == 0) {
-					TheBetweenlands.createParticle(ParticleRegistry.WATER_BUBBLE.get(), this.level(), x, y, z, ParticleFactory.ParticleArgs.get().withMotion(dx * mag, dy * mag, dz * mag).withColor(r + 0.05f, g + 0.15f, b + 0.05f, 1.0f));
+					TheBetweenlands.createParticle(ParticleRegistry.WATER_BUBBLE.get(), this.level(), x, y, z, ParticleArgs.get().withMotion(dx * mag, dy * mag, dz * mag).withColor(r + 0.05f, g + 0.15f, b + 0.05f, 1.0f));
 				}
 			}
 		}

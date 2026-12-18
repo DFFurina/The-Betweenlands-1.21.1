@@ -1,5 +1,6 @@
 package thebetweenlands.common.block.plant;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import java.util.Map;
 
 import com.google.common.collect.ImmutableMap;

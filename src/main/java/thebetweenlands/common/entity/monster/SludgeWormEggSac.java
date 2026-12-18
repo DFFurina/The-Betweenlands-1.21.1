@@ -1,5 +1,6 @@
 package thebetweenlands.common.entity.monster;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.sounds.SoundEvent;
 import net.minecraft.world.entity.EntityType;
@@ -34,7 +35,7 @@ public class SludgeWormEggSac extends BasicProximitySpawner {
 					this.getX() + (this.getRandom().nextDouble() - 0.5D),
 					this.getY() + (this.getRandom().nextDouble() * 0.25D),
 					this.getZ() + (this.getRandom().nextDouble() - 0.5D),
-					ParticleFactory.ParticleArgs.get().withColor(0xFFE9DBBA));
+					ParticleArgs.get().withColor(0xFFE9DBBA));
 			}
 		}
 	}

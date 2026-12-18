@@ -1,5 +1,6 @@
 package thebetweenlands.common.block.container;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.component.DataComponents;
@@ -168,12 +169,12 @@ public class SteepingPotBlock extends HorizontalBaseEntityBlock implements Swamp
 				float yy = y + 0.35F + size * 0.25F;
 				float zz = z + 0.5F;
 				int color = pot.tank.getFluid().getOrDefault(DataComponents.DYED_COLOR, new DyedItemColor(0, false)).rgb();
-				TheBetweenlands.createParticle(ParticleRegistry.INFUSER_BUBBLE.get(), level, xx + 0.3F - random.nextFloat() * 0.6F, yy, zz + 0.3F - random.nextFloat() * 0.6F, ParticleFactory.ParticleArgs.get().withScale(0.3F).withColor(color));
+				TheBetweenlands.createParticle(ParticleRegistry.INFUSER_BUBBLE.get(), level, xx + 0.3F - random.nextFloat() * 0.6F, yy, zz + 0.3F - random.nextFloat() * 0.6F, ParticleArgs.get().withScale(0.3F).withColor(color));
 
 				if (pot.getHeatProgress() >= 100) {
 					for (int i = 0; i < 2 + random.nextInt(3); i++) {
 						TheBetweenlands.createParticle(ParticleRegistry.SMOOTH_SMOKE.get(), level, pos.getX() + 0.5F, pos.getY() + 0.75F, pos.getZ() + 0.5F,
-							ParticleFactory.ParticleArgs.get()
+							ParticleArgs.get()
 								.withMotion((random.nextFloat() * 0.25F - 0.125F) * 0.09F, random.nextFloat() * 0.02F + 0.01F, (random.nextFloat() * 0.25F - 0.125F) * 0.09F)
 								.withScale(1.0F + random.nextFloat() * 2.0F)
 								.withColor(color)

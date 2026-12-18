@@ -1,5 +1,6 @@
 package thebetweenlands.common.entity.monster;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import java.util.List;
 
 import javax.annotation.Nullable;
@@ -192,7 +193,7 @@ public class RockSnotTendril extends Entity {
 		double x = getX()+ (double) random.nextFloat() * 0.25F;
 		double y = getY();
 		double z = getZ()+ (double) random.nextFloat() * 0.25F;
-		TheBetweenlands.createParticle(ParticleRegistry.RAIN.get(), level(), x,y, z, ParticleFactory.ParticleArgs.get().withColor(FastColor.ARGB32.colorFromFloat(1F, 0.4118F, 0.2745F, 0.1568F)));
+		TheBetweenlands.createParticle(ParticleRegistry.RAIN.get(), level(), x,y, z, ParticleArgs.get().withColor(FastColor.ARGB32.colorFromFloat(1F, 0.4118F, 0.2745F, 0.1568F)));
 	}
 
 }

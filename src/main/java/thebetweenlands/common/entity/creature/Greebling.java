@@ -15,8 +15,7 @@ import net.minecraft.world.level.ServerLevelAccessor;
 import org.jetbrains.annotations.Nullable;
 import thebetweenlands.api.audio.EntitySoundInstance;
 import thebetweenlands.api.entity.MusicPlayer;
-import thebetweenlands.client.audio.EntityMusicLayers;
-import thebetweenlands.client.audio.GreeblingMusicInstance;
+import thebetweenlands.api.audio.EntityMusicLayers;
 import thebetweenlands.common.entity.BLEntity;
 import thebetweenlands.common.registries.ParticleRegistry;
 import thebetweenlands.common.registries.SoundRegistry;
@@ -181,10 +180,7 @@ public class Greebling extends Mob implements BLEntity, MusicPlayer {
 		return null;
 	}
 
-	@Override
-	public EntitySoundInstance getMusicSound(Player listener) {
-		return new GreeblingMusicInstance(this.getGreeblingType(), this, 0.75F);
-	}
+
 
 	@Override
 	public double getMusicRange(Player listener) {

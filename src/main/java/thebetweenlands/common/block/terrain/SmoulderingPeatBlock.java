@@ -1,5 +1,6 @@
 package thebetweenlands.common.block.terrain;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.sounds.SoundEvents;
 import net.minecraft.sounds.SoundSource;
@@ -44,7 +45,7 @@ public class SmoulderingPeatBlock extends PeatBlock {
 		if (level.isEmptyBlock(pos.above())) {
 			for (int i = 0; i < 3 + random.nextInt(5); i++) {
 				TheBetweenlands.createParticle(ParticleRegistry.SMOOTH_SMOKE.get(), level, pos.getX() + 0.5F, pos.getY() + 1.0F, pos.getZ() + 0.5F,
-					ParticleFactory.ParticleArgs.get()
+					ParticleArgs.get()
 						.withMotion((random.nextFloat() - 0.5F) * 0.08F, random.nextFloat() * 0.01F + 0.01F, (random.nextFloat() - 0.5F) * 0.08F)
 						.withScale(random.nextFloat() * 8.0F)
 						.withColor(1.0F, 1.0F, 1.0F, 0.05F)
@@ -55,7 +56,7 @@ public class SmoulderingPeatBlock extends PeatBlock {
 		if (level.getBlockState(pos.above()).getBlock() instanceof ChipPathBlock) {
 			for(int i = 0; i < 3 + random.nextInt(5); i++) {
 				TheBetweenlands.createParticle(ParticleRegistry.SMOOTH_SMOKE.get(), level, pos.getX() + 0.5F, pos.getY() + 1.0F, pos.getZ() + 0.5F,
-					ParticleFactory.ParticleArgs.get()
+					ParticleArgs.get()
 						.withMotion((random.nextFloat() - 0.5F) * 0.04F, random.nextFloat() * 0.1F + 0.05F, (random.nextFloat() - 0.5F) * 0.04F)
 						.withScale(2.0F + random.nextFloat() * 2.0F)
 						.withColor(0.0F, 0.0F, 0.0F, 0.5F)
@@ -70,14 +71,14 @@ public class SmoulderingPeatBlock extends PeatBlock {
 			if (tile != null && tile.isSmoking()) {
 				for(int i = 0; i < 3 + random.nextInt(5); i++) {
 					TheBetweenlands.createParticle(ParticleRegistry.SMOOTH_SMOKE.get(), level, pos.getX() + 0.5F, pos.getY() + 1.0F, pos.getZ() + 0.5F,
-						ParticleFactory.ParticleArgs.get()
+						ParticleArgs.get()
 							.withMotion((random.nextFloat() - 0.5F) * 0.04F, random.nextFloat() * 0.2F + 0.01F, (random.nextFloat() - 0.5F) * 0.04F)
 							.withScale(random.nextFloat() * 2.0F)
 							.withColor(1.0F, 1.0F, 1.0F, 0.5F)
 							.withData(80, true, 0.01F, true));
 
 					TheBetweenlands.createParticle(ParticleRegistry.SMOOTH_SMOKE.get(), level, pos.getX() + 0.5F, pos.getY() + 2.125F, pos.getZ() + 0.5F,
-						ParticleFactory.ParticleArgs.get()
+						ParticleArgs.get()
 							.withMotion((random.nextFloat() - 0.5F) * 0.04F, random.nextFloat() * 0.02F + 0.01F, (random.nextFloat() - 0.5F) * 0.04F)
 							.withScale(1f + random.nextFloat() * 2.0F)
 							.withColor(1.0F, 1.0F, 1.0F, 0.5F)

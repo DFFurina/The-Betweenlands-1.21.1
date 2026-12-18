@@ -1,5 +1,6 @@
 package thebetweenlands.common.network.clientbound;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import com.mojang.datafixers.util.Pair;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
@@ -44,7 +45,7 @@ public record ShockArrowHitPacket(List<ArcPositions> shockPositions) implements 
 
 				if(from != null && to != null) {
 					TheBetweenlands.createParticle(LightningArcParticleOptions.defaultArc(), context.player().level(), from.x(), from.y(), from.z(),
-						ParticleFactory.ParticleArgs.get().withColor(0.3f, 0.5f, 1.0f, 0.9f).withData(new Vec3(to.x(), to.y(), to.z())));
+						ParticleArgs.get().withColor(0.3f, 0.5f, 1.0f, 0.9f).withData(new Vec3(to.x(), to.y(), to.z())));
 
 					context.player().level().playSound(null, BlockPos.containing(from), SoundRegistry.ZAP.get(), SoundSource.PLAYERS, 1, 1);
 				}

@@ -1,5 +1,6 @@
 package thebetweenlands.client.audio;
 
+import thebetweenlands.api.audio.EntityMusicLayers;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.resources.sounds.SoundInstance;
 import net.minecraft.client.sounds.SoundEngine;
@@ -34,10 +35,10 @@ public class GreeblingMusicInstance extends EntityMusicSoundInstance<Greebling> 
 			if (this.isSoundReady) {
 				final EntitySoundInstance otherSound = MusicHandler.INSTANCE.getEntityMusic(this.type == 0 ? EntityMusicLayers.GREEBLING_2 : EntityMusicLayers.GREEBLING_1);
 
-				if (otherSound instanceof GreeblingMusicInstance) {
+				if (otherSound instanceof GreeblingMusicInstance greeblingInstance) {
 					var channel = engine.instanceToChannel.get(this).channel;
 					if (channel != null) {
-						float seconds = this.getOffsetSeconds(engine, otherSound);
+						float seconds = this.getOffsetSeconds(engine, greeblingInstance);
 						if (seconds >= 0.0f) {
 							AL10.alSourcef(channel.source, AL11.AL_SEC_OFFSET, seconds);
 						}

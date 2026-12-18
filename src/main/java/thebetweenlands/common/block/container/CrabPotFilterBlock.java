@@ -1,5 +1,6 @@
 package thebetweenlands.common.block.container;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import net.minecraft.ChatFormatting;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -81,7 +82,7 @@ public class CrabPotFilterBlock extends HorizontalBaseEntityBlock implements Swa
 				if (filter.isBaited() && filter.isProgressing()) {
 					for (int i = 0; i < 5 + random.nextInt(5); i++) {
 						TheBetweenlands.createParticle(ParticleRegistry.SMOOTH_SMOKE.get(), level, pos.getX() + 0.5F, pos.getY() + 0.99F, pos.getZ() + 0.5F,
-								ParticleFactory.ParticleArgs.get().withMotion((random.nextFloat() - 0.5f) * 0.01f, -random.nextFloat() * -0.05F - 0.05F, (random.nextFloat() - 0.5f) * 0.01f)
+								ParticleArgs.get().withMotion((random.nextFloat() - 0.5f) * 0.01f, -random.nextFloat() * -0.05F - 0.05F, (random.nextFloat() - 0.5f) * 0.01f)
 									.withScale(0.5f + random.nextFloat() * 8.0F)
 									.withColor(0.59F, 0.29F, 0F, 0.3f).withData(80, true, 0.01F, true));
 					}

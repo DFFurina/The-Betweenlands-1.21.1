@@ -1,5 +1,6 @@
 package thebetweenlands.common.entity.rowboat;
 
+import thebetweenlands.common.TheBetweenlands;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.particles.ParticleTypes;
@@ -35,7 +36,6 @@ import net.neoforged.neoforge.entity.IEntityWithComplexSpawn;
 import net.neoforged.neoforge.event.entity.living.LivingIncomingDamageEvent;
 import net.neoforged.neoforge.fluids.FluidType;
 import net.neoforged.neoforge.network.PacketDistributor;
-import thebetweenlands.client.BetweenlandsClient;
 import thebetweenlands.common.network.serverbound.RowboatRowPacket;
 import thebetweenlands.common.registries.EntityRegistry;
 import thebetweenlands.common.registries.ItemRegistry;
@@ -265,14 +265,14 @@ public class WeedwoodRowboat extends Boat implements IEntityWithComplexSpawn {
 	protected void addPassenger(Entity passenger) {
 		super.addPassenger(passenger);
 		if (this.level().isClientSide() && this.getControllingPassenger() == passenger) {
-			BetweenlandsClient.onPilotEnterWeedwoodRowboat(passenger);
+			TheBetweenlands.callClient("onPilotEnterWeedwoodRowboat", passenger);
 		}
 	}
 
 	@Override
 	protected void removePassenger(Entity passenger) {
 		if (this.level().isClientSide() && this.getControllingPassenger() == passenger) {
-			BetweenlandsClient.onPilotExitWeedwoodRowboat(this, passenger);
+			TheBetweenlands.callClient("onPilotExitWeedwoodRowboat", this, passenger);
 		}
 		super.removePassenger(passenger);
 	}

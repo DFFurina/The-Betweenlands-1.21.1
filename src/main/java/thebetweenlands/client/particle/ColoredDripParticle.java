@@ -1,5 +1,6 @@
 package thebetweenlands.client.particle;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.DripParticle;
 import net.minecraft.client.particle.Particle;
@@ -67,7 +68,7 @@ public class ColoredDripParticle extends DripParticle {
 		protected void preMoveUpdate() {
 			if (this.lifetime-- <= 0) {
 				this.remove();
-				TheBetweenlands.createParticle(this.fallingParticle, this.level, this.x, this.y, this.z, ParticleFactory.ParticleArgs.get().withMotion(this.xd, this.yd, this.zd).withColor(this.rCol, this.gCol, this.bCol, this.alpha));
+				TheBetweenlands.createParticle(this.fallingParticle, this.level, this.x, this.y, this.z, ParticleArgs.get().withMotion(this.xd, this.yd, this.zd).withColor(this.rCol, this.gCol, this.bCol, this.alpha));
 			}
 		}
 	}
@@ -90,7 +91,7 @@ public class ColoredDripParticle extends DripParticle {
 			if (this.onGround) {
 				this.remove();
 				if (this.createLandParticle) {
-					TheBetweenlands.createParticle(this.landParticle, this.level, this.x, this.y, this.z, ParticleFactory.ParticleArgs.get().withColor(this.rCol, this.gCol, this.bCol, this.alpha));
+					TheBetweenlands.createParticle(this.landParticle, this.level, this.x, this.y, this.z, ParticleArgs.get().withColor(this.rCol, this.gCol, this.bCol, this.alpha));
 				}
 			}
 		}

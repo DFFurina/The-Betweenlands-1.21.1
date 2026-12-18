@@ -9,7 +9,6 @@ import net.neoforged.neoforge.event.tick.LevelTickEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
 import thebetweenlands.api.environment.EnvironmentEvent;
 import thebetweenlands.api.network.GenericDataAccessorAccess;
-import thebetweenlands.client.BetweenlandsClient;
 import thebetweenlands.common.TheBetweenlands;
 import thebetweenlands.common.network.clientbound.SyncEnvironmentEventDataPacket;
 import thebetweenlands.common.registries.AdvancementCriteriaRegistry;
@@ -27,7 +26,7 @@ public class EnvironmentEventHandler {
 	}
 
 	private static void tickEvents(LevelTickEvent.Post event) {
-		if (!event.getLevel().tickRateManager().isFrozen() && event.hasTime() && (!event.getLevel().isClientSide() || !BetweenlandsClient.isGamePaused())) {
+		if (!event.getLevel().tickRateManager().isFrozen() && event.hasTime() && (!event.getLevel().isClientSide() || !Boolean.TRUE.equals(TheBetweenlands.callClient("isGamePaused")))) {
 			BetweenlandsWorldStorage storage = WorldStorageGetter.getNullable(event.getLevel());
 			if (storage != null) {
 				BLEnvironmentEventRegistry reg = storage.getEnvironmentEventRegistry();

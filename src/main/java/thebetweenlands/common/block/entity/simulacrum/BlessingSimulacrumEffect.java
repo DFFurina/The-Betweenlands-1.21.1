@@ -1,5 +1,6 @@
 package thebetweenlands.common.block.entity.simulacrum;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.Mth;
@@ -50,7 +51,7 @@ public class BlessingSimulacrumEffect implements SimulacrumEffect {
 			float dx = (float) Math.cos(rot + step * i);
 			float dz = (float) Math.sin(rot + step * i);
 
-			TheBetweenlands.createParticle(ParticleRegistry.CORRUPTED.get(), level, x, y, z, ParticleFactory.ParticleArgs.get().withMotion(dx * 0.05f, 0.2f, dz * 0.05f).withData(80, true, 0.1f, true));
+			TheBetweenlands.createParticle(ParticleRegistry.CORRUPTED.get(), level, x, y, z, ParticleArgs.get().withMotion(dx * 0.05f, 0.2f, dz * 0.05f).withData(80, true, 0.1f, true));
 		}
 	}
 }

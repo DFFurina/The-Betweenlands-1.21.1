@@ -1,5 +1,6 @@
 package thebetweenlands.common.handler;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.Container;
@@ -171,18 +172,18 @@ public class AttackDamageHandler {
 	}
 
 	public static void spawnDamageReductionParticle(Entity entity, Vec3 offset, Vec3 dir) {
-//		BLParticles.DAMAGE_REDUCTION.spawn(entity.level(), 0, 0, 0, ParticleFactory.ParticleArgs.get().withScale(2F).withData(entity, offset, dir));
+//		BLParticles.DAMAGE_REDUCTION.spawn(entity.level(), 0, 0, 0, ParticleArgs.get().withScale(2F).withData(entity, offset, dir));
 	}
 
 	public static void spawnPowerRingParticles(Entity entityHit) {
-//		BLParticles.GREEN_FLAME.spawn(entityHit.level(), entityHit.getX() + entityHit.getBbWidth() / 2.0D, entityHit.getY() + entityHit.getBbHeight() / 2.0D + 0.5D, entityHit.getZ(), ParticleFactory.ParticleArgs.get().withMotion(0.08D, 0.05D, 0));
-//		BLParticles.GREEN_FLAME.spawn(entityHit.level(), entityHit.getX(), entityHit.getY() + entityHit.getBbHeight() / 2.0D + 0.5D, entityHit.getZ() + entityHit.getBbWidth() / 2.0D, ParticleFactory.ParticleArgs.get().withMotion(0, 0.05D, 0.08D));
-//		BLParticles.GREEN_FLAME.spawn(entityHit.level(), entityHit.getX() - entityHit.getBbWidth() / 2.0D, entityHit.getY() + entityHit.getBbHeight() / 2.0D + 0.5D, entityHit.getZ(), ParticleFactory.ParticleArgs.get().withMotion(-0.08D, 0.05D, 0));
-//		BLParticles.GREEN_FLAME.spawn(entityHit.level(), entityHit.getX(), entityHit.getY() + entityHit.getBbHeight() / 2.0D + 0.5D, entityHit.getZ() - entityHit.getBbWidth() / 2.0D, ParticleFactory.ParticleArgs.get().withMotion(0, 0.05D, -0.08D));
-//		BLParticles.GREEN_FLAME.spawn(entityHit.level(), entityHit.getX() + entityHit.getBbWidth() / 2.0D, entityHit.getY() + entityHit.getBbHeight() / 2.0D + 0.5D, entityHit.getZ(), ParticleFactory.ParticleArgs.get().withMotion(0.08D, -0.05D, 0));
-//		BLParticles.GREEN_FLAME.spawn(entityHit.level(), entityHit.getX(), entityHit.getY() + entityHit.getBbHeight() / 2.0D + 0.5D, entityHit.getZ() + entityHit.getBbWidth() / 2.0D, ParticleFactory.ParticleArgs.get().withMotion(0, -0.05D, 0.08D));
-//		BLParticles.GREEN_FLAME.spawn(entityHit.level(), entityHit.getX() - entityHit.getBbWidth() / 2.0D, entityHit.getY() + entityHit.getBbHeight() / 2.0D + 0.5D, entityHit.getZ(), ParticleFactory.ParticleArgs.get().withMotion(-0.08D, -0.05D, 0));
-//		BLParticles.GREEN_FLAME.spawn(entityHit.level(), entityHit.getX(), entityHit.getY() + entityHit.getBbHeight() / 2.0D + 0.5D, entityHit.getZ() - entityHit.getBbWidth() / 2.0D, ParticleFactory.ParticleArgs.get().withMotion(0, -0.05D, -0.08D));
+//		BLParticles.GREEN_FLAME.spawn(entityHit.level(), entityHit.getX() + entityHit.getBbWidth() / 2.0D, entityHit.getY() + entityHit.getBbHeight() / 2.0D + 0.5D, entityHit.getZ(), ParticleArgs.get().withMotion(0.08D, 0.05D, 0));
+//		BLParticles.GREEN_FLAME.spawn(entityHit.level(), entityHit.getX(), entityHit.getY() + entityHit.getBbHeight() / 2.0D + 0.5D, entityHit.getZ() + entityHit.getBbWidth() / 2.0D, ParticleArgs.get().withMotion(0, 0.05D, 0.08D));
+//		BLParticles.GREEN_FLAME.spawn(entityHit.level(), entityHit.getX() - entityHit.getBbWidth() / 2.0D, entityHit.getY() + entityHit.getBbHeight() / 2.0D + 0.5D, entityHit.getZ(), ParticleArgs.get().withMotion(-0.08D, 0.05D, 0));
+//		BLParticles.GREEN_FLAME.spawn(entityHit.level(), entityHit.getX(), entityHit.getY() + entityHit.getBbHeight() / 2.0D + 0.5D, entityHit.getZ() - entityHit.getBbWidth() / 2.0D, ParticleArgs.get().withMotion(0, 0.05D, -0.08D));
+//		BLParticles.GREEN_FLAME.spawn(entityHit.level(), entityHit.getX() + entityHit.getBbWidth() / 2.0D, entityHit.getY() + entityHit.getBbHeight() / 2.0D + 0.5D, entityHit.getZ(), ParticleArgs.get().withMotion(0.08D, -0.05D, 0));
+//		BLParticles.GREEN_FLAME.spawn(entityHit.level(), entityHit.getX(), entityHit.getY() + entityHit.getBbHeight() / 2.0D + 0.5D, entityHit.getZ() + entityHit.getBbWidth() / 2.0D, ParticleArgs.get().withMotion(0, -0.05D, 0.08D));
+//		BLParticles.GREEN_FLAME.spawn(entityHit.level(), entityHit.getX() - entityHit.getBbWidth() / 2.0D, entityHit.getY() + entityHit.getBbHeight() / 2.0D + 0.5D, entityHit.getZ(), ParticleArgs.get().withMotion(-0.08D, -0.05D, 0));
+//		BLParticles.GREEN_FLAME.spawn(entityHit.level(), entityHit.getX(), entityHit.getY() + entityHit.getBbHeight() / 2.0D + 0.5D, entityHit.getZ() - entityHit.getBbWidth() / 2.0D, ParticleArgs.get().withMotion(0, -0.05D, -0.08D));
 	}
 
 	private static void blockDamageBelowBoat(LivingIncomingDamageEvent event) {

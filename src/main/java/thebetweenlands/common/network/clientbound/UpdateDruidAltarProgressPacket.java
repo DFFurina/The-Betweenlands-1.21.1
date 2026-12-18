@@ -1,5 +1,6 @@
 package thebetweenlands.common.network.clientbound;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -9,8 +10,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.state.BlockState;
 import net.neoforged.neoforge.network.handling.IPayloadContext;
-import thebetweenlands.client.BetweenlandsClient;
-import thebetweenlands.client.audio.BlockEntitySoundInstance;
 import thebetweenlands.common.TheBetweenlands;
 import thebetweenlands.common.block.entity.DruidAltarBlockEntity;
 import thebetweenlands.common.registries.BlockRegistry;
@@ -64,7 +63,7 @@ public record UpdateDruidAltarProgressPacket(BlockPos pos, int progress) impleme
 							}
 						}
 
-						BetweenlandsClient.playLocalSound(new BlockEntitySoundInstance<>(SoundRegistry.DRUID_CHANT.get(), SoundSource.BLOCKS, altar, entity -> entity.craftingProgress > 0));
+						TheBetweenlands.callClient("playLocalSoundFor", "druid_altar", altar, null);
 					}
 				}
 			});

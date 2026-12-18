@@ -1,5 +1,6 @@
 package thebetweenlands.client.handler;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import net.minecraft.client.Minecraft;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.util.Mth;
@@ -143,14 +144,14 @@ public class ElixirClientHandler {
 									double tpxi = tpx + (tpx2 - tpx) / (double) subSegments * s;
 									double tpyi = tpy + (tpy2 - tpy) / (double) subSegments * s;
 									double tpzi = tpz + (tpz2 - tpz) / (double) subSegments * s;
-//									BLParticles.PORTAL.spawn(level, tpxi, tpyi, tpzi, ParticleFactory.ParticleArgs.get().withScale(0.3F));
+//									BLParticles.PORTAL.spawn(level, tpxi, tpyi, tpzi, ParticleArgs.get().withScale(0.3F));
 								}
 							}
 						} else {
 							double tpx = pos.x + 0.5F;
 							double tpy = pos.y + 0.05F;
 							double tpz = pos.z + 0.5F;
-//							BLParticles.PORTAL.spawn(level, tpx, tpy, tpz, ParticleFactory.ParticleArgs.get().withScale(0.3F));
+//							BLParticles.PORTAL.spawn(level, tpx, tpy, tpz, ParticleArgs.get().withScale(0.3F));
 						}
 					}
 				}

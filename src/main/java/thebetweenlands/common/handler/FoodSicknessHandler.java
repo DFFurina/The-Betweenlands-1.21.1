@@ -11,7 +11,6 @@ import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.event.entity.living.LivingEntityUseItemEvent;
 import net.neoforged.neoforge.network.PacketDistributor;
-import thebetweenlands.client.BetweenlandsClient;
 import thebetweenlands.common.TheBetweenlands;
 import thebetweenlands.common.component.entity.DecayData;
 import thebetweenlands.common.component.entity.FoodSicknessData;
@@ -48,7 +47,7 @@ public class FoodSicknessHandler {
 	}
 
 	public static void tickSicknessClient(ClientTickEvent.Pre event) {
-		Player player = BetweenlandsClient.getClientPlayer();
+		Player player = (net.minecraft.world.entity.player.Player) TheBetweenlands.callClient("getClientPlayer");
 		if (player != null) {
 			if (!lastUsedItem.isEmpty() && (player.getItemInHand(lastHand).isEmpty() || !ItemStack.isSameItem(player.getItemInHand(lastHand), lastUsedItem))) {
 				lastUsedItem = ItemStack.EMPTY;

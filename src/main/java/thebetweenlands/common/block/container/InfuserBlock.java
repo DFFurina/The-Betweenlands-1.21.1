@@ -1,5 +1,6 @@
 package thebetweenlands.common.block.container;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import java.util.List;
 import java.util.Optional;
 
@@ -201,7 +202,7 @@ public class InfuserBlock extends HorizontalBaseEntityBlock implements SwampWate
 				float randomOffset = random.nextFloat() * 0.6F - 0.3F;
 				if (random.nextInt((101 - infuser.getTemperature())) / 4 == 0) {
 					float[] colors = infuser.currentInfusionColor;
-					TheBetweenlands.createParticle(ParticleRegistry.INFUSER_BUBBLE.get(), level, xx + 0.3F - random.nextFloat() * 0.6F, yy, zz + 0.3F - random.nextFloat() * 0.6F, ParticleFactory.ParticleArgs.get().withScale(0.3F).withColor(colors[0], colors[1], colors[2], 1));
+					TheBetweenlands.createParticle(ParticleRegistry.INFUSER_BUBBLE.get(), level, xx + 0.3F - random.nextFloat() * 0.6F, yy, zz + 0.3F - random.nextFloat() * 0.6F, ParticleArgs.get().withScale(0.3F).withColor(colors[0], colors[1], colors[2], 1));
 					if (random.nextInt(10) == 0 && infuser.getTemperature() > 70)
 						level.playSound(null, xx, yy, zz, SoundEvents.LAVA_AMBIENT, SoundSource.BLOCKS, 1.2F + random.nextFloat() * 0.2F, 0.9F + random.nextFloat() * 0.5F);
 				}
@@ -209,7 +210,7 @@ public class InfuserBlock extends HorizontalBaseEntityBlock implements SwampWate
 					float[] colors = infuser.currentInfusionColor;
 					for (int i = 0; i < 2 + random.nextInt(3); i++) {
 						TheBetweenlands.createParticle(ParticleRegistry.SMOOTH_SMOKE.get(), level, pos.getX() + 0.5F, pos.getY() + 0.75F, pos.getZ() + 0.5F,
-							ParticleFactory.ParticleArgs.get()
+							ParticleArgs.get()
 								.withMotion((random.nextFloat() * 0.25F - 0.125f) * 0.09f, random.nextFloat() * 0.02F + 0.01F, (random.nextFloat() * 0.25F - 0.125f) * 0.09f)
 								.withScale(1f + random.nextFloat() * 2.0F)
 								.withColor(colors[0], colors[1], colors[2], 1)

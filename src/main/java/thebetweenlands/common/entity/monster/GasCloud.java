@@ -1,5 +1,6 @@
 package thebetweenlands.common.entity.monster;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -165,12 +166,12 @@ public class GasCloud extends FlyingMonster {
 			int color = this.getGasColor();
 
 			TheBetweenlands.createParticle(ParticleRegistry.GAS_CLOUD.get(), this.level(), x, y, z,
-				ParticleFactory.ParticleArgs.get()
+				ParticleArgs.get()
 					.withMotion((this.random.nextFloat() - 0.5F) * this.random.nextFloat() * 0.25F, (this.random.nextFloat() - 0.5F) * this.random.nextFloat() * 0.25F, (this.random.nextFloat() - 0.5F) * this.random.nextFloat() * 0.25F)
 					.withColor(color));
 
 			//TheBetweenlands.createParticle(ParticleRegistry.GAS_CLOUD_HAZE.get(), this.level(), x, y, z,
-			//	ParticleFactory.ParticleArgs.get()
+			//	ParticleArgs.get()
 			//		.withMotion((this.random.nextFloat() - 0.5F) * this.random.nextFloat() * 0.25F, (this.random.nextFloat() - 0.5F) * this.random.nextFloat() * 0.25F, (this.random.nextFloat() - 0.5F) * this.random.nextFloat() * 0.25F)
 			//		.withColor(color));
 
@@ -186,12 +187,12 @@ public class GasCloud extends FlyingMonster {
 			int color = this.getGasColor();
 
 			TheBetweenlands.createParticle(ParticleRegistry.GAS_CLOUD.get(), this.level(), x, y, z,
-				ParticleFactory.ParticleArgs.get()
+				ParticleArgs.get()
 					.withMotion(mx, my, mz)
 					.withColor(color));
 
 			//TheBetweenlands.createParticle(ParticleRegistry.GAS_CLOUD_HAZE.get(), this.level(), x, y, z,
-			//	ParticleFactory.ParticleArgs.get()
+			//	ParticleArgs.get()
 			//		.withMotion(mx, my, mz)
 			//		.withColor(color));
 

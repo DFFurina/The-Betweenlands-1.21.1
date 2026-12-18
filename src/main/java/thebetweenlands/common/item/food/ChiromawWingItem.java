@@ -1,5 +1,6 @@
 package thebetweenlands.common.item.food;
 
+import thebetweenlands.common.TheBetweenlands;
 import net.minecraft.ChatFormatting;
 import net.minecraft.network.chat.Component;
 import net.minecraft.server.level.ServerPlayer;
@@ -12,7 +13,6 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.TooltipFlag;
 import net.minecraft.world.level.Level;
 import net.neoforged.neoforge.network.PacketDistributor;
-import thebetweenlands.client.BetweenlandsClient;
 import thebetweenlands.common.component.entity.FoodSicknessData;
 import thebetweenlands.common.network.clientbound.ShowFoodSicknessPacket;
 import thebetweenlands.common.registries.AttachmentRegistry;
@@ -45,7 +45,7 @@ public class ChiromawWingItem extends Item {
 
 	@Override
 	public void appendHoverText(ItemStack stack, TooltipContext context, List<Component> tooltip, TooltipFlag flag) {
-		Player player = BetweenlandsClient.getClientPlayer();
+		Player player = (net.minecraft.world.entity.player.Player) TheBetweenlands.callClient("getClientPlayer");
 		if (player != null) {
 			FoodSicknessData data = player.getData(AttachmentRegistry.FOOD_SICKNESS);
 			if (FoodSickness.getSicknessForHatred(data.getFoodHatred(this)) != FoodSickness.SICK) {

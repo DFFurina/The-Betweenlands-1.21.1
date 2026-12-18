@@ -948,6 +948,11 @@ public class CreativeGroupRegistry {
 			output.accept(ItemRegistry.MEDIUM_LURKER_SKIN_POUCH);
 			output.accept(ItemRegistry.LARGE_LURKER_SKIN_POUCH);
 			output.accept(ItemRegistry.XL_LURKER_SKIN_POUCH);
+			output.accept(ItemRegistry.CAVING_ROPE);
+			output.accept(ItemRegistry.GRAPPLING_HOOK);
+			ItemStack upgradedHook = new ItemStack(ItemRegistry.GRAPPLING_HOOK.get());
+			upgradedHook.setDamageValue(upgradedHook.getMaxDamage());
+			output.accept(upgradedHook);
 			output.accept(ItemRegistry.VOLARKITE);
 			output.accept(ItemRegistry.SLINGSHOT);
 			output.accept(ItemRegistry.WEEDWOOD_FISHING_ROD);

@@ -1,5 +1,6 @@
 package thebetweenlands.common.entity.creature;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import java.util.UUID;
 
 import org.jetbrains.annotations.Nullable;
@@ -235,7 +236,7 @@ public class Lurker extends PathfinderMob implements BLEntity, NeutralMob, Enemy
 				double motionX = dx * MathUtils.linearTransformf(this.getRandom().nextFloat(), 0, 1, 0.03F, 0.2F);
 				double motionY = ring * 0.3F + this.getRandom().nextDouble() * 0.1;
 				double motionZ = dz * MathUtils.linearTransformf(this.getRandom().nextFloat(), 0, 1, 0.03F, 0.2F);
-				TheBetweenlands.createParticle(ParticleTypes.SPLASH, this.level(), x, y, z, ParticleFactory.ParticleArgs.get().withMotion(motionX, motionY, motionZ).withColor(waterColorMultiplier));
+				TheBetweenlands.createParticle(ParticleTypes.SPLASH, this.level(), x, y, z, ParticleArgs.get().withMotion(motionX, motionY, motionZ).withColor(waterColorMultiplier));
 			}
 		}
 	}

@@ -1,5 +1,6 @@
 package thebetweenlands.common.block.structure;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;

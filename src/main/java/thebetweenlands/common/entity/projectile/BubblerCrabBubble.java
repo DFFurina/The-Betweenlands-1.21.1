@@ -1,5 +1,6 @@
 package thebetweenlands.common.entity.projectile;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import java.util.List;
 
 import net.minecraft.network.protocol.game.ClientboundSetPassengersPacket;
@@ -26,7 +27,7 @@ import net.minecraft.world.phys.EntityHitResult;
 import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import thebetweenlands.client.particle.ParticleFactory;
-import thebetweenlands.client.particle.ParticleFactory.ParticleArgs;
+import thebetweenlands.api.particle.ParticleArgs;
 import thebetweenlands.client.particle.options.DripParticleOptions;
 import thebetweenlands.common.TheBetweenlands;
 import thebetweenlands.common.entity.fishing.BubblerCrab;
@@ -250,7 +251,7 @@ public class BubblerCrabBubble extends ThrowableProjectile {
 
 	private void spawnTrailParticles() {
 		float radius = this.getBubbleRadius();
-		TheBetweenlands.createParticle(ParticleRegistry.FANCY_BUBBLE.get(),level(), getX() + (this.level().getRandom().nextFloat() - 0.5f) * radius, getY() + (this.level().getRandom().nextFloat() - 0.5f) * radius, getZ() + (this.level().getRandom().nextFloat() - 0.5f) * radius, ParticleFactory.ParticleArgs.get().withColor(0.44f, 0.46f, 0.42f, 0.95f).withScale(0.5f + this.level().getRandom().nextFloat() * 0.5f));
+		TheBetweenlands.createParticle(ParticleRegistry.FANCY_BUBBLE.get(),level(), getX() + (this.level().getRandom().nextFloat() - 0.5f) * radius, getY() + (this.level().getRandom().nextFloat() - 0.5f) * radius, getZ() + (this.level().getRandom().nextFloat() - 0.5f) * radius, ParticleArgs.get().withColor(0.44f, 0.46f, 0.42f, 0.95f).withScale(0.5f + this.level().getRandom().nextFloat() * 0.5f));
 	}
 
 	private void spawnSwellingParticles() {
@@ -263,12 +264,12 @@ public class BubblerCrabBubble extends ThrowableProjectile {
 			double velX = ox * getRandom().nextFloat() * 0.25f;
 			double velY = -0.1f;
 			double velZ = oz * getRandom().nextFloat() * 0.25f;
-			TheBetweenlands.createParticle(new DripParticleOptions(false, false),level(), this.getX() + ox, this.getY() + radius * 0.25f + oy, this.getZ() + oz, ParticleFactory.ParticleArgs.get().withMotion(velX, velY, velZ).withScale(0.5f).withColor(0.44f, 0.46f, 0.42f, 0.8f));
+			TheBetweenlands.createParticle(new DripParticleOptions(false, false),level(), this.getX() + ox, this.getY() + radius * 0.25f + oy, this.getZ() + oz, ParticleArgs.get().withMotion(velX, velY, velZ).withScale(0.5f).withColor(0.44f, 0.46f, 0.42f, 0.8f));
 		}
 
 		if(this.level().getRandom().nextInt(10) == 0) {
 			TheBetweenlands.createParticle(ParticleRegistry.FANCY_BUBBLE.get(), level(), getX() + (this.level().getRandom().nextFloat() - 0.5f) * radius, getY() + radius * 0.5f + (this.level().getRandom().nextFloat() - 0.5f) * radius * 0.5f, getZ() + (this.level().getRandom().nextFloat() - 0.5f) * radius, 
-					ParticleFactory.ParticleArgs.get().withMotion((this.level().getRandom().nextFloat() - 0.5f) * 0.01f, 0.05f, (this.level().getRandom().nextFloat() - 0.5f) * 0.01f)
+					ParticleArgs.get().withMotion((this.level().getRandom().nextFloat() - 0.5f) * 0.01f, 0.05f, (this.level().getRandom().nextFloat() - 0.5f) * 0.01f)
 					.withScale(0.25f + Math.max(0.0f, this.getBubbleRadius() - 0.2f) * 1.5f + this.level().getRandom().nextFloat() * 0.5f)
 					.withData(true)
 					.withColor(0.44f, 0.46f, 0.42f, 0.8f));
@@ -282,7 +283,7 @@ public class BubblerCrabBubble extends ThrowableProjectile {
 		if(id == EVENT_IMPACT) {
 			float radius = this.getBubbleRadius();
 			for(int i = 0; i < 8; ++i)
-				TheBetweenlands.createParticle(ParticleRegistry.FANCY_BUBBLE.get(), level(), getX() + (this.level().getRandom().nextFloat() - 0.5f) * radius, getY() + (this.level().getRandom().nextFloat() - 0.5f) * radius, getZ() + (this.level().getRandom().nextFloat() - 0.5f) * radius, ParticleFactory.ParticleArgs.get().withColor(0.44f, 0.46f, 0.42f, 0.8f));
+				TheBetweenlands.createParticle(ParticleRegistry.FANCY_BUBBLE.get(), level(), getX() + (this.level().getRandom().nextFloat() - 0.5f) * radius, getY() + (this.level().getRandom().nextFloat() - 0.5f) * radius, getZ() + (this.level().getRandom().nextFloat() - 0.5f) * radius, ParticleArgs.get().withColor(0.44f, 0.46f, 0.42f, 0.8f));
 			this.impacted = true;
 		}
 
@@ -301,7 +302,7 @@ public class BubblerCrabBubble extends ThrowableProjectile {
 				double velX = ox * getRandom().nextFloat();
 				double velY = 0.1f + getRandom().nextFloat() * 0.5f;
 				double velZ = oz * getRandom().nextFloat();
-				TheBetweenlands.createParticle(new DripParticleOptions(false, false),level(), this.getX() + ox, this.getY() + radius * 0.25f + oy, this.getZ() + oz, ParticleFactory.ParticleArgs.get().withMotion(velX, velY, velZ).withScale(0.5f).withColor(0.44f, 0.46f, 0.42f, 1.0f));
+				TheBetweenlands.createParticle(new DripParticleOptions(false, false),level(), this.getX() + ox, this.getY() + radius * 0.25f + oy, this.getZ() + oz, ParticleArgs.get().withMotion(velX, velY, velZ).withScale(0.5f).withColor(0.44f, 0.46f, 0.42f, 1.0f));
 			}
 		}
 
@@ -325,7 +326,7 @@ public class BubblerCrabBubble extends ThrowableProjectile {
 				double velX = ox * getRandom().nextFloat() * 3.5f;
 				double velY = 0.1f + getRandom().nextFloat() * 0.45f;
 				double velZ = oz * getRandom().nextFloat() * 3.5f;
-				TheBetweenlands.createParticle(new DripParticleOptions(false, false), level(), this.getX() + ox, this.getY() + radius * 0.25f + oy, this.getZ() + oz, ParticleFactory.ParticleArgs.get().withMotion(velX, velY, velZ).withScale(0.75f).withColor(0.44f, 0.46f, 0.42f, 1.0f));
+				TheBetweenlands.createParticle(new DripParticleOptions(false, false), level(), this.getX() + ox, this.getY() + radius * 0.25f + oy, this.getZ() + oz, ParticleArgs.get().withMotion(velX, velY, velZ).withScale(0.75f).withColor(0.44f, 0.46f, 0.42f, 1.0f));
 			}
 		}
 	}

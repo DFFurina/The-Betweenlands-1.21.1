@@ -11,6 +11,7 @@ import net.neoforged.neoforge.client.event.RenderHighlightEvent;
 import net.neoforged.neoforge.client.event.RenderItemInFrameEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import net.neoforged.neoforge.entity.PartEntity;
+import thebetweenlands.client.handler.EntityUnmountClientHandler;
 import thebetweenlands.client.handler.*;
 import thebetweenlands.client.handler.equipment.RadialMenuHandler;
 import thebetweenlands.client.sky.BLSkyRenderer;
@@ -51,7 +52,7 @@ public class ClientEvents {
 		NeoForge.EVENT_BUS.addListener(ShaderHandler::onRenderWorldLast);
 		NeoForge.EVENT_BUS.addListener(ShaderHandler::onRenderWeather);
 
-		NeoForge.EVENT_BUS.addListener(EntityUnmountHandler::onRenderHUD);
+		NeoForge.EVENT_BUS.addListener(EntityUnmountClientHandler::onRenderHUD);
 		NeoForge.EVENT_BUS.addListener(InputHandler::handleKeybindInputs);
 		NeoForge.EVENT_BUS.addListener(InputHandler::performDoubleJump);
 
@@ -65,6 +66,9 @@ public class ClientEvents {
 		NeoForge.EVENT_BUS.addListener(ArmSwingSpeedHandler::fireArmSwingEvent);
 		NeoForge.EVENT_BUS.addListener(VolarkiteHandler::replacePlayerRenderer);
 		NeoForge.EVENT_BUS.addListener(VolarkiteHandler::removeHandWhenVolarkiting);
+		NeoForge.EVENT_BUS.addListener(GrapplingHookHandler::onRenderPlayerPre);
+		NeoForge.EVENT_BUS.addListener(GrapplingHookHandler::onRenderPlayerPost);
+		NeoForge.EVENT_BUS.addListener(RingOfFlightHandler::onPlayerTick);
 	}
 
 	static void renderMobsOnFrame(RenderItemInFrameEvent event) {

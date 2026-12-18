@@ -120,6 +120,8 @@ import thebetweenlands.common.network.clientbound.UpdateBetweenlandsBossBarPacke
 import thebetweenlands.common.network.clientbound.UpdateDruidAltarProgressPacket;
 import thebetweenlands.common.network.clientbound.WeedwoodBushRustlePacket;
 import thebetweenlands.common.network.clientbound.WightVolatileParticlesPacket;
+import thebetweenlands.common.network.clientbound.SyncDraetonPartsPacket;
+import thebetweenlands.common.network.clientbound.SyncDraetonLeakagesPacket;
 import thebetweenlands.common.network.serverbound.*;
 import thebetweenlands.common.registries.AttributeRegistry;
 import thebetweenlands.common.registries.BlockEntityRegistry;
@@ -321,6 +323,8 @@ public class CommonRegistrationEvents {
 		registrar.playToClient(RemoveBetweenlandsBossBarPacket.TYPE, RemoveBetweenlandsBossBarPacket.STREAM_CODEC, RemoveBetweenlandsBossBarPacket::handle);
 		registrar.playToClient(WeedwoodBushRustlePacket.TYPE, WeedwoodBushRustlePacket.STREAM_CODEC, WeedwoodBushRustlePacket::handle);
 		registrar.playToClient(WightVolatileParticlesPacket.TYPE, WightVolatileParticlesPacket.STREAM_CODEC, WightVolatileParticlesPacket::handle);
+		registrar.playToClient(SyncDraetonPartsPacket.TYPE, SyncDraetonPartsPacket.STREAM_CODEC, SyncDraetonPartsPacket::handle);
+		registrar.playToClient(SyncDraetonLeakagesPacket.TYPE, SyncDraetonLeakagesPacket.STREAM_CODEC, SyncDraetonLeakagesPacket::handle);
 		registrar.playToClient(RiftSoundPacket.TYPE, RiftSoundPacket.STREAM_CODEC, RiftSoundPacket::handle);
 		registrar.playToClient(ShockArrowHitPacket.TYPE, ShockArrowHitPacket.STREAM_CODEC, ShockArrowHitPacket::handle);
 

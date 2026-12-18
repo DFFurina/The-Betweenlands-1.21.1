@@ -1,5 +1,6 @@
 package thebetweenlands.common.block.farming;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import com.mojang.serialization.MapCodec;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -241,7 +242,7 @@ public abstract class DugSoilBlock extends BaseEntityBlock implements ConnectedT
 	public void animateTick(BlockState state, Level level, BlockPos pos, RandomSource random) {
 		if (state.getValue(FOGGED)) {
 			TheBetweenlands.createParticle(ParticleRegistry.SMOOTH_SMOKE.get(), level, pos.getX() + random.nextFloat(), pos.getY() + 1, pos.getZ() + random.nextFloat(),
-				ParticleFactory.ParticleArgs.get()
+				ParticleArgs.get()
 					.withMotion((random.nextFloat() - 0.5f) * 0.05f, random.nextFloat() * 0.02F + 0.005F, (random.nextFloat() - 0.5f) * 0.05f)
 					.withScale(5.0f)
 					.withColor(1, 1, 1, 0.1f)

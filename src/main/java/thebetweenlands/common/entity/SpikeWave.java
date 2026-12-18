@@ -1,5 +1,6 @@
 package thebetweenlands.common.entity;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -141,7 +142,7 @@ public class SpikeWave extends Entity implements IEntityWithComplexSpawn {
 				double my = 0.1D + this.getRandom().nextDouble() * 0.4F;
 				double mz = (this.getRandom().nextDouble() - 0.5D) * 0.8F;
 
-				TheBetweenlands.createParticle(new SpikeParticleOptions(SpikeParticle.ROOT_TEXTURE, this.getRandom().nextInt(40) == 0), this.level(), x, y, z, ParticleFactory.ParticleArgs.get().withMotion(mx, my, mz));
+				TheBetweenlands.createParticle(new SpikeParticleOptions(SpikeParticle.ROOT_TEXTURE, this.getRandom().nextInt(40) == 0), this.level(), x, y, z, ParticleArgs.get().withMotion(mx, my, mz));
 			}
 
 			for (BlockPos pos : this.positions) {

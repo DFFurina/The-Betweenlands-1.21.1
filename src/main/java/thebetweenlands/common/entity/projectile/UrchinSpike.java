@@ -1,5 +1,6 @@
 package thebetweenlands.common.entity.projectile;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.network.syncher.EntityDataSerializers;
@@ -116,7 +117,7 @@ public class UrchinSpike extends Entity implements OwnableEntity {
 				float rz = this.getRandom().nextFloat() * 4.0F - 2.0F;
 				Vec3 vec = new Vec3(rx, ry, rz);
 				vec = vec.normalize();
-				TheBetweenlands.createParticle(new SpikeParticleOptions(SpikeParticle.URCHIN_TEXTURE, this.level().getRandom().nextInt(15) == 0), this.level(), frontCenter.x, frontCenter.y - 0.25D, frontCenter.z, ParticleFactory.ParticleArgs.get().withMotion(vec.x * 0.175F, vec.y * 0.15F + 0.35F, vec.z * 0.175F).withScale(0.2F));
+				TheBetweenlands.createParticle(new SpikeParticleOptions(SpikeParticle.URCHIN_TEXTURE, this.level().getRandom().nextInt(15) == 0), this.level(), frontCenter.x, frontCenter.y - 0.25D, frontCenter.z, ParticleArgs.get().withMotion(vec.x * 0.175F, vec.y * 0.15F + 0.35F, vec.z * 0.175F).withScale(0.2F));
 			}
 		}
 	}

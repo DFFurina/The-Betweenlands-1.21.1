@@ -1,5 +1,6 @@
 package thebetweenlands.common.entity.monster;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -251,7 +252,7 @@ public class DarkDruid extends Monster {
 		double motionX = -Math.sin(yaw) * y * 0.2 * (this.getRandom().nextDouble() * 0.7 + 0.3) + this.getRandom().nextDouble() * 0.05 - 0.025;
 		double motionY = Math.sin(-this.getXRot() * Mth.DEG_TO_RAD) + this.getRandom().nextDouble() * 0.25 - 0.125;
 		double motionZ = Math.cos(yaw) * y * 0.2 * (this.getRandom().nextDouble() * 0.7 + 0.3) + this.getRandom().nextDouble() * 0.05 - 0.025;
-		TheBetweenlands.createParticle(ParticleRegistry.DRUID_CASTING.get(), this.level(), this.getX() + offsetX, this.getY() + offsetY, this.getZ() + offsetZ, ParticleFactory.ParticleArgs.get().withMotion(motionX, motionY, motionZ).withScale(this.getRandom().nextFloat() + 0.5F));
+		TheBetweenlands.createParticle(ParticleRegistry.DRUID_CASTING.get(), this.level(), this.getX() + offsetX, this.getY() + offsetY, this.getZ() + offsetZ, ParticleArgs.get().withMotion(motionX, motionY, motionZ).withScale(this.getRandom().nextFloat() + 0.5F));
 	}
 
 	public void chargeSpell(Entity entity) {

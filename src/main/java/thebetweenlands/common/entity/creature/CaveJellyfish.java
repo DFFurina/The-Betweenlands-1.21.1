@@ -1,5 +1,6 @@
 package thebetweenlands.common.entity.creature;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import net.minecraft.client.Minecraft;
 import net.minecraft.sounds.SoundSource;
 import net.minecraft.world.Difficulty;
@@ -83,7 +84,7 @@ public class CaveJellyfish extends Jellyfish implements Enemy {
 			float oz = this.level().getRandom().nextFloat() - 0.5f + (float)this.getDeltaMovement().z();
 
 			TheBetweenlands.createParticle(LightningArcParticleOptions.defaultArc(), this.level(), this.getX(), this.getY() + this.getBbHeight() * 0.5f, this.getZ(),
-					ParticleFactory.ParticleArgs.get()
+					ParticleArgs.get()
 					.withMotion(this.getDeltaMovement().x(), this.getDeltaMovement().y(), this.getDeltaMovement().z())
 					.withColor(0.3f, 0.5f, 1.0f, 0.9f)
 					.withData(new Vec3(this.getX() + ox, this.getY() + this.getBbHeight() * 0.5f + oy, this.getZ() + oz)));

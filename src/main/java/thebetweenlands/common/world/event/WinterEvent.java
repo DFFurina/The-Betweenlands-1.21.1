@@ -1,5 +1,6 @@
 package thebetweenlands.common.world.event;
 
+import thebetweenlands.common.TheBetweenlands;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
@@ -17,7 +18,6 @@ import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.chunk.LevelChunk;
 import net.minecraft.world.level.levelgen.Heightmap;
-import thebetweenlands.client.BetweenlandsClient;
 import thebetweenlands.common.block.misc.BaubleBlock;
 import thebetweenlands.common.block.terrain.BLSnowLayerBlock;
 import thebetweenlands.common.block.entity.PresentBlockEntity;
@@ -67,10 +67,10 @@ public class WinterEvent extends SeasonalEnvironmentEvent {
 	@Override
 	public void setActive(Level level, boolean active) {
 		//Mark blocks in range for render update to update block textures
-		if (active != this.isActive() && level.isClientSide() && BetweenlandsClient.getClientPlayer() != null) {
+		if (active != this.isActive() && level.isClientSide() && (net.minecraft.world.entity.player.Player) TheBetweenlands.callClient("getClientPlayer") != null) {
 			updateModelActiveState(active);
 
-			Player player = BetweenlandsClient.getClientPlayer();
+			Player player = (net.minecraft.world.entity.player.Player) TheBetweenlands.callClient("getClientPlayer");
 			int px = Mth.floor(player.getX()) - 256;
 			int py = Mth.floor(player.getY()) - 256;
 			int pz = Mth.floor(player.getZ()) - 256;

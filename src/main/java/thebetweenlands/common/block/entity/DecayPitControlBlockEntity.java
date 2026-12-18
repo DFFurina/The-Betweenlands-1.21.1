@@ -1,5 +1,7 @@
 package thebetweenlands.common.block.entity;
 
+import thebetweenlands.common.TheBetweenlands;
+import thebetweenlands.api.particle.ParticleArgs;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.HolderLookup;
@@ -22,8 +24,6 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import thebetweenlands.api.entity.ScreenShaker;
-import thebetweenlands.client.BetweenlandsClient;
-import thebetweenlands.client.audio.DecayPitGearsSoundInstance;
 import thebetweenlands.common.entity.BLEntity;
 import thebetweenlands.common.entity.RootGrabber;
 import thebetweenlands.common.entity.monster.*;
@@ -209,7 +209,7 @@ public class DecayPitControlBlockEntity extends SyncedBlockEntity implements Scr
 		if (level.isClientSide()) {
 			if (!entity.isPlugged())
 				if (entity.playGearSound) {
-					BetweenlandsClient.playLocalSound(new DecayPitGearsSoundInstance(entity));
+					TheBetweenlands.callClient("playLocalSoundFor", "decay_pit_gears", entity, null);
 					entity.playGearSound = false;
 				}
 		}
@@ -354,7 +354,7 @@ public class DecayPitControlBlockEntity extends SyncedBlockEntity implements Scr
 		int[] color = {100, 70, 0, 255};
 
 //		ParticleGasCloud hazeParticle = (ParticleGasCloud) BLParticles.GAS_CLOUD
-//			.create(level, x, y, z, ParticleFactory.ParticleArgs.get()
+//			.create(level, x, y, z, ParticleArgs.get()
 //				.withData(null)
 //				.withMotion(mx, my, mz)
 //				.withColor(color[0] / 255.0F, color[1] / 255.0F, color[2] / 255.0F, color[3] / 255.0F)
@@ -363,7 +363,7 @@ public class DecayPitControlBlockEntity extends SyncedBlockEntity implements Scr
 //		BatchedParticleRenderer.INSTANCE.addParticle(DefaultParticleBatches.GAS_CLOUDS_HEAT_HAZE, hazeParticle);
 //
 //		ParticleGasCloud particle = (ParticleGasCloud) BLParticles.GAS_CLOUD
-//			.create(level, x, y, z, ParticleFactory.ParticleArgs.get()
+//			.create(level, x, y, z, ParticleArgs.get()
 //				.withData(null)
 //				.withMotion(mx, my, mz)
 //				.withColor(color[0] / 255.0F, color[1] / 255.0F, color[2] / 255.0F, color[3] / 255.0F)

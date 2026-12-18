@@ -1,5 +1,6 @@
 package thebetweenlands.common.item.misc;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.Holder;
@@ -58,7 +59,7 @@ public class MummyBaitItem extends Item {
 										double motionY = level.getRandom().nextDouble() * 0.1 + 0.1;
 										double motionZ = level.getRandom().nextDouble() * 0.2 - 0.1;
 										level.addParticle(new BlockParticleOption(ParticleTypes.BLOCK, state), mutable.getX() + ox, mutable.getY(), mutable.getZ() + oz, motionX, motionY, motionZ);
-										TheBetweenlands.createParticle(ParticleTypes.SMOKE, level, mutable.getX() + ox, mutable.getY() + oy, mutable.getZ() + oz, ParticleFactory.ParticleArgs.get().withColor(-1, 0xDEAD, 0xC0DE, 1).withMotion(0, 0.25F, 0).withScale(1));
+										TheBetweenlands.createParticle(ParticleTypes.SMOKE, level, mutable.getX() + ox, mutable.getY() + oy, mutable.getZ() + oz, ParticleArgs.get().withColor(-1, 0xDEAD, 0xC0DE, 1).withMotion(0, 0.25F, 0).withScale(1));
 									}
 								}
 							}

@@ -1,5 +1,6 @@
 package thebetweenlands.common.block.entity;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -131,7 +132,7 @@ public class InfuserBlockEntity extends SidedNoMenuContainerBlockEntity implemen
 				float[] colors = entity.currentInfusionColor;
 				for (int i = 0; i < 3 + level.getRandom().nextInt(5); i++) {
 					TheBetweenlands.createParticle(ParticleRegistry.SMOOTH_SMOKE.get(), level, pos.getX() + 0.5F, pos.getY() + 0.75F, pos.getZ() + 0.5F,
-						ParticleFactory.ParticleArgs.get()
+						ParticleArgs.get()
 							.withMotion((level.getRandom().nextFloat() * 0.25F - 0.125f) * 0.09f, level.getRandom().nextFloat() * 0.02F + 0.01F, (level.getRandom().nextFloat() * 0.25F - 0.125f) * 0.09f)
 							.withScale(1f + level.getRandom().nextFloat() * 2.0F)
 							.withColor(colors[0], colors[1], colors[2], 1)
@@ -172,7 +173,7 @@ public class InfuserBlockEntity extends SidedNoMenuContainerBlockEntity implemen
 					float[] colors = entity.currentInfusionColor;
 					for (int i = 0; i < 3 + level.getRandom().nextInt(5); i++) {
 						TheBetweenlands.createParticle(ParticleRegistry.SMOOTH_SMOKE.get(), level, pos.getX() + 0.5F, pos.getY() + 0.75F, pos.getZ() + 0.5F,
-							ParticleFactory.ParticleArgs.get()
+							ParticleArgs.get()
 								.withMotion((level.getRandom().nextFloat() * 0.25F - 0.125f) * 0.09f, level.getRandom().nextFloat() * 0.02F + 0.01F, (level.getRandom().nextFloat() * 0.25F - 0.125f) * 0.09f)
 								.withScale(1f + level.getRandom().nextFloat() * 2.0F)
 								.withColor(colors[0], colors[1], colors[2], 1)

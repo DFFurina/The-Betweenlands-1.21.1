@@ -568,6 +568,13 @@ public class BLEntityLootProvider extends EntityLootSubProvider {
 			.withPool(LootPool.lootPool().add(LootItem.lootTableItem(BlockRegistry.SPIRIT_TREE_SAPLING)).add(EmptyLootItem.emptyItem().setWeight(1)).when(LootMultiplierCondition.lootMultiplier("strength", 1.95F))));
 
 		this.noLoot(EntityRegistry.WALL_ROOT);
+		this.noLoot(EntityRegistry.DRAETON_PULLER_CHIROMAW);
+		this.noLoot(EntityRegistry.DRAETON_PULLER_DRAGONFLY);
+		this.noLoot(EntityRegistry.DRAETON_PULLER_FIREFLY);
+		this.add(EntityRegistry.SLUDGE_MENACE.get(), LootTable.lootTable()
+			.withPool(LootPool.lootPool().add(LootItem.lootTableItem(ItemRegistry.RING_OF_DISPERSION)))
+			.withPool(LootPool.lootPool().add(LootItem.lootTableItem(ItemRegistry.AMULET_SLOT)))
+		);
 		//TODO temp
 		this.add(EntityRegistry.BONE_PUPPET_RANGED.get(), LootTable.lootTable().withPool(LootPool.lootPool()
 				.add(LootItem.lootTableItem(ItemRegistry.SLIMY_BONE)

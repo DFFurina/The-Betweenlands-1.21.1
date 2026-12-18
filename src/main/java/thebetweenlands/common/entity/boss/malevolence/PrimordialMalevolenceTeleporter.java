@@ -1,5 +1,6 @@
 package thebetweenlands.common.entity.boss.malevolence;
 
+import thebetweenlands.common.TheBetweenlands;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -16,8 +17,6 @@ import net.minecraft.world.level.Level;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import thebetweenlands.api.entity.ScreenShaker;
-import thebetweenlands.client.BetweenlandsClient;
-import thebetweenlands.client.audio.TeleporterSoundInstance;
 import thebetweenlands.common.entity.BLEntity;
 import thebetweenlands.common.entity.boss.PrimordialMalevolence;
 import thebetweenlands.common.registries.EntityRegistry;
@@ -168,7 +167,7 @@ public class PrimordialMalevolenceTeleporter extends Entity implements BLEntity,
 	}
 
 	private void playTeleportSound() {
-		BetweenlandsClient.playLocalSound(new TeleporterSoundInstance(this, this.getTarget()));
+		TheBetweenlands.callClient("playLocalSoundFor", "teleporter", this, null);
 	}
 
 	public void lookAt(Entity target, float maxYRotIncrease, float maxXRotIncrease) {

@@ -1,5 +1,6 @@
 package thebetweenlands.common.network.clientbound;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
 import net.minecraft.network.codec.StreamCodec;
@@ -31,7 +32,7 @@ public record WightVolatileParticlesPacket(int entityID) implements CustomPacket
 					double py = entity.getY() + entity.level().getRandom().nextFloat() * 2.2F;
 					double pz = entity.getZ() + entity.level().getRandom().nextFloat() * 0.7F;
 					Vec3 vec = new Vec3(px, py, pz).subtract(new Vec3(entity.getX() + 0.35F, entity.getY() + 1.1F, entity.getZ() + 0.35F)).normalize();
-//					BLParticles.SWAMP_SMOKE.spawn(entity.level(), px, py, pz, ParticleFactory.ParticleArgs.get().withMotion(vec.x * 0.25F, vec.y * 0.25F, vec.z * 0.25F));
+//					BLParticles.SWAMP_SMOKE.spawn(entity.level(), px, py, pz, ParticleArgs.get().withMotion(vec.x * 0.25F, vec.y * 0.25F, vec.z * 0.25F));
 				}
 			}
 		});

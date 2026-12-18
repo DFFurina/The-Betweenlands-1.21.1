@@ -1,5 +1,6 @@
 package thebetweenlands.common.entity;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.particles.BlockParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
@@ -220,7 +221,7 @@ public class RootGrabber extends Entity implements IEntityWithComplexSpawn {
 				double mx = (this.getRandom().nextDouble() - 0.5D) * 0.2D;
 				double my = (this.getRandom().nextDouble() - 0.5D) * 0.2D + 0.4D;
 				double mz = (this.getRandom().nextDouble() - 0.5D) * 0.2D;
-				TheBetweenlands.createParticle(new SpikeParticleOptions(SpikeParticle.ROOT_TEXTURE, this.getRandom().nextInt(3) == 0), this.level(), this.getX() + dx, this.getY() + dy, this.getZ() + dz, ParticleFactory.ParticleArgs.get().withMotion(mx, my, mz).withScale(0.4F));
+				TheBetweenlands.createParticle(new SpikeParticleOptions(SpikeParticle.ROOT_TEXTURE, this.getRandom().nextInt(3) == 0), this.level(), this.getX() + dx, this.getY() + dy, this.getZ() + dz, ParticleArgs.get().withMotion(mx, my, mz).withScale(0.4F));
 			}
 		} else {
 			this.spawnBlockDust();

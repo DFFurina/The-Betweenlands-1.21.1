@@ -1,5 +1,6 @@
 package thebetweenlands.common.entity.projectile;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import net.minecraft.core.particles.ItemParticleOption;
 import net.minecraft.core.particles.ParticleTypes;
 import net.minecraft.network.syncher.SynchedEntityData;
@@ -45,7 +46,7 @@ public class ThrownTarminion extends ThrowableProjectile {
 		super.tick();
 		if(!this.onGround()) {
 			if (this.level().isClientSide()) {
-				TheBetweenlands.createParticle(ParticleRegistry.FALLING_FLUID.get(), this.level(), this.getX(), this.getY(), this.getZ(), ParticleFactory.ParticleArgs.get().withColor(0xFF000000));
+				TheBetweenlands.createParticle(ParticleRegistry.FALLING_FLUID.get(), this.level(), this.getX(), this.getY(), this.getZ(), ParticleArgs.get().withColor(0xFF000000));
 			}
 		}
 	}
@@ -72,7 +73,7 @@ public class ThrownTarminion extends ThrowableProjectile {
 
 			if(this.level().isClientSide()) {
 				for (int i = 0; i < 8; i++) {
-					TheBetweenlands.createParticle(new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(Items.SLIME_BALL)), this.level(), this.getX(), this.getY(), this.getZ(), ParticleFactory.ParticleArgs.get().withColor(0.0F, 0.0F, 0.0F, 1.0F));
+					TheBetweenlands.createParticle(new ItemParticleOption(ParticleTypes.ITEM, new ItemStack(Items.SLIME_BALL)), this.level(), this.getX(), this.getY(), this.getZ(), ParticleArgs.get().withColor(0.0F, 0.0F, 0.0F, 1.0F));
 				}
 			}
 		}

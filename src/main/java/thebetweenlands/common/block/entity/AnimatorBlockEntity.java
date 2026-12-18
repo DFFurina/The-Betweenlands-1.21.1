@@ -1,5 +1,6 @@
 package thebetweenlands.common.block.entity;
 
+import thebetweenlands.common.TheBetweenlands;
 import java.util.Optional;
 
 import javax.annotation.Nullable;
@@ -38,8 +39,6 @@ import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.Vec3;
 import thebetweenlands.api.capability.lifecrystal.ILifeCrystalHandler;
 import thebetweenlands.api.recipes.AnimatorRecipe;
-import thebetweenlands.client.BetweenlandsClient;
-import thebetweenlands.client.audio.AnimatorSoundInstance;
 import thebetweenlands.common.capability.lifecrystal.LifeCrystalHelper;
 import thebetweenlands.common.datamap.item.AnimatorFuel;
 import thebetweenlands.common.inventory.AnimatorMenu;
@@ -248,7 +247,7 @@ public class AnimatorBlockEntity extends BaseContainerBlockEntity implements Wor
 		if (level.isClientSide()) {
 			entity.updateEntityRotation();
 			if (entity.isRunning() && !entity.soundPlaying) {
-				BetweenlandsClient.playLocalSound(new AnimatorSoundInstance(SoundRegistry.ANIMATOR.get(), SoundSource.BLOCKS, entity));
+				TheBetweenlands.callClient("playLocalSoundFor", "animator", entity, null);
 				entity.soundPlaying = true;
 			} else if (!entity.isRunning()) {
 				entity.soundPlaying = false;
@@ -273,8 +272,14 @@ public class AnimatorBlockEntity extends BaseContainerBlockEntity implements Wor
 
 	private void updateEntityRotation() {
 		this.oRot = this.rot;
-		double d0 = BetweenlandsClient.getClientPlayer().getX() - this.getBlockPos().getX() - 0.5D;
-		double d1 = BetweenlandsClient.getClientPlayer().getZ() - this.getBlockPos().getZ() - 0.5D;
+		net.minecraft.world.entity.player.Player clientPlayer = (net.minecraft.world.entity.player.Player) TheBetweenlands.callClient("getClientPlayer");
+
+		if (clientPlayer == null) {
+			return;
+		}
+
+		double d0 = clientPlayer.getX() - this.getBlockPos().getX() - 0.5D;
+		double d1 = clientPlayer.getZ() - this.getBlockPos().getZ() - 0.5D;
 		this.tRot = (float) Mth.atan2(d1, d0);
 
 		while (this.rot >= Mth.PI) {

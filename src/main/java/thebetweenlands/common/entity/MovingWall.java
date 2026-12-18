@@ -1,5 +1,6 @@
 package thebetweenlands.common.entity;
 
+import thebetweenlands.common.TheBetweenlands;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.nbt.CompoundTag;
@@ -22,8 +23,6 @@ import net.minecraft.world.phys.HitResult;
 import net.minecraft.world.phys.Vec3;
 import net.neoforged.neoforge.entity.IEntityWithComplexSpawn;
 import thebetweenlands.api.entity.ScreenShaker;
-import thebetweenlands.client.BetweenlandsClient;
-import thebetweenlands.client.audio.MovingWallSoundInstance;
 import thebetweenlands.common.datagen.tags.BLBlockTagProvider;
 import thebetweenlands.common.registries.EntityRegistry;
 import thebetweenlands.common.registries.SoundRegistry;
@@ -137,7 +136,7 @@ public class MovingWall extends Entity implements ScreenShaker, IEntityWithCompl
 
 			if (!this.isHoldingStill())
 				if (this.playSlideSound) {
-					BetweenlandsClient.playLocalSound(new MovingWallSoundInstance(this));
+					TheBetweenlands.callClient("playLocalSoundFor", "moving_wall", this, null);
 					this.playSlideSound = false;
 				}
 		}

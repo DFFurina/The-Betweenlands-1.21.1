@@ -402,8 +402,8 @@ public class BLItemModelProvider extends ItemModelProvider {
 		this.pouch(ItemRegistry.MEDIUM_LURKER_SKIN_POUCH);
 		this.pouch(ItemRegistry.LARGE_LURKER_SKIN_POUCH);
 		this.pouch(ItemRegistry.XL_LURKER_SKIN_POUCH);
-		//caving rope light
-		//grappling hooks
+		//caving rope (手写模型在 src/main/resources)
+		this.multiLayerItem(ItemRegistry.GRAPPLING_HOOK.getId().getPath(), TheBetweenlands.prefix("item/grappling_hook"), TheBetweenlands.prefix("item/grappling_hook_handle"));
 		this.basicItem(ItemRegistry.VOLARKITE);
 		this.basicItem(ItemRegistry.SLINGSHOT).transforms()
 			.transform(ItemDisplayContext.FIRST_PERSON_RIGHT_HAND).rotation(5.0F, 180.0F, 35.0F).translation(1.13F, 1.5F, 1.13F).scale(0.55F, 0.55F, 0.55F).end()

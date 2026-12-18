@@ -1,5 +1,6 @@
 package thebetweenlands.common.block.container;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -92,7 +93,7 @@ public class AnimatorBlock extends HorizontalBaseEntityBlock implements SwampWat
 			points.add(new Vec3(pos.getX() + 0.5D + (random.nextFloat() - 0.5F) * 0.3D + xOff, pos.getY() + 0.9, pos.getZ() + 0.5 + (random.nextFloat() - 0.5F) * 0.3D + zOff));
 			points.add(new Vec3(pos.getX() + 0.5D + (random.nextFloat() - 0.5F) * 0.3D + xOff, pos.getY() + 1.36, pos.getZ() + 0.5 + (random.nextFloat() - 0.5F) * 0.3D + zOff));
 			points.add(new Vec3(pos.getX() + 0.5D, pos.getY() + 1.45D, pos.getZ() + 0.5D));
-			TheBetweenlands.createParticle(ParticleRegistry.ANIMATOR.get(), level, points.getFirst().x(), points.getFirst().y(), points.getFirst().z(), ParticleFactory.ParticleArgs.get().withData(points));
+			TheBetweenlands.createParticle(ParticleRegistry.ANIMATOR.get(), level, points.getFirst().x(), points.getFirst().y(), points.getFirst().z(), ParticleArgs.get().withData(points));
 			TheBetweenlands.createParticle(ParticleTypes.WHITE_SMOKE, level, pos.getX() + 0.5 + random.nextFloat() * 0.3D - 0.15D, pos.getY() + 0.3, pos.getZ() + 0.5 + random.nextFloat() * 0.3D - 0.15D);
 		}
 	}

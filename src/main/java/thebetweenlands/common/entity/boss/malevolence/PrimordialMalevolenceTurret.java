@@ -1,5 +1,6 @@
 package thebetweenlands.common.entity.boss.malevolence;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import net.minecraft.core.BlockPos;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
@@ -227,7 +228,7 @@ public class PrimordialMalevolenceTurret extends Mob implements BLEntity, Ownabl
 	}
 
 	private void spawnFlameParticles() {
-		//TheBetweenlands.createParticle(ParticleRegistry.GREEN_FLAME.get(), this.level(), this.getX(), this.getY() + 0.2F, this.getZ(), ParticleFactory.ParticleArgs.get().withMotion((this.level().getRandom().nextFloat() - 0.5F) / 5.0F, (this.level().getRandom().nextFloat() - 0.5F) / 5.0F, (this.level().getRandom().nextFloat() - 0.5F) / 5.0F));
+		//TheBetweenlands.createParticle(ParticleRegistry.GREEN_FLAME.get(), this.level(), this.getX(), this.getY() + 0.2F, this.getZ(), ParticleArgs.get().withMotion((this.level().getRandom().nextFloat() - 0.5F) / 5.0F, (this.level().getRandom().nextFloat() - 0.5F) / 5.0F, (this.level().getRandom().nextFloat() - 0.5F) / 5.0F));
 	}
 
 	private void spawnVolatileParticles() {

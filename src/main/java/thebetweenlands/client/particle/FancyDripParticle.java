@@ -1,5 +1,6 @@
 package thebetweenlands.client.particle;
 
+import thebetweenlands.api.particle.ParticleArgs;
 import net.minecraft.client.multiplayer.ClientLevel;
 import net.minecraft.client.particle.ParticleRenderType;
 import net.minecraft.client.particle.SpriteSet;
@@ -48,7 +49,7 @@ public class FancyDripParticle extends TextureSheetParticle {
 			this.remove();
 
 			if(this.spawnSplashes) {
-				TheBetweenlands.createParticle(ParticleRegistry.RAIN.get(), this.level, this.x, this.y, this.z, ParticleFactory.ParticleArgs.get()
+				TheBetweenlands.createParticle(ParticleRegistry.RAIN.get(), this.level, this.x, this.y, this.z, ParticleArgs.get()
 					.withColor(this.rCol, this.gCol, this.bCol, this.alpha));
 			}
 

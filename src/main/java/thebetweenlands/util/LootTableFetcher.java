@@ -1,5 +1,6 @@
 package thebetweenlands.util;
 
+import thebetweenlands.common.TheBetweenlands;
 import net.minecraft.client.Minecraft;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
@@ -11,7 +12,6 @@ import net.minecraft.world.level.storage.loot.LootTable;
 import net.minecraft.world.level.storage.loot.entries.DynamicLoot;
 import net.minecraft.world.level.storage.loot.entries.LootItem;
 import net.minecraft.world.level.storage.loot.entries.NestedLootTable;
-import thebetweenlands.client.BetweenlandsClient;
 
 import javax.annotation.Nullable;
 import java.util.ArrayList;
@@ -42,7 +42,7 @@ public class LootTableFetcher {
 	}
 
 	public static LootTableFetcher getFetcher() {
-		Level level = getServerLevel().orElse(BetweenlandsClient.getClientLevel());
+		Level level = getServerLevel().orElse(TheBetweenlands.getClientLevel());
 		if (level.getServer() == null) {
 			if (instance == null) {
 				instance = new LootTableFetcher();

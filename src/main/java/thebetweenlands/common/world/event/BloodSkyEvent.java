@@ -6,7 +6,6 @@ import net.minecraft.sounds.SoundSource;
 import net.minecraft.util.Mth;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.level.Level;
-import thebetweenlands.client.BetweenlandsClient;
 import thebetweenlands.common.TheBetweenlands;
 import thebetweenlands.common.registries.SoundRegistry;
 
@@ -65,7 +64,11 @@ public class BloodSkyEvent extends TimedEnvironmentEvent {
 		super.setActive(level, active);
 		if(active) {
 			if(!this.soundPlayed) {
-				level.playSound(null, BetweenlandsClient.getClientPlayer().blockPosition(), SoundRegistry.AMBIENT_BLOOD_SKY_ROAR.get(), SoundSource.AMBIENT, 100.0F, 1.0F);
+				net.minecraft.world.entity.player.Player clientPlayer = (net.minecraft.world.entity.player.Player) TheBetweenlands.callClient("getClientPlayer");
+
+				if (clientPlayer != null) {
+					level.playSound(null, clientPlayer.blockPosition(), SoundRegistry.AMBIENT_BLOOD_SKY_ROAR.get(), SoundSource.AMBIENT, 100.0F, 1.0F);
+				}
 			}
 			this.soundPlayed = true;
 		} else {

@@ -1,5 +1,7 @@
 package thebetweenlands.mixin;
 
+import thebetweenlands.client.BetweenlandsClient;
+import thebetweenlands.common.TheBetweenlands;
 import com.mojang.blaze3d.vertex.PoseStack;
 import com.mojang.blaze3d.vertex.VertexConsumer;
 import net.minecraft.client.model.HumanoidModel;
@@ -16,7 +18,6 @@ import org.spongepowered.asm.mixin.Shadow;
 import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
-import thebetweenlands.client.BetweenlandsClient;
 import thebetweenlands.client.CircleGemTextureManager;
 import thebetweenlands.common.component.entity.circlegem.CircleGemHelper;
 import thebetweenlands.common.component.entity.circlegem.CircleGemType;
