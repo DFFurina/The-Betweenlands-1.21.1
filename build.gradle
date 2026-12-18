@@ -55,6 +55,10 @@ neoForge {
 			client()
 			systemProperty 'forge.enabledGameTestNamespaces', modid
 			programArguments.addAll '--username', secrets.getProperty("username") ?: 'Dev', secrets.getProperty("uuid") ? '--uuid' : '', secrets.getProperty("uuid") ?: ''
+
+			if (project.hasProperty('quickPlayWorld')) {
+				programArguments.addAll '--quickPlaySingleplayer', project.property('quickPlayWorld').toString(), '--width', '1280', '--height', '720'
+			}
 		}
 
 		server {

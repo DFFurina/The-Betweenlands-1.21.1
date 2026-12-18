@@ -124,27 +124,66 @@ jobs:
       - name: Install Xvfb and Mesa
         run: |
           sudo apt-get update
-          sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libgl1 libegl1 libxi6 libxcursor1 libxrandr2 libxinerama1 libxxf86vm1 libx11-6 libxext6 mesa-utils
+          sudo apt-get install -y xvfb libgl1-mesa-dri libglx-mesa0 libgl1 libegl1 libxi6 libxcursor1 libxrandr2 libxinerama1 libxxf86vm1 libx11-6 libxext6 mesa-utils imagemagick
           sudo apt-get install -y libasound2t64 || sudo apt-get install -y libasound2
 
-      - name: Start client
+      - name: Generate test world
         run: |
           chmod +x gradlew
           mkdir -p run
           echo "eula=true" > run/eula.txt
-          nohup xvfb-run -a -s "-screen 0 1280x720x24" env LIBGL_ALWAYS_SOFTWARE=1 ALSOFT_DRIVERS=null ./gradlew runClient --no-daemon > client.log 2>&1 &
+          cat > run/server.properties <<'EOF'
+          enable-rcon=true
+          rcon.port=25575
+          rcon.password=tbltest
+          online-mode=false
+          level-name=world
+          level-type=minecraft:normal
+          difficulty=peaceful
+          max-tick-time=-1
+          EOF
+          nohup ./gradlew runServer --no-daemon > server-gen.log 2>&1 &
+          for i in $(seq 1 240); do
+            if grep -q "Done (" server-gen.log; then
+              break
+            fi
+            if grep -qE "BUILD FAILED|Mod loading has failed|Exception in thread" server-gen.log; then
+              tail -n 200 server-gen.log
+              exit 1
+            fi
+            sleep 2
+          done
+          grep -q "Done (" server-gen.log
+          python3 .github/scripts/server_smoke.py --stop
+          for i in $(seq 1 60); do
+            if ! pgrep -f "net.neoforged" > /dev/null; then
+              break
+            fi
+            sleep 2
+          done
+          mkdir -p run/saves
+          rm -rf run/saves/testworld
+          cp -r run/world run/saves/testworld
+
+      - name: Start client (quick play)
+        run: |
+          Xvfb :99 -screen 0 1280x720x24 > xvfb.log 2>&1 &
+          sleep 2
+          DISPLAY=:99 LIBGL_ALWAYS_SOFTWARE=1 ALSOFT_DRIVERS=null nohup ./gradlew runClient -PquickPlayWorld=testworld --no-daemon > client.log 2>&1 &
           echo $! > client.pid
 
-      - name: Wait for title screen
+      - name: Wait for world
         run: |
           for i in $(seq 1 240); do
-            if grep -qE "Sound engine started|atlas/blocks.png-atlas" client.log; then
-              echo "client reached the title screen"
-              sleep 10
-              if grep -qE "GLFW error|crash report|Encountered an unexpected exception" client.log; then
+            if grep -q "Started serving on" client.log; then
+              echo "client entered the world"
+              sleep 15
+              if grep -qE "Encountered an unexpected exception|crash report|GLFW error" client.log; then
                 tail -n 300 client.log
                 exit 1
               fi
+              DISPLAY=:99 import -window root screenshot.png || true
+              ls -l screenshot.png || true
               exit 0
             fi
             if grep -qE "BUILD FAILED|GLFW error|Mod loading has failed|Exception in thread \"main\"" client.log; then
@@ -152,21 +191,30 @@ jobs:
             fi
             sleep 2
           done
-          echo "client did not start"
+          echo "client did not enter the world"
           tail -n 300 client.log
           exit 1
+
+      - name: Check client log for tick errors
+        run: |
+          if grep -qE "Encountered an unexpected exception|Ticking entity|Ticking block entity|Reported exception" client.log; then
+            grep -nE -A 25 "Encountered an unexpected exception|Ticking entity|Ticking block entity|Reported exception" client.log | head -n 300
+            exit 1
+          fi
 
       - name: Stop client
         if: always()
         run: |
-          pkill -f "net.minecraft.client.main.Main" || true
           pkill -f "net.neoforged" || true
           sleep 5
           pkill -f "Xvfb" || true
 
-      - name: Upload client log
-        if: failure()
+      - name: Upload client artifacts
+        if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: client-log
-          path: client.log
+          name: client-run
+          path: |
+            client.log
+            screenshot.png
+            server-gen.log
