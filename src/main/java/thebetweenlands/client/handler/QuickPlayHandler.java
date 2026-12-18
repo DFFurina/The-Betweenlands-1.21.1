@@ -1,7 +1,12 @@
 package thebetweenlands.client.handler;
 
 import net.minecraft.client.Minecraft;
+import net.minecraft.client.gui.components.Button;
+import net.minecraft.client.gui.components.events.GuiEventListener;
+import net.minecraft.client.gui.screens.BackupConfirmScreen;
 import net.minecraft.client.gui.screens.TitleScreen;
+import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.contents.TranslatableContents;
 import net.neoforged.neoforge.client.event.ClientTickEvent;
 import net.neoforged.neoforge.common.NeoForge;
 import thebetweenlands.common.TheBetweenlands;
@@ -11,6 +16,7 @@ import thebetweenlands.common.TheBetweenlands;
  */
 public class QuickPlayHandler {
 	private static boolean handled;
+	private static boolean backupPressed;
 	private static Class<?> lastScreen;
 
 	public static void init() {
@@ -26,18 +32,31 @@ public class QuickPlayHandler {
 	private static void onClientTick(ClientTickEvent.Post event) {
 		String world = System.getProperty("thebetweenlands.quickPlayWorld");
 
-		if (handled || world == null || world.isEmpty()) {
+		if (world == null || world.isEmpty()) {
 			return;
 		}
 
 		Minecraft minecraft = Minecraft.getInstance();
 
-		if (minecraft.screen != null && minecraft.screen.getClass() != lastScreen) {
+		if (minecraft.screen == null) {
+			return;
+		}
+
+		if (minecraft.screen.getClass() != lastScreen) {
 			lastScreen = minecraft.screen.getClass();
 			TheBetweenlands.LOGGER.info("QuickPlayHandler sees screen {}", lastScreen.getName());
 		}
 
-		if (!(minecraft.screen instanceof TitleScreen)) {
+		if (minecraft.screen instanceof BackupConfirmScreen backup) {
+			if (!backupPressed) {
+				backupPressed = true;
+				pressSkipBackup(backup);
+			}
+
+			return;
+		}
+
+		if (handled || !(minecraft.screen instanceof TitleScreen)) {
 			return;
 		}
 
@@ -47,5 +66,19 @@ public class QuickPlayHandler {
 			TheBetweenlands.LOGGER.info("QuickPlayHandler failed to open world {}", world);
 			handled = false;
 		});
+	}
+
+	private static void pressSkipBackup(BackupConfirmScreen screen) {
+		for (GuiEventListener child : screen.children()) {
+			if (child instanceof Button button) {
+				Component message = button.getMessage();
+
+				if (message.getContents() instanceof TranslatableContents contents && "selectWorld.backupJoinSkipButton".equals(contents.getKey())) {
+					TheBetweenlands.LOGGER.info("QuickPlayHandler skipping world backup prompt");
+					button.onPress();
+					return;
+				}
+			}
+		}
 	}
 }
