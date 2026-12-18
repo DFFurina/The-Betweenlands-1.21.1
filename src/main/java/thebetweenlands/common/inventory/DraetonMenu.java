@@ -15,7 +15,7 @@ import thebetweenlands.common.registries.MenuRegistry;
  * 飞艇：升级槽、拉手槽和燃料口，槽位坐标与 1.12 的 ContainerDraetonUpgrades 一致
  */
 public class DraetonMenu extends AbstractContainerMenu {
-	private static final int UPGRADE_SLOTS = 6;
+	private static final int UPGRADE_SLOTS = 5;
 	private static final int PULLER_SLOTS = 6;
 	private static final int MACHINE_SLOTS = UPGRADE_SLOTS + PULLER_SLOTS + 1;
 

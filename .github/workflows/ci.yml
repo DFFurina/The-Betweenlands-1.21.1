@@ -165,6 +165,13 @@ jobs:
           rm -rf run/saves/testworld
           cp -r run/world run/saves/testworld
 
+      - name: Check world files
+        run: |
+          ls -la run | head -n 50
+          ls -la run/saves
+          ls -la run/saves/testworld | head -n 30
+          test -f run/saves/testworld/level.dat && echo "level.dat present"
+
       - name: Start client (quick play)
         run: |
           Xvfb :99 -screen 0 1280x720x24 > xvfb.log 2>&1 &
@@ -175,7 +182,7 @@ jobs:
       - name: Wait for world
         run: |
           for i in $(seq 1 240); do
-            if grep -q "Started serving on" client.log; then
+            if grep -qE "Starting integrated minecraft server|Preparing start region for dimension|Started serving on" client.log; then
               echo "client entered the world"
               sleep 15
               if grep -qE "Encountered an unexpected exception|crash report|GLFW error" client.log; then
@@ -192,6 +199,9 @@ jobs:
             sleep 2
           done
           echo "client did not enter the world"
+          ls -la run/saves || true
+          ls -la run/saves/testworld 2>/dev/null | head -n 30 || true
+          DISPLAY=:99 import -window root screenshot.png || true
           tail -n 300 client.log
           exit 1
 
