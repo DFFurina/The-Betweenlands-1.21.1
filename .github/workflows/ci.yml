@@ -1,0 +1,109 @@
+name: CI
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main ]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Make gradlew executable
+        run: chmod +x gradlew
+
+      - name: Build
+        run: ./gradlew build --no-daemon
+
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: mod-jar
+          path: build/libs/*.jar
+          if-no-files-found: error
+
+  server:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+
+      - uses: gradle/actions/setup-gradle@v4
+
+      - name: Prepare server run directory
+        run: |
+          chmod +x gradlew
+          mkdir -p run
+          echo "eula=true" > run/eula.txt
+          cat > run/server.properties <<'EOF'
+          enable-rcon=true
+          rcon.port=25575
+          rcon.password=tbltest
+          online-mode=false
+          level-name=world
+          max-tick-time=-1
+          spawn-protection=0
+          difficulty=normal
+          allow-nether=true
+          EOF
+
+      - name: Start server
+        run: |
+          nohup ./gradlew runServer --no-daemon > server.log 2>&1 &
+          echo $! > server.pid
+
+      - name: Wait for server
+        run: |
+          for i in $(seq 1 240); do
+            if grep -q "Done (" server.log; then
+              echo "server is up"
+              exit 0
+            fi
+            if grep -qE "BUILD FAILED|Mod loading has failed|Exception in thread" server.log; then
+              break
+            fi
+            sleep 2
+          done
+          echo "server did not start"
+          tail -n 300 server.log
+          exit 1
+
+      - name: RCON smoke test
+        run: python3 .github/scripts/server_smoke.py
+
+      - name: Check log for tick errors
+        run: |
+          if grep -qE "Ticking entity|Ticking block entity|Exception ticking|Encountered an unexpected exception|Reported exception" server.log; then
+            grep -nE -A 25 "Ticking entity|Ticking block entity|Exception ticking|Encountered an unexpected exception|Reported exception" server.log | head -n 300
+            exit 1
+          fi
+
+      - name: Stop server
+        if: always()
+        run: python3 .github/scripts/server_smoke.py --stop
+
+      - name: Upload server log
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: server-log
+          path: server.log
