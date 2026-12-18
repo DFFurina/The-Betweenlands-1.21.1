@@ -132,13 +132,13 @@ jobs:
           chmod +x gradlew
           mkdir -p run
           echo "eula=true" > run/eula.txt
-          nohup xvfb-run -a -s "-screen 0 1280x720x24" env LIBGL_ALWAYS_SOFTWARE=1 ./gradlew runClient --no-daemon > client.log 2>&1 &
+          nohup xvfb-run -a -s "-screen 0 1280x720x24" env LIBGL_ALWAYS_SOFTWARE=1 ALSOFT_DRIVERS=null ./gradlew runClient --no-daemon > client.log 2>&1 &
           echo $! > client.pid
 
       - name: Wait for title screen
         run: |
-          for i in $(seq 1 300); do
-            if grep -q "Sound engine started" client.log; then
+          for i in $(seq 1 240); do
+            if grep -qE "Sound engine started|atlas/blocks.png-atlas" client.log; then
               echo "client reached the title screen"
               sleep 10
               if grep -qE "GLFW error|crash report|Encountered an unexpected exception" client.log; then

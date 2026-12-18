@@ -4,8 +4,7 @@
       "model": "thebetweenlands:block/diagonal_energy_barrier"
     },
     "flipped=true": {
-      "model": "thebetweenlands:block/diagonal_energy_barrier",
-      "y": 90
+      "model": "thebetweenlands:block/diagonal_energy_barrier_flipped"
     }
   }
 }

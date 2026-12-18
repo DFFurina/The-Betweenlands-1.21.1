@@ -44,9 +44,9 @@ Based on the upstream `1.21-port` / `1.21-worldgen` work, with the remaining gap
 
 以下内容在原版 1.12.2 里存在，但这个移植版本还没做完（源码里留了 `//` 占位）：
 
-- **Draeton**（飞艇）：核心实体、拖拽物理、拉手/锚部件、漏气、燃料与升级槽、右键放出并上船、车身/气球/吊索/升级部件/泄漏孔渲染、升级 GUI、部件位置与漏气点的网络同步、三种拉手生物（奇罗姆/蜻蜓/萤火虫，复用原生物渲染器）都已移植。**还差**：GUI 背景贴图（现在是纯色面板，1.12 的四页 `draeton_upgrades_*` 已下载但布局对不上）；气球与升级部件位置需要实机微调
-- **Ring of Dispersion 的相位**：有 `noPhysics` 穿墙、300 tick 上限、回传与冷却，也有屏幕中间的相位进度条（`DispersionOverlay`）；但 1.12 那套半透明/世界着色器效果没做（`RingOfDispersionEntityCapability` 和 `ScreenHandler` 里的着色逻辑仍未移植）
-- **Diagonal Energy Barrier**：斜向的阶梯状碰撞形状已经补上（`SHAPE_X`/`SHAPE_Z`，按 `flipped` 切换），但方块模型仍是简化版——1.12 的 connected-texture 特殊模型体系在 1.21 里没有对应实现
+- **Draeton**（飞艇）：核心实体、拖拽物理、拉手/锚部件、漏气、燃料与升级槽、右键放出并上船、车身/气球/吊索/升级部件/泄漏孔渲染、升级 GUI、部件位置与漏气点的网络同步、三种拉手生物（奇罗姆/蜻蜓/萤火虫，复用原生物渲染器）都已移植。GUI 使用 1.12 的四页 `draeton_upgrades_*` 贴图，槽位按 `ContainerDraetonUpgrades` 的 182×256 布局排布（燃料口放在 1.12 地图槽的位置，1.21 的地图功能未移植）；气球与升级部件位置需要实机微调
+- **Ring of Dispersion 的相位**：有 `noPhysics` 穿墙、300 tick 上限、回传与冷却。相位视觉按 1.12 `ScreenRenderHandler` 移植：视角被方块遮挡时全屏遮罩（`ring_of_dispersion_overlay.png`）从上下滑入，另有 `ring_of_dispersion_indicator_overlay.png` 进度指示；1.12 那层「用 framebuffer 重新渲染周围方块」的步骤没做，改用黑底 + 贴图模拟
+- **Diagonal Energy Barrier**：模型改用 `thebetweenlands:connected_texture`（1.12 的 `diagonal_energy_barrier.json` 直译，`flipped` 两份模型），碰撞改为 1.12 的四段 0.25 宽斜向碰撞柱
 - **Sludge Menace** 的已知差异：1.21 没有 multipart dummy 实体，`POKE` 的「吸住并骑在尖端」改成尖端 3.5 格内持续拽拉 + 伤害 + 回血（能自己走出去，没有骑在尖端的视觉）；出场时的三层衰减洞环没画；掉落表只保留 `ring_of_dispersion` 和 `amulet_slot`，节日糖果/肉馅饼分支没做
 - **Grappling Hook**（抓钩）的收放绳：1.21.1 的服务端只同步跳跃/潜行，拿不到前进/后退输入，服务端用「跳跃收绳、跳跃+潜行放绳」近似；单机下摆动与前后键甩绳按原版生效。悬挂时的身体倾斜已接回（`GrapplingHookHandler`），但还没有实机进世界验证手感。攀爬绳的节点本体（1.12 的 `ModelRopeNode`）没有模型，只渲染绳段
 - **Boulder Sprite 的巢穴**：做的是简化版——`FindHideoutGoal` 随机找周围实心方块（旁边要有空气当入口），走过去后用 `noPhysics + setInvisible` 钻进去藏着；`RollFromHideoutGoal` 在隐藏状态下发现目标就现身并 `startRolling` 冲出来。**没有做**：1.12 的 `IEntityCustomBlockCollisions` 自定义碰撞（现在靠 `noPhysics` 近似）、钻入/钻出的过渡动画、`AIFindRandomHideoutFlee`（残血时更频繁找巢穴）；身体上的石钟乳目前也不渲染

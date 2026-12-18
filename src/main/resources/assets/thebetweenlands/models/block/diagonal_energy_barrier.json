@@ -1,52 +1,59 @@
 {
   "parent": "minecraft:block/block",
+  "loader": "thebetweenlands:connected_texture",
   "render_type": "minecraft:translucent",
+  "ambient_occlusion": true,
   "textures": {
-    "barrier": "thebetweenlands:block/diagonal_energy_barrier_ct_0",
     "particle": "thebetweenlands:block/diagonal_energy_barrier_ct_0"
   },
-  "elements": [
+  "connected_texture_faces": [
     {
-      "from": [
-        0,
-        0,
-        7
+      "cullface": "none",
+      "connected_textures": [
+        "thebetweenlands:block/diagonal_energy_barrier_ct_0",
+        "thebetweenlands:block/diagonal_energy_barrier_ct_1",
+        "thebetweenlands:block/diagonal_energy_barrier_ct_2",
+        "thebetweenlands:block/diagonal_energy_barrier_ct_3",
+        "thebetweenlands:block/diagonal_energy_barrier_ct_4"
       ],
-      "to": [
-        16,
-        16,
-        9
+      "maxU": 0.71875,
+      "maxV": 0.5,
+      "indices": [
+        "thebetweenlands:north_up_east_index",
+        "thebetweenlands:north_down_east_index",
+        "thebetweenlands:west_down_south_index",
+        "thebetweenlands:west_up_south_index"
       ],
-      "rotation": {
-        "origin": [
-          8,
-          8,
-          8
-        ],
-        "axis": "y",
-        "angle": 45,
-        "rescale": false
-      },
-      "faces": {
-        "north": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#barrier"
-        },
-        "south": {
-          "uv": [
-            0,
-            0,
-            16,
-            16
-          ],
-          "texture": "#barrier"
-        }
-      }
+      "vertices": [
+        { "x": 1.0, "y": 1.0, "z": 0.0, "u": 0, "v": 0 },
+        { "x": 1.0, "y": 0.0, "z": 0.0, "u": 0, "v": 1 },
+        { "x": 0.0, "y": 0.0, "z": 1.0, "u": 1, "v": 1 },
+        { "x": 0.0, "y": 1.0, "z": 1.0, "u": 1, "v": 0 }
+      ]
+    },
+    {
+      "cullface": "none",
+      "connected_textures": [
+        "thebetweenlands:block/diagonal_energy_barrier_ct_0",
+        "thebetweenlands:block/diagonal_energy_barrier_ct_1",
+        "thebetweenlands:block/diagonal_energy_barrier_ct_2",
+        "thebetweenlands:block/diagonal_energy_barrier_ct_3",
+        "thebetweenlands:block/diagonal_energy_barrier_ct_4"
+      ],
+      "maxU": 0.71875,
+      "maxV": 0.5,
+      "indices": [
+        "thebetweenlands:south_up_west_index",
+        "thebetweenlands:south_down_west_index",
+        "thebetweenlands:east_down_north_index",
+        "thebetweenlands:east_up_north_index"
+      ],
+      "vertices": [
+        { "x": 0.0, "y": 1.0, "z": 1.0, "u": 0, "v": 0 },
+        { "x": 0.0, "y": 0.0, "z": 1.0, "u": 0, "v": 1 },
+        { "x": 1.0, "y": 0.0, "z": 0.0, "u": 1, "v": 1 },
+        { "x": 1.0, "y": 1.0, "z": 0.0, "u": 1, "v": 0 }
+      ]
     }
   ]
 }
