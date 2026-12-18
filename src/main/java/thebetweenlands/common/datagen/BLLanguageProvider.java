@@ -2141,6 +2141,39 @@ public class BLLanguageProvider extends LanguageProvider {
 		this.add("entity.thebetweenlands.shock_arrow", "Shock Arrow");
 		this.add("entity.thebetweenlands.shockwave_sword_item", "Shockwave Sword");
 		this.add("entity.thebetweenlands.sludge_worm_arrow", "Sludge Worm Arrow");
+		this.addConfigTranslations();
+	}
+
+	private void addConfigTranslations() {
+		this.add("thebetweenlands.configuration.title", "The Betweenlands Configuration");
+		this.add("thebetweenlands.configuration.section.thebetweenlands.common.toml", "Common Configuration");
+		this.add("thebetweenlands.configuration.section.thebetweenlands.common.toml.title", "Common Configuration");
+		this.add("config.thebetweenlands.general", "General");
+		this.add("config.thebetweenlands.general.tooltip", "Configure handling for items outside of The Betweenlands");
+		this.add("config.thebetweenlands.rotten_food_whitelist", "Rotten Food Whitelist");
+		this.add("config.thebetweenlands.rotten_food_whitelist.tooltip", "Items that should never be converted to rotten food");
+		this.add("config.thebetweenlands.rotten_food_blacklist", "Rotten Food Blacklist");
+		this.add("config.thebetweenlands.rotten_food_blacklist.tooltip", "Items that should be converted to Rotten Food inside The Betweenlands");
+		this.add("config.thebetweenlands.tainting_whitelist", "Potion Tainting Whitelist");
+		this.add("config.thebetweenlands.tainting_whitelist.tooltip", "Items that should never be converted to Tainted Potions");
+		this.add("config.thebetweenlands.tainting_blacklist", "Potion Tainting Blacklist");
+		this.add("config.thebetweenlands.tainting_blacklist.tooltip", "Items that should be converted to Tainted Potions inside The Betweenlands");
+		this.add("config.thebetweenlands.fire_tool_whitelist", "Fire Tool Whitelist");
+		this.add("config.thebetweenlands.fire_tool_whitelist.tooltip", "Fire tools that can activate in The Betweenlands");
+		this.add("config.thebetweenlands.fire_tool_blacklist", "Fire Tool Blacklist");
+		this.add("config.thebetweenlands.fire_tool_blacklist.tooltip", "Fire tools that can't activate in The Betweenlands");
+		this.add("config.thebetweenlands.fertilizer_whitelist", "Fertilizer Whitelist");
+		this.add("config.thebetweenlands.fertilizer_whitelist.tooltip", "Fertilizer items that work in The Betweenlands");
+		this.add("config.thebetweenlands.fertilizer_blacklist", "Fertilizer Blacklist");
+		this.add("config.thebetweenlands.fertilizer_blacklist.tooltip", "Fertilizer items that don't work in The Betweenlands");
+		this.add("config.thebetweenlands.tool_weakness_whitelist", "Tool Weakness Whitelist");
+		this.add("config.thebetweenlands.tool_weakness_whitelist.tooltip", "Tools that should bypass tool weakening");
+		this.add("config.thebetweenlands.tool_weakness_blacklist", "Tool Weakness Blacklist");
+		this.add("config.thebetweenlands.tool_weakness_blacklist.tooltip", "Tools that should be weakened inside The Betweenlands");
+		this.add("config.thebetweenlands.torch_whitelist", "Torch Whitelist");
+		this.add("config.thebetweenlands.torch_whitelist.tooltip", "Torches that shouldn't be extinguished inside The Betweenlands");
+		this.add("config.thebetweenlands.torch_blacklist", "Torch Blacklist");
+		this.add("config.thebetweenlands.torch_blacklist.tooltip", "Torches that should be extinguished inside The Betweenlands");
 	}
 
 	private void addItemWithDesc(DeferredItem<Item> item, String name, String desc) {
