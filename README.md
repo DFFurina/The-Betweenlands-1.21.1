@@ -36,6 +36,16 @@ Based on the upstream `1.21-port` / `1.21-worldgen` work, with the remaining gap
 
 > 输出目录是 `src/generated/resources`，运行时和 `src/main/resources` 合并。
 
+## 测试
+
+CI 在 `.github/workflows/ci.yml`，push 到 `main` 或手动触发（`gh workflow run ci.yml`）。三个 job：
+
+- **build**：`./gradlew build`
+- **server**：`runServer` 跑到 `Done`，用 RCON 执行 `.github/scripts/server_smoke.py`（force-load 区块、放方块、召唤实体，5 秒后确认实体还在），最后检查日志没有 tick 异常
+- **client**：Xvfb + Mesa 软件渲染下跑 `runClient`。同一 job 里先用 server 生成一个测试世界并复制到 `run/saves/testworld`，客户端通过 `-PquickPlayWorld=testworld`（系统属性 `thebetweenlands.quickPlayWorld`）自动进入单人世界，等到 `Starting integrated minecraft server` 后截图并检查日志
+
+客户端验证只能走 CI：没有 OpenGL 驱动的机器上 `runClient` 会报 `WGL: The driver does not appear to support OpenGL`。
+
 ## 安装
 
 把 jar 丢进 `mods/` 即可，客户端和服务端都要装。
